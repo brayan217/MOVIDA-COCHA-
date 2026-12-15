@@ -1,0 +1,176 @@
+======================================================================
+GUÍA PASO A PASO — MOVIDA COCHA (6 DÍAS / 3 ITERACIONES)
+INTEGRANTE: BRAYAN FLORE
+MÓDULO: Autenticación, Perfil / Mi Cuenta e Integración General
+HISTORIAS ASIGNADAS: HU-01, HU-04, HU-09 (compartida), HU-10 (equipo)
+======================================================================
+
+ARCHIVOS DONDE TRABAJAS:
+- index.html -> SOLO dentro de <section id="seccionCuenta"> (y Día 5: revisión de cabecera).
+- script.js  -> SOLO dentro de "ESPACIO DE TRABAJO 1: BRAYAN FLORE".
+- stilo.css  -> Usa las clases ya creadas (.caja, .campo, .boton, .tarjeta, .oculto).
+                Si necesitas una clase nueva, pídesela a Cristopher para no duplicar estilos.
+
+FUNCIONES GLOBALES QUE YA EXISTEN EN script.js (ÚSALAS, NO LAS RECREES):
+- guardarDatos(clave, datos)
+- leerDatos(clave, valorPorDefecto)
+- mostrarMensaje(texto)
+- Claves: CLAVE_USUARIOS ("mc_usuarios"), CLAVE_SESION ("mc_sesion"),
+          CLAVE_RESERVAS ("mc_reservas"), CLAVE_RESENAS ("mc_resenas").
+
+REGLA PARA EVITAR ERRORES AL JUNTAR EL CÓDIGO:
+- Todos tus IDs deben empezar o referirse a cuenta/registro/ingreso.
+- Nunca borres ni cambies los IDs de las otras secciones (#seccionInicio, #seccionLocales,
+  #seccionEventos, #seccionReservas, #seccionMuro).
+
+======================================================================
+ITERACIÓN 1 — DÍA 1: Formulario de Registro y Guardado en localStorage
+======================================================================
+Objetivo: Permitir crear cuentas nuevas y guardarlas en localStorage (HU-01).
+
+PASO 1 (En index.html, dentro de <section id="seccionCuenta">):
+Reemplaza el texto de ejemplo por dos cajas:
+1) Caja de Ingresar (<div id="cajaIngresar" class="caja">):
+   - Formulario <form id="formIngresar">
+   - Input correo: <input type="email" id="ingCorreo" class="campo" placeholder="Correo">
+   - Input clave:  <input type="password" id="ingClave" class="campo" placeholder="Contraseña">
+   - Botón:        <button type="submit" id="btnIngresar" class="boton">Ingresar</button>
+   - Error:        <p id="ingError" class="errorTexto"></p>
+
+2) Caja de Registrarse (<div id="cajaRegistrar" class="caja">):
+   - Formulario <form id="formRegistrar">
+   - Input nombre:    <input type="text" id="regNombre" class="campo" placeholder="Nombre completo">
+   - Input correo:    <input type="email" id="regCorreo" class="campo" placeholder="Correo electrónico">
+   - Input clave:     <input type="password" id="regClave" class="campo" placeholder="Contraseña (mín. 6)">
+   - Input confirmar: <input type="password" id="regConfirmar" class="campo" placeholder="Confirmar contraseña">
+   - Botón:           <button type="submit" id="btnRegistrar" class="boton">Crear cuenta</button>
+   - Error:           <p id="regError" class="errorTexto"></p>
+
+PASO 2 (En script.js, en ESPACIO DE TRABAJO 1):
+Crea la función registrarUsuario(evento):
+1. Llama a evento.preventDefault() para que no se recargue la página.
+2. Lee los 4 valores en variables en español:
+   - let nombre = $("#regNombre").val().trim();
+   - let correo = $("#regCorreo").val().trim().toLowerCase();
+   - let clave = $("#regClave").val().trim();
+   - let confirmar = $("#regConfirmar").val().trim();
+3. Valida paso a paso (si falla, escribe el error en #regError y haz return):
+   - Que ningún campo esté vacío.
+   - Que correo contenga "@".
+   - Que clave.length >= 6.
+   - Que clave === confirmar.
+4. Lee la lista actual: let usuarios = leerDatos(CLAVE_USUARIOS, []);
+5. Recorre con un for si ya existe un usuario con el mismo correo. Si existe, muestra error.
+6. Agrega el nuevo objeto al arreglo:
+   usuarios.push({ nombre: nombre, correo: correo, clave: clave, descuento: 15 });
+7. Guarda con: guardarDatos(CLAVE_USUARIOS, usuarios);
+8. Limpia el formulario con $("#formRegistrar")[0].reset(), borra #regError y llama a:
+   mostrarMensaje("Cuenta creada con éxito. Ahora puedes ingresar.");
+9. Conecta el evento: $("#formRegistrar").on("submit", registrarUsuario);
+
+======================================================================
+ITERACIÓN 1 — DÍA 2: Inicio de Sesión, Cabecera y Cierre de Sesión
+======================================================================
+Objetivo: Iniciar y cerrar sesión manteniendo el estado al recargar (HU-01).
+
+PASO 1 (En index.html, dentro de #seccionCuenta):
+Agrega una caja oculta para cuando el usuario ya inició sesión:
+- <div id="cajaPerfil" class="caja oculto">
+  - <h3 id="perfilNombre"></h3>
+  - <p id="perfilCorreo"></p>
+  - <p id="perfilDescuento"></p>
+  - <button type="button" id="btnCerrarSesion" class="boton btnPeligro">Cerrar sesión</button>
+- </div>
+
+PASO 2 (En script.js):
+1. Crea la función auxiliar obtenerUsuarioActivo():
+   - Retorna leerDatos(CLAVE_SESION, null);
+   (Esta función también la usarán Brayan Mamani y Cristopher.)
+2. Crea la función ingresarUsuario(evento):
+   - Usa evento.preventDefault().
+   - Lee let correo = $("#ingCorreo").val().trim().toLowerCase();
+   - Lee let clave = $("#ingClave").val().trim();
+   - Valida que no estén vacíos.
+   - Lee let usuarios = leerDatos(CLAVE_USUARIOS, []);
+   - Busca con un for si coincide correo y clave.
+   - Si coincide:
+     * guardarDatos(CLAVE_SESION, usuarioEncontrado);
+     * Llama a mostrarVistaCuenta();
+     * Llama a actualizarCabeceraUsuario();
+     * Limpia #formIngresar y llama a mostrarMensaje("Bienvenido/a " + usuarioEncontrado.nombre);
+   - Si NO coincide: escribe "Correo o contraseña incorrectos." en #ingError.
+3. Crea la función cerrarSesion():
+   - localStorage.removeItem(CLAVE_SESION);
+   - Llama a mostrarVistaCuenta() y actualizarCabeceraUsuario();
+   - Llama a mostrarMensaje("Sesión cerrada.");
+4. Crea la función mostrarVistaCuenta():
+   - Si obtenerUsuarioActivo() !== null: oculta #cajaIngresar y #cajaRegistrar (.hide()),
+     muestra #cajaPerfil (.show()) y llena #perfilNombre, #perfilCorreo y #perfilDescuento.
+   - Si es null: muestra #cajaIngresar y #cajaRegistrar y oculta #cajaPerfil.
+5. Conecta eventos:
+   - $("#formIngresar").on("submit", ingresarUsuario);
+   - $("#btnCerrarSesion").on("click", cerrarSesion);
+   - Llama a mostrarVistaCuenta() al iniciar $(document).ready().
+
+======================================================================
+ITERACIÓN 2 — DÍA 3: Control de Acceso (Invitado vs. Usuario)
+======================================================================
+Objetivo: Proteger acciones que requieren cuenta iniciada (HU-04).
+
+PASO 1 (En script.js):
+1. Crea una función compartida exigirSesion(accionTexto):
+   - let usuario = obtenerUsuarioActivo();
+   - Si usuario === null:
+     * mostrarMensaje("Debes iniciar sesión para " + accionTexto);
+     * Cambia automáticamente a #seccionCuenta (simula clic en el botón del menú de Cuenta).
+     * Retorna false;
+   - Si sí hay sesión, retorna true;
+2. Comparte el nombre exacto de exigirSesion(accionTexto) con Brayan Mamani y Cristopher
+   para que la llamen antes de guardar una reserva o publicar una reseña.
+
+======================================================================
+ITERACIÓN 2 — DÍA 4: Historial Personal en Mi Cuenta
+======================================================================
+Objetivo: Mostrar las reservas y reseñas del usuario activo desde localStorage (HU-04).
+
+PASO 1 (En index.html, dentro de #cajaPerfil):
+Agrega dos contenedores:
+- <h4>Mis reservas</h4>
+- <div id="historialReservas"></div>
+- <h4>Mis reseñas publicadas</h4>
+- <div id="historialResenas"></div>
+
+PASO 2 (En script.js):
+1. Crea la función cargarHistorialUsuario():
+   - let usuario = obtenerUsuarioActivo();
+   - Si usuario === null, haz return.
+   - Lee let reservas = leerDatos(CLAVE_RESERVAS, []);
+   - Filtra con un for las reservas donde reserva.correo === usuario.correo.
+   - Dibuja cada una como <div class="tarjeta"> dentro de #historialReservas (código, local, fecha, estado).
+     Si no hay ninguna, escribe "Aún no tienes reservas.".
+   - Lee let resenas = leerDatos(CLAVE_RESENAS, []);
+   - Filtra las reseñas donde resena.correo === usuario.correo.
+   - Dibuja cada una en #historialResenas (local, estrellas, comentario).
+     Si no hay ninguna, escribe "Aún no publicaste reseñas.".
+2. Llama a cargarHistorialUsuario() dentro de mostrarVistaCuenta() y cada vez que se abra #seccionCuenta.
+
+======================================================================
+ITERACIÓN 3 — DÍA 5: Integración Final del Equipo (HU-09)
+======================================================================
+Objetivo: Unir el código de los 4 integrantes en una sola carpeta sin errores.
+
+PASO 1: Recibe las secciones HTML de Nestor, Brayan Mamani y Cristopher y pégalas cada una
+        en su <section> correspondiente dentro de index.html maestro.
+PASO 2: Pega los bloques de código de cada compañero en su "ESPACIO DE TRABAJO" dentro de script.js.
+PASO 3: Reemplaza stilo.css con la versión final unificada de Cristopher.
+PASO 4: Abre la consola del navegador (F12 -> Console) y revisa que NO haya errores en rojo ni IDs repetidos.
+PASO 5: Verifica que actualizarCabeceraUsuario() y mostrarMensaje() funcionen desde cualquier sección.
+
+======================================================================
+ITERACIÓN 3 — DÍA 6: Pruebas de Aceptación (CP-01 y CP-04) (HU-10)
+======================================================================
+1. CP-01: Registra un usuario nuevo, recarga la página (F5) y verifica que puedes iniciar sesión.
+2. CP-04: Revisa que Mi Cuenta muestre tus reservas y reseñas; luego cierra sesión y comprueba
+          que exigirSesion() bloquee publicar reseña como Invitado.
+3. Prueba final en equipo: cierra el navegador por completo, vuelve a abrir con Live Server y
+   confirma que tu usuario y sesión siguen guardados en localStorage.

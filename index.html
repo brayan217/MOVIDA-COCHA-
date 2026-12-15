@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movida Cocha</title>
+  <link rel="stylesheet" href="stilo.css">
+  <!-- Biblioteca jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <!-- ========================================================= -->
+  <!-- CABECERA Y MENÚ PRINCIPAL (COMPARTIDO POR TODO EL EQUIPO) -->
+  <!-- ========================================================= -->
+  <header class="cabecera">
+    <div class="logo">movida<span>cocha</span></div>
+
+    <nav class="menu">
+      <button class="btnMenu activo" data-seccion="seccionInicio">Inicio</button>
+      <button class="btnMenu" data-seccion="seccionLocales">Locales</button>
+      <button class="btnMenu" data-seccion="seccionEventos">Eventos</button>
+      <button class="btnMenu" data-seccion="seccionReservas">Reservas</button>
+      <button class="btnMenu" data-seccion="seccionMuro">Muro</button>
+      <button class="btnMenu" data-seccion="seccionCuenta">Ingresar</button>
+    </nav>
+
+    <div id="infoUsuarioHeader" class="usuarioHeader">Invitado</div>
+  </header>
+
+  <!-- NOTIFICACIÓN GLOBAL (TOAST) -->
+  <div id="mensajeFlotante" class="mensaje oculto"></div>
+
+  <main class="contenedor">
+
+    <!-- ======================================================= -->
+    <!-- MÓDULO 1: INICIO Y LOCALES (NESTOR MARAZA)              -->
+    <!-- ======================================================= -->
+    <section id="seccionInicio" class="seccion">
+      <h1>La noche de Cochabamba en un solo lugar</h1>
+      <p>Descubre locales, eventos y reserva tu mesa con código. El pago se realiza en el local.</p>
+
+      <div class="caja">
+        <input type="text" id="buscarRapido" class="campo" placeholder="Buscar local o zona...">
+        <button id="btnBuscarRapido" class="boton">Buscar</button>
+      </div>
+    </section>
+
+    <section id="seccionLocales" class="seccion oculto">
+      <h2>Directorio de Locales</h2>
+      <input type="text" id="buscarLocal" class="campo" placeholder="Filtrar por nombre, tipo o zona...">
+      <p id="contadorLocales">Locales encontrados: 0</p>
+
+      <!-- Aquí se dibujan las tarjetas de locales desde script.js -->
+      <div id="listaLocales" class="grilla"></div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- MÓDULO 2: EVENTOS Y RESERVAS (BRAYAN MAMANI)            -->
+    <!-- ======================================================= -->
+    <section id="seccionEventos" class="seccion oculto">
+      <h2>Agenda de Eventos</h2>
+      <!-- Aquí se dibujan los eventos desde script.js -->
+      <div id="listaEventos" class="grilla"></div>
+    </section>
+
+    <section id="seccionReservas" class="seccion oculto">
+      <h2>Reservar Mesa o Entrada</h2>
+      <div class="caja">
+        <!-- Brayan Mamani completa aquí el formulario de reserva y código MC-R-XXXX -->
+        <p>Formulario de reservas y generador de código único.</p>
+      </div>
+      <div id="listaReservas"></div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- MÓDULO 3: MURO COMUNITARIO (CRISTOPHER TABOADA VIA)     -->
+    <!-- ======================================================= -->
+    <section id="seccionMuro" class="seccion oculto">
+      <h2>Muro de la Comunidad</h2>
+      <div class="caja">
+        <!-- Cristopher completa aquí estrellas, comentario y subida de imagen Base64 -->
+        <p>Formulario para publicar reseña con foto y estrellas.</p>
+      </div>
+      <div id="listaResenas"></div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- MÓDULO 4: AUTENTICACIÓN Y CUENTA (BRAYAN FLORE)         -->
+    <!-- ======================================================= -->
+    <section id="seccionCuenta" class="seccion oculto">
+      <h2>Ingresar / Registrarse</h2>
+      <div class="caja">
+        <!-- Brayan Flore completa aquí los formularios de Ingresar, Registrarse y Mi Cuenta -->
+        <p>Formularios de inicio de sesión, registro y perfil de usuario.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    Movida Cocha · Proyecto Diseño Web II · HTML, CSS, JavaScript y jQuery
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
