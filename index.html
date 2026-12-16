@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,7 @@
   <!-- Biblioteca jQuery -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
+
 <body>
 
   <!-- ========================================================= -->
@@ -49,7 +51,15 @@
     <section id="seccionLocales" class="seccion oculto">
       <h2>Directorio de Locales</h2>
       <input type="text" id="buscarLocal" class="campo" placeholder="Filtrar por nombre, tipo o zona...">
+      <div id="chipsTipo">
+        <button type="button" class="chip chipTipo activo" data-tipo="Todos">Todos</button>
+        <button type="button" class="chip chipTipo" data-tipo="Discoteca">Discoteca</button>
+        <button type="button" class="chip chipTipo" data-tipo="Pub">Pub</button>
+        <button type="button" class="chip chipTipo" data-tipo="Bar">Bar</button>
+        <button type="button" class="chip chipTipo" data-tipo="Karaoke">Karaoke</button>
+      </div>
       <p id="contadorLocales">Locales encontrados: 0</p>
+      <p id="sinLocales" class="oculto">No se encontraron locales con esos filtros.</p>
 
       <!-- Aquí se dibujan las tarjetas de locales desde script.js -->
       <div id="listaLocales" class="grilla"></div>
@@ -104,4 +114,5 @@
 
   <script src="script.js"></script>
 </body>
+
 </html>
