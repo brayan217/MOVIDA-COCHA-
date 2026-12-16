@@ -116,6 +116,43 @@ $(document).ready(function () {
   // ===================================================================
   // Aquí se agregan las funciones de registro, login y perfil usando CLAVE_USUARIOS y CLAVE_SESION.
 
+    actualizarCabeceraUsuario = function () {
+    let sesion = leerDatos(CLAVE_SESION, null);
+    if (sesion !== null) {
+      $("#infoUsuarioHeader").html("Hola, " + sesion.nombre + " <button id='btnCerrarSesion' class='boton'>Cerrar sesión</button>");
+    } else {
+      $("#infoUsuarioHeader").text("Invitado");
+    }
+  };
+  actualizarCabeceraUsuario();
+
+  function ingresarUsuario() {
+    let correo = $("#loginCorreo").val();
+    let clave = $("#loginClave").val();
+    let usuarios = leerDatos(CLAVE_USUARIOS, []);
+
+    for (let i = 0; i < usuarios.length; i++) {
+      if (usuarios[i].correo === correo && usuarios[i].clave === clave) {
+        guardarDatos(CLAVE_SESION, usuarios[i]);
+        actualizarCabeceraUsuario();
+        mostrarMensaje("Bienvenido " + usuarios[i].nombre);
+        $("#loginCorreo").val("");
+        $("#loginClave").val("");
+        return;
+      }
+    }
+
+    mostrarMensaje("Correo o contraseña incorrectos");
+  }
+
+  $("#btnIngresar").on("click", ingresarUsuario);
+
+  $(document).on("click", "#btnCerrarSesion", function () {
+    localStorage.removeItem(CLAVE_SESION);
+    actualizarCabeceraUsuario();
+    mostrarMensaje("Sesión cerrada");
+  });
+
 
   // ===================================================================
   // ESPACIO DE TRABAJO 2: NESTOR MARAZA (Inicio y Directorio de Locales)
