@@ -11,15 +11,15 @@
 
 body {
   font-family: Arial, sans-serif;
-  background-color: #08050f;
-  color: #f4f4f8;
+  background-color: #050505;
+  color: #F5F5F5;
   line-height: 1.5;
 }
 
 /* Cabecera y menú */
 .cabecera {
-  background-color: #140f24;
-  border-bottom: 1px solid #2d224a;
+  background-color: #121212;
+  border-bottom: 1px solid #0277BD;
   padding: 14px 20px;
   display: flex;
   flex-wrap: wrap;
@@ -31,11 +31,11 @@ body {
 .logo {
   font-size: 22px;
   font-weight: bold;
-  color: #ffffff;
+  color: #F5F5F5;
 }
 
 .logo span {
-  color: #ff2e88;
+  color: #00E5FF;
 }
 
 .menu {
@@ -46,8 +46,8 @@ body {
 
 .btnMenu {
   background-color: transparent;
-  color: #cbd5e1;
-  border: 1px solid #352854;
+  color: #E1F5FE;
+  border: 1px solid #0277BD;
   padding: 8px 12px;
   border-radius: 6px;
   cursor: pointer;
@@ -55,14 +55,14 @@ body {
 
 .btnMenu:hover,
 .btnMenu.activo {
-  background-color: #ff2e88;
-  border-color: #ff2e88;
-  color: #ffffff;
+  background-color: #00E5FF;
+  border-color: #00E5FF;
+  color: #050505;
 }
 
 .usuarioHeader {
   font-size: 14px;
-  color: #22d3ee;
+  color: #80D8FF;
 }
 
 /* Contenedor principal */
@@ -75,13 +75,13 @@ body {
 .seccion h1,
 .seccion h2 {
   margin-bottom: 12px;
-  color: #22d3ee;
+  color: #80D8FF;
 }
 
 /* Cajas, tarjetas y grillas */
 .caja {
-  background-color: #140f24;
-  border: 1px solid #2d224a;
+  background-color: #121212;
+  border: 1px solid #0277BD;
   border-radius: 8px;
   padding: 16px;
   margin: 14px 0;
@@ -95,20 +95,20 @@ body {
 }
 
 .tarjeta {
-  background-color: #1c1533;
-  border: 1px solid #352854;
-  border-left: 4px solid #ff2e88;
+  background-color: #121212;
+  border: 1px solid #0277BD;
+  border-left: 4px solid #00E5FF;
   border-radius: 8px;
   padding: 14px;
 }
 
 .tarjeta h3 {
-  color: #ffffff;
+  color: #F5F5F5;
   margin-bottom: 6px;
 }
 
 .tarjeta p {
-  color: #cbd5e1;
+  color: #E1F5FE;
   font-size: 14px;
   margin-bottom: 6px;
 }
@@ -117,16 +117,16 @@ body {
 .campo {
   padding: 9px 10px;
   border-radius: 6px;
-  border: 1px solid #44356b;
-  background-color: #0e0a1a;
-  color: #ffffff;
+  border: 1px solid #0277BD;
+  background-color: #050505;
+  color: #F5F5F5;
   font-size: 14px;
   margin: 4px 4px 8px 0;
 }
 
 .boton {
-  background-color: #ff2e88;
-  color: #ffffff;
+  background-color: #00E5FF;
+  color: #050505;
   border: none;
   padding: 9px 14px;
   border-radius: 6px;
@@ -135,7 +135,7 @@ body {
 }
 
 .boton:hover {
-  background-color: #d91c6e;
+  background-color: #00B0FF;
 }
 
 /* Notificación y utilidades */
@@ -144,8 +144,8 @@ body {
   margin: 12px auto 0;
   padding: 10px 14px;
   border-radius: 6px;
-  background-color: #166534;
-  color: #ffffff;
+  background-color: #0277BD;
+  color: #F5F5F5;
   text-align: center;
 }
 
@@ -157,7 +157,7 @@ body {
   text-align: center;
   padding: 20px;
   margin-top: 40px;
-  color: #94a3b8;
+  color: #80D8FF;
   font-size: 13px;
-  border-top: 1px solid #2d224a;
+  border-top: 1px solid #0277BD;
 }
