@@ -58,21 +58,115 @@
     <!-- ======================================================= -->
     <!-- MÓDULO 2: EVENTOS Y RESERVAS (BRAYAN MAMANI)            -->
     <!-- ======================================================= -->
-    <section id="seccionEventos" class="seccion oculto">
+
+
+         <!-- ------------------------------------->
+         <!-- Seccion Eventos -->
+         <!-- ------------------------------------->
+
+<section id="seccionEventos" class="seccion oculto">
       <h2>Agenda de Eventos</h2>
-      <!-- Aquí se dibujan los eventos desde script.js -->
+
+      <div id="chipsGenero" class="chips">
+        <button class="chip activo" data-genero="todos">Todos</button>
+        <button class="chip" data-genero="Tech House">Tech House</button>
+        <button class="chip" data-genero="Rock">Rock</button>
+        <button class="chip" data-genero="Reggaetón">Reggaetón</button>
+        <button class="chip" data-genero="Cumbia">Cumbia</button>
+        <button class="chip" data-genero="Electrónica">Electrónica</button>
+      </div>
+
+      <div class="filtro-fecha">
+        <label for="filtroFechaEvento">Filtrar por fecha:</label>
+        <select id="filtroFechaEvento" class="campo">
+          <option value="todas">Todas las fechas</option>
+          <option value="hoy">Hoy</option>
+          <option value="semana">Esta semana</option>
+          <option value="mes">Este mes</option>
+        </select>
+      </div>
+
+      <p id="contadorEventos">Eventos encontrados: 0</p>
       <div id="listaEventos" class="grilla"></div>
     </section>
 
     <section id="seccionReservas" class="seccion oculto">
       <h2>Reservar Mesa o Entrada</h2>
-      <div class="caja">
-        <!-- Brayan Mamani completa aquí el formulario de reserva y código MC-R-XXXX -->
-        <p>Formulario de reservas y generador de código único.</p>
-      </div>
-      <div id="listaReservas"></div>
-    </section>
 
+      <div class="pestanas">
+        <button class="pestana activa" data-tipo="lounge">Lounge / Mesa</button>
+        <button class="pestana" data-tipo="entrada">Entrada general</button>
+      </div>
+
+      <form id="formReservaMesa" class="caja form-reserva">
+        <h3>Reserva de Lounge / Mesa</h3>
+
+        <label for="mesaLocal">Local:</label>
+        <select id="mesaLocal" class="campo" required></select>
+
+        <label for="mesaFecha">Fecha:</label>
+        <input type="date" id="mesaFecha" class="campo" required>
+
+        <label for="mesaHora">Hora:</label>
+        <input type="time" id="mesaHora" class="campo" required>
+
+        <label for="mesaPersonas">Número de personas:</label>
+        <input type="number" id="mesaPersonas" class="campo" min="2" max="20" required>
+
+        <label for="mesaNombre">Nombre del titular:</label>
+        <input type="text" id="mesaNombre" class="campo" required>
+
+        <button type="submit" class="boton">Reservar mesa</button>
+      </form>
+
+      <form id="formReservaEntrada" class="caja form-reserva oculto">
+        <h3>Entrada general</h3>
+
+        <label for="entradaEvento">Evento:</label>
+        <select id="entradaEvento" class="campo" required></select>
+
+        <label for="entradaCantidad">Cantidad de entradas:</label>
+        <input type="number" id="entradaCantidad" class="campo" min="1" max="10" required>
+
+        <label for="entradaNombre">Nombre del titular:</label>
+        <input type="text" id="entradaNombre" class="campo" required>
+
+        <button type="submit" class="boton">Reservar entrada</button>
+      </form>
+
+      <h3>Mis reservas</h3>
+      <div id="listaReservas" class="grilla"></div>
+
+      <!-- ===== HU-03: VALIDACIÓN Y CONSUMO MÍNIMO (BRAYAN MAMANI) ===== -->
+      <div class="caja" id="cajaConsumoMinimo">
+        <h3>Reserva con consumo mínimo (HU-03)</h3>
+
+        <form id="formReservaConsumo" novalidate>
+          <label for="consumoNombre">Nombre:</label>
+          <input type="text" id="consumoNombre" class="campo" required>
+
+          <label for="consumoCorreo">Correo:</label>
+          <input type="email" id="consumoCorreo" class="campo" required>
+
+          <label for="consumoPersonas">Personas (2 a 20):</label>
+          <input type="number" id="consumoPersonas" class="campo" min="2" max="20" required>
+
+          <label for="consumoEspacio">Espacio:</label>
+          <select id="consumoEspacio" class="campo" required>
+            <option value="">Selecciona un espacio</option>
+            <option value="Lounge" data-minimo="300">Lounge (mín. Bs 300)</option>
+            <option value="Mesa VIP" data-minimo="200">Mesa VIP (mín. Bs 200)</option>
+            <option value="Mesa normal" data-minimo="120">Mesa normal (mín. Bs 120)</option>
+            <option value="Barra" data-minimo="80">Barra (mín. Bs 80)</option>
+          </select>
+
+          <p id="consumoTotal" class="consumo-minimo">Consumo mínimo total: Bs 0</p>
+          <p id="consumoError" class="error oculto"></p>
+
+          <button type="submit" class="boton">Calcular y reservar</button>
+        </form>
+      </div>
+    </section>
     <!-- ======================================================= -->
     <!-- MÓDULO 3: MURO COMUNITARIO (CRISTOPHER TABOADA VIA)     -->
     <!-- ======================================================= -->
@@ -103,5 +197,7 @@
   </footer>
 
   <script src="script.js"></script>
+    <script src="script.js"></script>
+  <script src="eventos-reservas.js"></script>
 </body>
 </html>
