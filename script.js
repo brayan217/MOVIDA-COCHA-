@@ -14,7 +14,7 @@ const CLAVE_RESERVAS = "mc_reservas";
 const CLAVE_RESENAS  = "mc_resenas";
 
 // ---------------------------------------------------------------------
-// 2. FUNCIONES SIMPLES PARA GUARDAR Y LEER EN LOCALSTORAGE
+// 2. FUNCIONES PARA GUARDAR Y LEER EN LOCALSTORAGE
 // ---------------------------------------------------------------------
 function guardarDatos(clave, datos) {
   let textoJson = JSON.stringify(datos);
@@ -63,10 +63,12 @@ function cargarDatosIniciales() {
   let locales = leerDatos(CLAVE_LOCALES, []);
   if (locales.length === 0) {
     locales = [
-      { id: 1, nombre: "Sónar Club", tipo: "Discoteca", zona: "Centro", cover: 70 },
-      { id: 2, nombre: "La Muela del Diablo", tipo: "Pub", zona: "Cala Cala", cover: 40 },
-      { id: 3, nombre: "Cielo Roto Rooftop", tipo: "Bar", zona: "Recoleta", cover: 50 },
-      { id: 4, nombre: "Karaoke Tanque", tipo: "Karaoke", zona: "Zona Norte", cover: 30 }
+      { id: 1, nombre: "Sónar Club", tipo: "Discoteca", zona: "Centro", direccion: "Av. Ayacucho #245", cover: 70, rating: 4.7, abre: 23, cierra: 7, oferta: "2x1 hasta la 01:00" },
+      { id: 2, nombre: "La Muela del Diablo", tipo: "Pub", zona: "Cala Cala", direccion: "Calle San Martín #112", cover: 40, rating: 3.5, abre: 18, cierra: 5, oferta: "Happy hour 20:00 a 22:00" },
+      { id: 3, nombre: "Cielo Roto Rooftop", tipo: "Bar", zona: "Recoleta", direccion: "Av. Arenales #333", cover: 50, rating: 4.2, abre: 12, cierra: 2, oferta: "Desayunos de fin de semana" },
+      { id: 4, nombre: "Karaoke Tanque", tipo: "Karaoke", zona: "Zona Norte", direccion: "Av. Universitaria #555", cover: 30, rating: 4.0, abre: 20, cierra: 6, oferta: "Karaoke ilimitado los domingos" },
+      { id: 5, nombre: "Bar El Local", tipo: "Bar", zona: "Centro", direccion: "Calle Ballivián #89", cover: 60, rating: 4.5, abre: 11, cierra: 3, oferta: "1x1 happy hour" },
+      { id: 6, nombre: "Queru Queru", tipo: "Discoteca", zona: "Zona Norte", direccion: "Av. Kanata #222", cover: 75, rating: 4.3, abre: 22, cierra: 6, oferta: "Bebidas a mitad de precio antes de la 1:00" }
     ];
     guardarDatos(CLAVE_LOCALES, locales);
   }
@@ -116,10 +118,21 @@ $(document).ready(function () {
   // ===================================================================
   // Aquí se agregan las funciones de registro, login y perfil usando CLAVE_USUARIOS y CLAVE_SESION.
 
-
   // ===================================================================
   // ESPACIO DE TRABAJO 2: NESTOR MARAZA (Inicio y Directorio de Locales)
   // ===================================================================
+  let tipoSeleccionado = "Todos";
+
+  function estaAbiertoAhora(abre, cierra) {
+    let horaActual = new Date().getHours();
+    if (abre < cierra) {
+      return horaActual >= abre && horaActual < cierra;
+    } else {
+      // Cierra de madrugada (ej. abre 23, cierra 5)
+      return horaActual >= abre || horaActual < cierra;
+    }
+  }
+
   function mostrarLocalesBase() {
     let locales = leerDatos(CLAVE_LOCALES, []);
     $("#listaLocales").empty();
@@ -140,6 +153,69 @@ $(document).ready(function () {
   }
   mostrarLocalesBase();
 
+  // Función para filtrar locales mientras se escribe
+  function filtrarLocales() {
+    let textoBuscado = $("#buscarLocal").val().trim().toLowerCase();
+    let locales = leerDatos(CLAVE_LOCALES, []);
+    let resultado = [];
+    for (let i = 0; i < locales.length; i++) {
+      let local = locales[i];
+      // Filtrar por tipo de chip
+      if (tipoSeleccionado !== "Todos" && local.tipo !== tipoSeleccionado) {
+        continue;
+      }
+      let nombre = (local.nombre + " " + local.tipo + " " + local.zona).toLowerCase();
+      if (nombre.indexOf(textoBuscado) !== -1) {
+        resultado.push(local);
+      }
+    }
+    dibujarLocales(resultado);
+  }
+
+  // Función para dibujar la lista de locales
+  function dibujarLocales(lista) {
+    $("#listaLocales").empty();
+    $("#contadorLocales").text("Locales encontrados: " + lista.length);
+    if (lista.length === 0) {
+      $("#sinLocales").show();
+      return;
+    }
+    $("#sinLocales").hide();
+    for (let i = 0; i < lista.length; i++) {
+      let local = lista[i];
+      let estado = estaAbiertoAhora(local.abre, local.cierra) ? "Abierto ahora" : "Cerrado";
+      let tarjeta = `
+        <div class="tarjeta local">
+          <h3>${local.nombre}</h3>
+          <p>${local.tipo} · Zona: ${local.zona}</p>
+          <p>Cover: Bs ${local.cover} - ${estado}</p>
+        </div>
+      `;
+      $("#listaLocales").append(tarjeta);
+    }
+  }
+
+  // Conectar evento de filtrado en tiempo real
+  $("#buscarLocal").on("keyup", filtrarLocales);
+
+  // Conectar buscador rápido del Inicio
+  $("#btnBuscarRapido").on("click", function () {
+    let texto = $("#buscarRapido").val().trim();
+    $("#buscarLocal").val(texto);
+    $(".seccion").hide();
+    $("#seccionLocales").fadeIn(200);
+    $(".btnMenu").removeClass("activo");
+    $("button[data-seccion='seccionLocales']").addClass("activo");
+    filtrarLocales();
+  });
+
+  // Conectar chips de categoría
+  $(".chipTipo").on("click", function () {
+    $(".chipTipo").removeClass("activo");
+    $(this).addClass("activo");
+    tipoSeleccionado = $(this).data("tipo");
+    filtrarLocales();
+  });
 
   // ===================================================================
   // ESPACIO DE TRABAJO 3: BRAYAN MAMANI (Eventos y Reservas con Código)
@@ -166,6 +242,6 @@ $(document).ready(function () {
   // ===================================================================
   // ESPACIO DE TRABAJO 4: CRISTOPHER TABOADA VIA (Muro y Fotos Base64)
   // ===================================================================
-  // Aquí se agregan las funciones de publicar reseña, estrellas, likes y leerImagenBase64().
+  // Aquí se agregan las funciones de publicar reseña, estrellas, likes y leerImagenBase64();
 
 });
