@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -182,11 +183,57 @@
     <!-- ======================================================= -->
     <section id="seccionMuro" class="seccion oculto">
       <h2>Muro de la Comunidad</h2>
+
       <div class="caja">
-        <!-- Cristopher completa aquí estrellas, comentario y subida de imagen Base64 -->
-        <p>Formulario para publicar reseña con foto y estrellas.</p>
+        <h3>Publicar reseña</h3>
+
+        <form id="formResena">
+
+          <label for="localResena">Selecciona un local:</label>
+          <br>
+
+          <select id="localResena" class="campo" required>
+            <option value="">Seleccionar local</option>
+          </select>
+
+          <br>
+
+          <label>Calificación:</label>
+
+          <div id="estrellasResena">
+            <span data-valor="1">★</span>
+            <span data-valor="2">★</span>
+            <span data-valor="3">★</span>
+            <span data-valor="4">★</span>
+            <span data-valor="5">★</span>
+          </div>
+
+          <p id="textoCalificacion">Selecciona una calificación</p>
+
+          <br>
+
+          <label for="comentarioResena">Comentario:</label>
+          <br>
+
+          <textarea id="comentarioResena"
+            class="campo"
+            rows="5"
+            cols="40"
+            maxlength="300"
+            placeholder="Escribe tu comentario."
+            required></textarea>
+
+          <p id="contadorCaracteres">0 / 300 caracteres</p>
+
+          <br>
+
+          <button type="submit" class="boton">Publicar</button>
+
+        </form>
       </div>
+
       <div id="listaResenas"></div>
+
     </section>
 
     <!-- ======================================================= -->
@@ -209,9 +256,9 @@
     Movida Cocha · Proyecto Diseño Web II · HTML, CSS, JavaScript y jQuery
   </footer>
 
-  <script src="script.js"></script>
     <script src="script.js"></script>
   <script src="eventos-reservas.js"></script>
+  <script src="muro-movida-cocha.js"></script>
 </body>
 
 </html>

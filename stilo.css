@@ -1,3 +1,4 @@
+
 /* =========================================================
    MOVIDA COCHA — ESTILOS BASE SENCILLOS
    Tema oscuro nocturno compartido por todo el equipo
@@ -160,4 +161,36 @@ body {
   color: #80D8FF;
   font-size: 13px;
   border-top: 1px solid #0277BD;
+}
+
+/* =========================================================
+   MURO COMUNITARIO - CRISTOPHER TABOADA VIA
+   ========================================================= */
+
+#estrellasResena span {
+  font-size: 30px;
+  color: gray;
+  cursor: pointer;
+}
+
+#estrellasResena .seleccionada {
+  color: #facc15;
+}
+
+#textoCalificacion {
+  font-size: 14px;
+  color: #E1F5FE;
+}
+
+#listaResenas .estrellasPublicadas {
+  color: #facc15;
+  font-size: 22px;
+}
+
+#listaResenas .tarjeta {
+  margin-bottom: 14px;
+}
+
+#comentarioResena {
+  max-width: 100%;
 }
