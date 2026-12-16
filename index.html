@@ -76,14 +76,38 @@
     <!-- ======================================================= -->
     <!-- MÓDULO 3: MURO COMUNITARIO (CRISTOPHER TABOADA VIA)     -->
     <!-- ======================================================= -->
-    <section id="seccionMuro" class="seccion oculto">
-      <h2>Muro de la Comunidad</h2>
-      <div class="caja">
-        <!-- Cristopher completa aquí estrellas, comentario y subida de imagen Base64 -->
-        <p>Formulario para publicar reseña con foto y estrellas.</p>
-      </div>
-      <div id="listaResenas"></div>
-    </section>
+   
+<section id="seccionMuro" class="seccion oculto">
+  <h2>Muro de la Comunidad</h2>
+
+  <div class="caja">
+    <h3>Publicar reseña</h3>
+
+    <form id="formResena">
+      <label>Selecciona un local:</label>
+      <br>
+      <select id="localResena" class="campo" required>
+        <option value="">Seleccionar local</option>
+      </select>
+
+      <br>
+
+      <label>Comentario:</label>
+      <br>
+      <textarea id="comentarioResena" class="campo"
+        rows="5" cols="40" maxlength="300"
+        placeholder="Escribe tu comentario." required></textarea>
+
+      <p id="contadorCaracteres">0 / 300 caracteres</p>
+
+      <br>
+      <button type="submit" class="boton">Publicar</button>
+    </form>
+  </div>
+
+  <div id="listaResenas"></div>
+</section>
+
 
     <!-- ======================================================= -->
     <!-- MÓDULO 4: AUTENTICACIÓN Y CUENTA (BRAYAN FLORE)         -->
@@ -103,5 +127,6 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="muro-movida-cocha.js"></script>
 </body>
 </html>
