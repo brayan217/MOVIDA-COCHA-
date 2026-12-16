@@ -14,7 +14,7 @@ const CLAVE_RESERVAS = "mc_reservas";
 const CLAVE_RESENAS  = "mc_resenas";
 
 // ---------------------------------------------------------------------
-// 2. FUNCIONES SIMPLES PARA GUARDAR Y LEER EN LOCALSTORAGE
+// 2. FUNCIONES PARA GUARDAR Y LEER EN LOCALSTORAGE
 // ---------------------------------------------------------------------
 function guardarDatos(clave, datos) {
   let textoJson = JSON.stringify(datos);
