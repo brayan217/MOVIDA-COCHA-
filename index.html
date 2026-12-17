@@ -28,6 +28,7 @@
     </nav>
 
     <div id="infoUsuarioHeader" class="usuarioHeader">Invitado</div>
+    <span id="relojHeader">00:00</span>
   </header>
 
   <!-- NOTIFICACIÓN GLOBAL (TOAST) -->
@@ -50,13 +51,28 @@
 
     <section id="seccionLocales" class="seccion oculto">
       <h2>Directorio de Locales</h2>
-      <input type="text" id="buscarLocal" class="campo" placeholder="Filtrar por nombre, tipo o zona...">
-      <div id="chipsTipo">
-        <button type="button" class="chip chipTipo activo" data-tipo="Todos">Todos</button>
-        <button type="button" class="chip chipTipo" data-tipo="Discoteca">Discoteca</button>
-        <button type="button" class="chip chipTipo" data-tipo="Pub">Pub</button>
-        <button type="button" class="chip chipTipo" data-tipo="Bar">Bar</button>
-        <button type="button" class="chip chipTipo" data-tipo="Karaoke">Karaoke</button>
+      <div class="filtros">
+        <input type="text" id="buscarLocal" class="campo" placeholder="Filtrar por nombre, tipo o zona...">
+        <div id="chipsTipo">
+          <button type="button" class="chip chipTipo activo" data-tipo="Todos">Todos</button>
+          <button type="button" class="chip chipTipo" data-tipo="Discoteca">Discoteca</button>
+          <button type="button" class="chip chipTipo" data-tipo="Pub">Pub</button>
+          <button type="button" class="chip chipTipo" data-tipo="Bar">Bar</button>
+          <button type="button" class="chip chipTipo" data-tipo="Karaoke">Karaoke</button>
+        </div>
+        <select id="filtroZona" class="campo">
+          <option value="Todas">Todas las zonas</option>
+          <option value="Centro">Centro</option>
+          <option value="Cala Cala">Cala Cala</option>
+          <option value="Recoleta">Recoleta</option>
+          <option value="Zona Norte">Zona Norte</option>
+          <option value="Queru Queru">Queru Queru</option>
+        </select>
+        <select id="filtroOrden" class="campo">
+          <option value="rating">Mejor valorados</option>
+          <option value="menorCover">Cover más bajo</option>
+          <option value="mayorCover">Cover más alto</option>
+        </select>
       </div>
       <p id="contadorLocales">Locales encontrados: 0</p>
       <p id="sinLocales" class="oculto">No se encontraron locales con esos filtros.</p>
@@ -201,6 +217,16 @@
     </section>
 
   </main>
+
+  <div id="modalDetalleLocal" class="modalFondo oculto">
+    <div class="modalCaja">
+      <h3 id="detalleNombre"></h3>
+      <p id="detalleInfo"></p>
+      <p id="detalleOferta"></p>
+      <button type="button" id="btnIrAReservar" class="boton">Reservar en este local</button>
+      <button type="button" id="btnCerrarDetalle" class="boton">Cerrar</button>
+    </div>
+  </div>
 
   <footer class="pie">
     Movida Cocha · Proyecto Diseño Web II · HTML, CSS, JavaScript y jQuery
