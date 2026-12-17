@@ -194,3 +194,13 @@ body {
 #comentarioResena {
   max-width: 100%;
 }
+
+/* Fotografias del muro comunitario */
+#listaResenas .fotoPublicada {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  border-radius: 10px;
+  margin: 10px 0;
+}

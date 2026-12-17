@@ -34,6 +34,76 @@ $(document).ready(function () {
     $("#textoCalificacion").text(calificacion + " de 5 estrellas");
   });
 
+  // Validar fotografia seleccionada
+  $("#fotoResena").on("change", function () {
+
+    let archivo = this.files[0];
+
+    if (!archivo) {
+      return;
+    }
+
+    if (!archivo.type.startsWith("image/")) {
+      mostrarMensaje("Selecciona un archivo de imagen");
+      $(this).val("");
+      return;
+    }
+
+  });
+
+  // Comprimir fotografia mediante Canvas
+  function comprimirImagen(archivo, alTerminar) {
+
+    let lector = new FileReader();
+
+    lector.onload = function (e) {
+
+      let imagen = new Image();
+
+      imagen.onload = function () {
+
+        let canvas = document.createElement("canvas");
+        let contexto = canvas.getContext("2d");
+
+        let ancho = imagen.width;
+        let alto = imagen.height;
+        let maximo = 800;
+
+        // Reducir dimensiones proporcionalmente
+        if (ancho > maximo || alto > maximo) {
+
+          let escala = maximo / Math.max(ancho, alto);
+
+          ancho = Math.max(1, Math.round(ancho * escala));
+          alto = Math.max(1, Math.round(alto * escala));
+        }
+
+        canvas.width = ancho;
+        canvas.height = alto;
+
+        // Dibujar la imagen reducida
+        contexto.drawImage(imagen, 0, 0, ancho, alto);
+
+        // Convertir imagen a Base64
+        let base64 = canvas.toDataURL("image/jpeg", 0.7);
+
+        alTerminar(base64);
+      };
+
+      imagen.onerror = function () {
+        mostrarMensaje("No se pudo procesar la imagen");
+      };
+
+      imagen.src = e.target.result;
+    };
+
+    lector.onerror = function () {
+      mostrarMensaje("No se pudo leer el archivo");
+    };
+
+    lector.readAsDataURL(archivo);
+  }
+
   // Mostrar resenas guardadas
   function mostrarResenas() {
 
@@ -51,6 +121,7 @@ $(document).ready(function () {
 
       // Mostrar estrellas
       if (resena.calificacion) {
+
         let estrellas = "";
 
         for (let j = 0; j < resena.calificacion; j++) {
@@ -61,8 +132,18 @@ $(document).ready(function () {
           $("<p>").text(estrellas).addClass("estrellasPublicadas")
         );
       }
+           tarjeta.append($("<p>").text(resena.comentario));
 
-      tarjeta.append($("<p>").text(resena.comentario));
+      // Mostrar fotografia de la resena
+      if (resena.foto) {
+        tarjeta.append(
+          $("<img>")
+            .attr("src", resena.foto)
+            .attr("alt", "Fotografía de la reseña")
+            .addClass("fotoPublicada")
+        );
+      }
+
       tarjeta.append($("<p>").text(resena.fecha));
 
       $("#listaResenas").prepend(tarjeta);
@@ -100,27 +181,55 @@ $(document).ready(function () {
       correo: sesion ? sesion.correo : null,
       comentario: comentario,
       calificacion: calificacion,
+      foto: null,
       fecha: new Date().toLocaleString()
     };
 
+    // Obtener fotografia seleccionada
+    let archivo = $("#fotoResena")[0].files[0];
+
     // Guardar resena
-    let resenas = leerDatos(CLAVE_RESENAS, []);
-    resenas.push(resena);
+    function guardarResena() {
 
-    guardarDatos(CLAVE_RESENAS, resenas);
+      let resenas = leerDatos(CLAVE_RESENAS, []);
+      resenas.push(resena);
 
-    mostrarResenas();
+      try {
+        guardarDatos(CLAVE_RESENAS, resenas);
+      } catch (error) {
+        mostrarMensaje("No hay espacio para guardar la reseña");
+        return;
+      }
 
-    // Limpiar formulario
-    $("#formResena")[0].reset();
-    $("#contadorCaracteres").text("0 / 300 caracteres");
+      mostrarResenas();
 
-    calificacion = 0;
+      // Limpiar formulario
+      $("#formResena")[0].reset();
+      $("#contadorCaracteres").text("0 / 300 caracteres");
 
-    $("#estrellasResena span").removeClass("seleccionada");
-    $("#textoCalificacion").text("Selecciona una calificación");
+      calificacion = 0;
 
-    mostrarMensaje("Reseña publicada correctamente");
+      $("#estrellasResena span").removeClass("seleccionada");
+      $("#textoCalificacion").text("Selecciona una calificación");
+
+      mostrarMensaje("Reseña publicada correctamente");
+    }
+
+    // Comprobar si existe una fotografia
+    if (archivo) {
+
+      comprimirImagen(archivo, function (base64) {
+
+        resena.foto = base64;
+        guardarResena();
+
+      });
+
+    } else {
+
+      guardarResena();
+
+    }
 
   });
 
