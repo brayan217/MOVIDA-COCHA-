@@ -6,6 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Movida Cocha</title>
   <link rel="stylesheet" href="stilo.css">
+  <!-- Fuentes del rediseño (hero) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- Biblioteca jQuery -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
@@ -40,12 +44,74 @@
     <!-- MÓDULO 1: INICIO Y LOCALES (NESTOR MARAZA)              -->
     <!-- ======================================================= -->
     <section id="seccionInicio" class="seccion">
-      <h1>La noche de Cochabamba en un solo lugar</h1>
-      <p>Descubre locales, eventos y reserva tu mesa con código. El pago se realiza en el local.</p>
+      <!-- HERO (rediseño) — solo presentación. Usa los IDs de Nestor sin cambiar script.js -->
+      <div class="hero">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="badge-live"><span class="live-dot"></span> Cochabamba · <span id="relojInicio">--:--</span> en vivo</span>
+            <h1>La noche de Cochabamba,<br><span class="text-grad">en un solo lugar.</span></h1>
+            <p class="hero-sub">Descubre locales, eventos y ofertas de la ciudad. Reserva tu mesa o entrada y recibe un <strong>código por correo</strong>; el consumo se paga en el local.</p>
 
-      <div class="caja">
-        <input type="text" id="buscarRapido" class="campo" placeholder="Buscar local o zona...">
-        <button id="btnBuscarRapido" class="boton">Buscar</button>
+            <form class="searchbar" id="heroForm" role="search">
+              <div class="searchbar-field">
+                <input id="buscarRapido" type="text" placeholder="Busca un local, evento o zona…" aria-label="Buscar en Movida Cocha">
+              </div>
+              <select id="heroZona" aria-label="Zona">
+                <option value="Todas">Todas las zonas</option>
+                <option value="Centro">Centro</option>
+                <option value="Cala Cala">Cala Cala</option>
+                <option value="Recoleta">Recoleta</option>
+                <option value="Zona Norte">Zona Norte</option>
+                <option value="Queru Queru">Queru Queru</option>
+              </select>
+              <select id="heroTipo" aria-label="Tipo de local">
+                <option value="Todos">Todo tipo</option>
+                <option value="Discoteca">Discoteca</option>
+                <option value="Pub">Pub</option>
+                <option value="Bar">Bar</option>
+                <option value="Karaoke">Karaoke</option>
+              </select>
+              <button id="btnBuscarRapido" class="hero-btn" type="submit">Buscar</button>
+            </form>
+
+            <div class="quick-tags">Tendencias:
+              <button type="button" class="hero-tag" data-zona="Cala Cala">Cala Cala</button>
+              <button type="button" class="hero-tag" data-zona="Centro">Centro</button>
+              <button type="button" class="hero-tag" data-zona="Queru Queru">Queru Queru</button>
+              <button type="button" class="hero-tag" data-tipo="Karaoke">Karaoke</button>
+            </div>
+
+            <div class="hero-stats">
+              <div><strong id="statLocales">0</strong><span>locales aliados</span></div>
+              <div><strong id="statEventos">0</strong><span>eventos activos</span></div>
+              <div><strong id="statReservas">0</strong><span>reservas hechas</span></div>
+            </div>
+          </div>
+
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-main">
+              <img id="heroArte" src="upsdfest.png" class="art-img" alt="Flyer de UPDS Fest: trae un juguete y participa del sorteo">
+              <div class="art-shade"></div>
+              <div class="art-top">
+                <span class="art-chip art-chip--live"><span class="live-dot"></span> Esta noche</span>
+                <span class="art-chip">18:30</span>
+              </div>
+              <div class="art-bottom">
+                <span class="art-kicker" id="heroLocal">UPDS · Cancha polifuncional</span>
+                <h3 id="heroTitulo">UPDS Fest</h3>
+                <p class="art-meta" id="heroMeta">Viernes 18 de diciembre · 18:30 · Cochabamba</p>
+              </div>
+            </div>
+            <div class="art-float art-float--1">
+              <span class="mini-avatar" id="heroIniciales">MC</span>
+              <div><strong id="heroLocalNombre">Mejor valorado</strong><span id="heroLocalRating">★ 0.0 · reseñas</span></div>
+            </div>
+            <div class="art-float art-float--2">
+              <span class="badge-50">Código</span>
+              <div><strong>Reserva confirmada</strong><span>Te llega al correo</span></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -233,7 +299,7 @@
   </footer>
 
   <script src="script.js"></script>
-    <script src="script.js"></script>
+  <script src="hero.js"></script>
   <script src="eventos-reservas.js"></script>
 </body>
 
