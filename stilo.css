@@ -204,3 +204,12 @@ body {
   border-radius: 10px;
   margin: 10px 0;
 }
+/* Vista previa de la fotografia */
+#vistaPreviaFoto {
+  display: none;
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  border-radius: 10px;
+  margin: 10px 0;
+}

@@ -16,13 +16,14 @@ $(document).ready(function () {
   // Contador de caracteres
   $("#comentarioResena").on("input", function () {
     let cantidad = $(this).val().length;
-    $("#contadorCaracteres").text(cantidad + " / 300 caracteres");
+    $("#contadorCaracteres").text(cantidad + " / 420 caracteres");
   });
 
   // Seleccionar calificacion
   let calificacion = 0;
 
   $("#estrellasResena span").on("click", function () {
+
     calificacion = Number($(this).data("valor"));
 
     $("#estrellasResena span").removeClass("seleccionada");
@@ -34,10 +35,21 @@ $(document).ready(function () {
     $("#textoCalificacion").text(calificacion + " de 5 estrellas");
   });
 
-  // Validar fotografia seleccionada
+  // Fotografia seleccionada
+  let fotoActualBase64 = null;
+  let fotoProcesando = false;
+
+  // Validar fotografia y mostrar vista previa
   $("#fotoResena").on("change", function () {
 
-    let archivo = this.files[0];
+    let campo = this;
+    let archivo = campo.files[0];
+
+    fotoActualBase64 = null;
+    fotoProcesando = false;
+
+    $("#vistaPreviaFoto").hide().removeAttr("src");
+    $("#btnPublicarResena").prop("disabled", false);
 
     if (!archivo) {
       return;
@@ -48,6 +60,30 @@ $(document).ready(function () {
       $(this).val("");
       return;
     }
+
+    fotoProcesando = true;
+    $("#btnPublicarResena").prop("disabled", true);
+
+    comprimirImagen(archivo, function (base64) {
+
+      if (campo.files[0] !== archivo) {
+        return;
+      }
+
+      fotoProcesando = false;
+      $("#btnPublicarResena").prop("disabled", false);
+
+      if (!base64) {
+        mostrarMensaje("No se pudo procesar la imagen");
+        campo.value = "";
+        return;
+      }
+
+      fotoActualBase64 = base64;
+
+      $("#vistaPreviaFoto").attr("src", base64).show();
+
+    });
 
   });
 
@@ -67,7 +103,7 @@ $(document).ready(function () {
 
         let ancho = imagen.width;
         let alto = imagen.height;
-        let maximo = 800;
+        let maximo = 600;
 
         // Reducir dimensiones proporcionalmente
         if (ancho > maximo || alto > maximo) {
@@ -91,14 +127,14 @@ $(document).ready(function () {
       };
 
       imagen.onerror = function () {
-        mostrarMensaje("No se pudo procesar la imagen");
+        alTerminar(null);
       };
 
       imagen.src = e.target.result;
     };
 
     lector.onerror = function () {
-      mostrarMensaje("No se pudo leer el archivo");
+      alTerminar(null);
     };
 
     lector.readAsDataURL(archivo);
@@ -132,10 +168,12 @@ $(document).ready(function () {
           $("<p>").text(estrellas).addClass("estrellasPublicadas")
         );
       }
-           tarjeta.append($("<p>").text(resena.comentario));
+
+      tarjeta.append($("<p>").text(resena.comentario));
 
       // Mostrar fotografia de la resena
       if (resena.foto) {
+
         tarjeta.append(
           $("<img>")
             .attr("src", resena.foto)
@@ -166,8 +204,18 @@ $(document).ready(function () {
       return;
     }
 
-    if (comentario.length > 300) {
-      mostrarMensaje("El comentario supera los 300 caracteres");
+    if (comentario.length < 5) {
+      mostrarMensaje("Escribe al menos 5 caracteres");
+      return;
+    }
+
+    if (comentario.length > 420) {
+      mostrarMensaje("El comentario supera los 420 caracteres");
+      return;
+    }
+
+    if (fotoProcesando) {
+      mostrarMensaje("Espera a que se procese la fotografia");
       return;
     }
 
@@ -181,55 +229,35 @@ $(document).ready(function () {
       correo: sesion ? sesion.correo : null,
       comentario: comentario,
       calificacion: calificacion,
-      foto: null,
+      foto: fotoActualBase64,
       fecha: new Date().toLocaleString()
     };
 
-    // Obtener fotografia seleccionada
-    let archivo = $("#fotoResena")[0].files[0];
-
     // Guardar resena
-    function guardarResena() {
+    let resenas = leerDatos(CLAVE_RESENAS, []);
+    resenas.push(resena);
 
-      let resenas = leerDatos(CLAVE_RESENAS, []);
-      resenas.push(resena);
-
-      try {
-        guardarDatos(CLAVE_RESENAS, resenas);
-      } catch (error) {
-        mostrarMensaje("No hay espacio para guardar la reseña");
-        return;
-      }
-
-      mostrarResenas();
-
-      // Limpiar formulario
-      $("#formResena")[0].reset();
-      $("#contadorCaracteres").text("0 / 300 caracteres");
-
-      calificacion = 0;
-
-      $("#estrellasResena span").removeClass("seleccionada");
-      $("#textoCalificacion").text("Selecciona una calificación");
-
-      mostrarMensaje("Reseña publicada correctamente");
+    try {
+      guardarDatos(CLAVE_RESENAS, resenas);
+    } catch (error) {
+      mostrarMensaje("No hay espacio para guardar la reseña");
+      return;
     }
 
-    // Comprobar si existe una fotografia
-    if (archivo) {
+    mostrarResenas();
 
-      comprimirImagen(archivo, function (base64) {
+    // Limpiar formulario
+    $("#formResena")[0].reset();
+    $("#contadorCaracteres").text("0 / 420 caracteres");
 
-        resena.foto = base64;
-        guardarResena();
+    calificacion = 0;
+    fotoActualBase64 = null;
 
-      });
+    $("#vistaPreviaFoto").hide().removeAttr("src");
+    $("#estrellasResena span").removeClass("seleccionada");
+    $("#textoCalificacion").text("Selecciona una calificación");
 
-    } else {
-
-      guardarResena();
-
-    }
+    mostrarMensaje("Reseña publicada correctamente");
 
   });
 

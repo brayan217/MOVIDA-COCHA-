@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 
@@ -71,11 +70,11 @@
     <!-- ======================================================= -->
 
 
-         <!-- ------------------------------------->
-         <!-- Seccion Eventos -->
-         <!-- ------------------------------------->
+    <!-- ------------------------------------->
+    <!-- Seccion Eventos -->
+    <!-- ------------------------------------->
 
-<section id="seccionEventos" class="seccion oculto">
+    <section id="seccionEventos" class="seccion oculto">
       <h2>Agenda de Eventos</h2>
 
       <div id="chipsGenero" class="chips">
@@ -207,35 +206,32 @@
             <span data-valor="4">★</span>
             <span data-valor="5">★</span>
           </div>
-
           <p id="textoCalificacion">Selecciona una calificación</p>
 
           <br>
 
           <label for="comentarioResena">Comentario:</label>
           <br>
-
-          <textarea id="comentarioResena"
-            class="campo"
-            rows="5"
-            cols="40"
-            maxlength="300"
-            placeholder="Escribe tu comentario."
-            required></textarea>
-                <p id="contadorCaracteres">0 / 300 caracteres</p>
+          <textarea id="comentarioResena" class="campo" rows="5" cols="40" minlength="5" maxlength="420"
+            placeholder="Escribe tu comentario." required></textarea>
+          <p id="contadorCaracteres">0 / 420 caracteres</p>
 
           <br>
-
           <!-- Adjuntar fotografía -->
           <label for="fotoResena">Adjuntar fotografía (opcional):</label>
           <br>
 
-          <input type="file" id="fotoResena"
-            class="campo" accept="image/*">
+          <input type="file" id="fotoResena" 
+          class="campo" 
+          accept="image/*">
+
+          <img id="vistaPreviaFoto" alt="Vista previa de la fotografía">
 
           <br>
 
-          <button type="submit" class="boton">Publicar</button>
+          <button type="submit" id="btnPublicarResena" class="boton">
+            Publicar
+          </button>
 
         </form>
       </div>
@@ -247,7 +243,7 @@
     <!-- ======================================================= -->
     <!-- MÓDULO 4: AUTENTICACIÓN Y CUENTA (BRAYAN FLORE)         -->
     <!-- ======================================================= -->
-        <section id="seccionCuenta" class="seccion oculto">
+    <section id="seccionCuenta" class="seccion oculto">
       <h2>Ingresar</h2>
 
       <div class="caja">
@@ -264,7 +260,7 @@
     Movida Cocha · Proyecto Diseño Web II · HTML, CSS, JavaScript y jQuery
   </footer>
 
-    <script src="script.js"></script>
+  <script src="script.js"></script>
   <script src="eventos-reservas.js"></script>
   <script src="muro-movida-cocha.js"></script>
 </body>
