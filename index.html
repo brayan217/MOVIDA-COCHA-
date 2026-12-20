@@ -221,9 +221,7 @@
           <label for="fotoResena">Adjuntar fotografía (opcional):</label>
           <br>
 
-          <input type="file" id="fotoResena" 
-          class="campo" 
-          accept="image/*">
+          <input type="file" id="fotoResena" class="campo" accept="image/*">
 
           <img id="vistaPreviaFoto" alt="Vista previa de la fotografía">
 
@@ -234,6 +232,15 @@
           </button>
 
         </form>
+      </div>
+      
+      <!-- Filtrar resenas por local -->
+      <div class="caja">
+        <label for="filtroMuroLocal">Filtrar por local:</label>
+
+        <select id="filtroMuroLocal" class="campo">
+          <option value="">Todos los locales</option>
+        </select>
       </div>
 
       <div id="listaResenas"></div>

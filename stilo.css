@@ -213,3 +213,29 @@ body {
   border-radius: 10px;
   margin: 10px 0;
 }
+
+/* Likes del muro comunitario */
+
+#listaResenas .btnLikeResena {
+  background-color: transparent;
+  color: #E1F5FE;
+  border: 1px solid #0277BD;
+  margin-top: 8px;
+}
+
+#listaResenas .likeActivo {
+  background-color: #00E5FF;
+  color: #050505;
+}
+
+/* Eliminar resenas */
+
+#listaResenas .btnEliminarResena {
+  background-color: #dc2626;
+  color: white;
+  margin-left: 8px;
+}
+
+#listaResenas .btnEliminarResena:hover {
+  background-color: #b91c1c;
+}

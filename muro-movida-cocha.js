@@ -11,6 +11,9 @@ $(document).ready(function () {
     $("#localResena").append(
       $("<option>").val(local.id).text(local.nombre)
     );
+    $("#filtroMuroLocal").append(
+      $("<option>").val(local.id).text(local.nombre)
+    );
   }
 
   // Contador de caracteres
@@ -144,12 +147,19 @@ $(document).ready(function () {
   function mostrarResenas() {
 
     let resenas = leerDatos(CLAVE_RESENAS, []);
+    let filtro = $("#filtroMuroLocal").val();
+    let sesion = leerDatos(CLAVE_SESION, null);
 
     $("#listaResenas").empty();
 
     for (let i = 0; i < resenas.length; i++) {
 
       let resena = resenas[i];
+
+      // Filtrar por local
+      if (filtro !== "" && Number(filtro) !== resena.idLocal) {
+        continue;
+      }
       let tarjeta = $("<div>").addClass("tarjeta");
 
       tarjeta.append($("<h3>").text(resena.nombre));
@@ -183,12 +193,107 @@ $(document).ready(function () {
       }
 
       tarjeta.append($("<p>").text(resena.fecha));
+      // Boton de me gusta
+      let botonLike = $("<button>")
+        .attr("type", "button")
+        .addClass("boton btnLikeResena")
+        .data("id", resena.id)
+        .text("♥ Me gusta (" + (resena.likes || 0) + ")");
+
+      botonLike.toggleClass("likeActivo", resena.meGusta === true);
+
+      tarjeta.append(botonLike);
+
+      // Eliminar solamente las resenas propias
+      if (sesion && sesion.correo && resena.correo === sesion.correo) {
+
+        let botonEliminar = $("<button>")
+          .attr("type", "button")
+          .addClass("boton btnEliminarResena")
+          .data("id", resena.id)
+          .text("Eliminar");
+
+        tarjeta.append(botonEliminar);
+      }
 
       $("#listaResenas").prepend(tarjeta);
     }
   }
 
   mostrarResenas();
+  
+  // Actualizar muro al entrar a la seccion
+$(".btnMenu[data-seccion='seccionMuro']").on("click", function () {
+  mostrarResenas();
+});
+
+  // Cambiar filtro de resenas
+  $("#filtroMuroLocal").on("change", function () {
+    mostrarResenas();
+  });
+
+  // Dar o quitar me gusta
+  $("#listaResenas").on("click", ".btnLikeResena", function () {
+
+    let id = $(this).data("id");
+    let resenas = leerDatos(CLAVE_RESENAS, []);
+
+    for (let i = 0; i < resenas.length; i++) {
+
+      if (resenas[i].id === id) {
+
+        if (resenas[i].meGusta) {
+          resenas[i].likes = Math.max(0, (resenas[i].likes || 0) - 1);
+          resenas[i].meGusta = false;
+        } else {
+          resenas[i].likes = (resenas[i].likes || 0) + 1;
+          resenas[i].meGusta = true;
+        }
+
+        break;
+      }
+    }
+
+    guardarDatos(CLAVE_RESENAS, resenas);
+    mostrarResenas();
+
+  });
+
+  // Eliminar resena
+$("#listaResenas").on("click", ".btnEliminarResena", function () {
+
+  let id = $(this).data("id");
+  let tarjeta = $(this).closest(".tarjeta");
+  let sesion = leerDatos(CLAVE_SESION, null);
+  let resenas = leerDatos(CLAVE_RESENAS, []);
+
+  for (let i = 0; i < resenas.length; i++) {
+
+    if (resenas[i].id === id) {
+
+      // Verificar que la resena pertenezca al usuario
+      if (!sesion || !sesion.correo || resenas[i].correo !== sesion.correo) {
+        mostrarMensaje("No puedes eliminar esta reseña");
+        return;
+      }
+
+      if (confirm("¿Deseas eliminar esta reseña?")) {
+
+        resenas.splice(i, 1);
+        guardarDatos(CLAVE_RESENAS, resenas);
+
+        tarjeta.slideUp(300, function () {
+          mostrarResenas();
+        });
+
+        mostrarMensaje("Reseña eliminada correctamente");
+      }
+
+      break;
+    }
+  }
+
+});
 
   // Publicar resena
   $("#formResena").on("submit", function (e) {
@@ -230,6 +335,8 @@ $(document).ready(function () {
       comentario: comentario,
       calificacion: calificacion,
       foto: fotoActualBase64,
+      likes: 0,
+      meGusta: false,
       fecha: new Date().toLocaleString()
     };
 
