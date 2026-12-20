@@ -239,13 +239,22 @@
     <!-- ======================================================= -->
     <!-- MÓDULO 4: AUTENTICACIÓN Y CUENTA (BRAYAN FLORE)         -->
     <!-- ======================================================= -->
-        <section id="seccionCuenta" class="seccion oculto">
-      <h2>Ingresar</h2>
+ <section id="seccionCuenta" class="seccion oculto">
+      <h2>Ingresar / Mi Cuenta</h2>
 
-      <div class="caja">
+      <!-- Se muestra cuando NO hay sesión (Iteración 1) -->
+      <div id="cajaLogin" class="caja">
         <input type="email" id="loginCorreo" class="campo" placeholder="Correo">
         <input type="password" id="loginClave" class="campo" placeholder="Contraseña">
         <button id="btnIngresar" class="boton">Ingresar</button>
+      </div>
+
+      <!-- Se muestra cuando SÍ hay sesión (Iteración 2 - Día 3) -->
+      <div id="cajaPerfil" class="caja oculto">
+        <h3>Mi Cuenta</h3>
+        <p><strong>Nombre:</strong> <span id="perfilNombre"></span></p>
+        <p><strong>Correo:</strong> <span id="perfilCorreo"></span></p>
+        <p><strong>Membresía:</strong> 10% de descuento en covers y mesas</p>
       </div>
     </section>
 
@@ -256,7 +265,8 @@
     Movida Cocha · Proyecto Diseño Web II · HTML, CSS, JavaScript y jQuery
   </footer>
 
-    <script src="script.js"></script>
+      <script src="script.js"></script>
+  <script src="cuenta.js"></script>
   <script src="eventos-reservas.js"></script>
   <script src="muro-movida-cocha.js"></script>
 </body>
