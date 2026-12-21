@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 
@@ -8,10 +7,12 @@
   <title>Movida Cocha</title>
   <link rel="stylesheet" href="stilo.css">
   <link rel="stylesheet" href="hero.css">
-  <!-- Fuentes del rediseño (hero) -->
+
+  <!-- Fuentes del rediseño -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+
   <!-- Biblioteca jQuery -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
@@ -19,8 +20,9 @@
 <body>
 
   <!-- ========================================================= -->
-  <!-- CABECERA Y MENÚ PRINCIPAL (COMPARTIDO POR TODO EL EQUIPO) -->
+  <!-- CABECERA Y MENÚ PRINCIPAL -->
   <!-- ========================================================= -->
+
   <header class="cabecera">
     <div class="logo">movida<span>cocha</span></div>
 
@@ -37,27 +39,45 @@
     <span id="relojHeader">00:00</span>
   </header>
 
-  <!-- NOTIFICACIÓN GLOBAL (TOAST) -->
+  <!-- NOTIFICACIÓN GLOBAL -->
   <div id="mensajeFlotante" class="mensaje oculto"></div>
 
   <main class="contenedor">
 
     <!-- ======================================================= -->
-    <!-- MÓDULO 1: INICIO Y LOCALES (NESTOR MARAZA)              -->
+    <!-- MÓDULO 1: INICIO Y LOCALES (NESTOR MARAZA) -->
     <!-- ======================================================= -->
+
     <section id="seccionInicio" class="seccion">
-      <!-- HERO (rediseño) — solo presentación. Usa los IDs de Nestor sin cambiar script.js -->
+
       <div class="hero">
         <div class="hero-grid">
           <div class="hero-copy">
-            <span class="badge-live"><span class="live-dot"></span> Cochabamba · <span id="relojInicio">--:--</span> en vivo</span>
-            <h1>La noche de Cochabamba,<br><span class="text-grad">en un solo lugar.</span></h1>
-            <p class="hero-sub">Descubre locales, eventos y ofertas de la ciudad. Reserva tu mesa o entrada y recibe un <strong>código por correo</strong>; el consumo se paga en el local.</p>
+
+            <span class="badge-live">
+              <span class="live-dot"></span>
+              Cochabamba · <span id="relojInicio">--:--</span> en vivo
+            </span>
+
+            <h1>La noche de Cochabamba,<br>
+              <span class="text-grad">en un solo lugar.</span>
+            </h1>
+
+            <p class="hero-sub">
+              Descubre locales, eventos y ofertas de la ciudad.
+              Reserva tu mesa o entrada y recibe un
+              <strong>código por correo</strong>;
+              el consumo se paga en el local.
+            </p>
 
             <form class="searchbar" id="heroForm" role="search">
+
               <div class="searchbar-field">
-                <input id="buscarRapido" type="text" placeholder="Busca un local, evento o zona…" aria-label="Buscar en Movida Cocha">
+                <input id="buscarRapido" type="text"
+                  placeholder="Busca un local, evento o zona…"
+                  aria-label="Buscar en Movida Cocha">
               </div>
+
               <select id="heroZona" aria-label="Zona">
                 <option value="Todas">Todas las zonas</option>
                 <option value="Centro">Centro</option>
@@ -66,6 +86,7 @@
                 <option value="Zona Norte">Zona Norte</option>
                 <option value="Queru Queru">Queru Queru</option>
               </select>
+
               <select id="heroTipo" aria-label="Tipo de local">
                 <option value="Todos">Todo tipo</option>
                 <option value="Discoteca">Discoteca</option>
@@ -73,10 +94,14 @@
                 <option value="Bar">Bar</option>
                 <option value="Karaoke">Karaoke</option>
               </select>
-              <button id="btnBuscarRapido" class="hero-btn" type="submit">Buscar</button>
+
+              <button id="btnBuscarRapido" class="hero-btn" type="submit">
+                Buscar
+              </button>
             </form>
 
-            <div class="quick-tags">Tendencias:
+            <div class="quick-tags">
+              Tendencias:
               <button type="button" class="hero-tag" data-zona="Cala Cala">Cala Cala</button>
               <button type="button" class="hero-tag" data-zona="Centro">Centro</button>
               <button type="button" class="hero-tag" data-zona="Queru Queru">Queru Queru</button>
@@ -84,43 +109,87 @@
             </div>
 
             <div class="hero-stats">
-              <div><strong id="statLocales">0</strong><span>locales aliados</span></div>
-              <div><strong id="statEventos">0</strong><span>eventos activos</span></div>
-              <div><strong id="statReservas">0</strong><span>reservas hechas</span></div>
+              <div>
+                <strong id="statLocales">0</strong>
+                <span>locales aliados</span>
+              </div>
+
+              <div>
+                <strong id="statEventos">0</strong>
+                <span>eventos activos</span>
+              </div>
+
+              <div>
+                <strong id="statReservas">0</strong>
+                <span>reservas hechas</span>
+              </div>
             </div>
+
           </div>
 
           <div class="hero-art" aria-hidden="true">
+
             <div class="art-main">
-              <img id="heroArte" src="upsdfest.png" class="art-img" alt="Flyer de UPDS Fest: trae un juguete y participa del sorteo">
+
+              <img id="heroArte" src="upsdfest.png" class="art-img"
+                alt="Flyer de UPDS Fest: trae un juguete y participa del sorteo">
+
               <div class="art-shade"></div>
+
               <div class="art-top">
-                <span class="art-chip art-chip--live"><span class="live-dot"></span> Esta noche</span>
+                <span class="art-chip art-chip--live">
+                  <span class="live-dot"></span> Esta noche
+                </span>
                 <span class="art-chip">18:30</span>
               </div>
+
               <div class="art-bottom">
-                <span class="art-kicker" id="heroLocal">UPDS · Cancha polifuncional</span>
+                <span class="art-kicker" id="heroLocal">
+                  UPDS · Cancha polifuncional
+                </span>
+
                 <h3 id="heroTitulo">UPDS Fest</h3>
-                <p class="art-meta" id="heroMeta">Viernes 18 de diciembre · 18:30 · Cochabamba</p>
+
+                <p class="art-meta" id="heroMeta">
+                  Viernes 18 de diciembre · 18:30 · Cochabamba
+                </p>
               </div>
+
             </div>
+
             <div class="art-float art-float--1">
               <span class="mini-avatar" id="heroIniciales">MC</span>
-              <div><strong id="heroLocalNombre">Mejor valorado</strong><span id="heroLocalRating">★ 0.0 · reseñas</span></div>
+
+              <div>
+                <strong id="heroLocalNombre">Mejor valorado</strong>
+                <span id="heroLocalRating">★ 0.0 · reseñas</span>
+              </div>
             </div>
+
             <div class="art-float art-float--2">
               <span class="badge-50">Código</span>
-              <div><strong>Reserva confirmada</strong><span>Te llega al correo</span></div>
+
+              <div>
+                <strong>Reserva confirmada</strong>
+                <span>Te llega al correo</span>
+              </div>
             </div>
+
           </div>
         </div>
       </div>
+
     </section>
 
     <section id="seccionLocales" class="seccion oculto">
+
       <h2>Directorio de Locales</h2>
+
       <div class="filtros">
-        <input type="text" id="buscarLocal" class="campo" placeholder="Filtrar por nombre, tipo o zona...">
+
+        <input type="text" id="buscarLocal" class="campo"
+          placeholder="Filtrar por nombre, tipo o zona...">
+
         <div id="chipsTipo">
           <button type="button" class="chip chipTipo activo" data-tipo="Todos">Todos</button>
           <button type="button" class="chip chipTipo" data-tipo="Discoteca">Discoteca</button>
@@ -128,6 +197,7 @@
           <button type="button" class="chip chipTipo" data-tipo="Bar">Bar</button>
           <button type="button" class="chip chipTipo" data-tipo="Karaoke">Karaoke</button>
         </div>
+
         <select id="filtroZona" class="campo">
           <option value="Todas">Todas las zonas</option>
           <option value="Centro">Centro</option>
@@ -136,23 +206,31 @@
           <option value="Zona Norte">Zona Norte</option>
           <option value="Queru Queru">Queru Queru</option>
         </select>
+
         <select id="filtroOrden" class="campo">
           <option value="rating">Mejor valorados</option>
           <option value="menorCover">Cover más bajo</option>
           <option value="mayorCover">Cover más alto</option>
         </select>
-      </div>
-      <p id="contadorLocales">Locales encontrados: 0</p>
-      <p id="sinLocales" class="oculto">No se encontraron locales con esos filtros.</p>
 
-      <!-- Aquí se dibujan las tarjetas de locales desde script.js -->
+      </div>
+
+      <p id="contadorLocales">Locales encontrados: 0</p>
+
+      <p id="sinLocales" class="oculto">
+        No se encontraron locales con esos filtros.
+      </p>
+
       <div id="listaLocales" class="grilla"></div>
+
     </section>
 
     <!-- ======================================================= -->
-    <!-- MÓDULO 2: EVENTOS Y RESERVAS (BRAYAN MAMANI)            -->
+    <!-- MÓDULO 2: EVENTOS Y RESERVAS (BRAYAN MAMANI) -->
     <!-- ======================================================= -->
+
     <section id="seccionEventos" class="seccion oculto">
+
       <h2>Agenda de Eventos</h2>
 
       <div id="chipsGenero" class="chips">
@@ -165,24 +243,32 @@
       </div>
 
       <div class="filtro-fecha">
+
         <label for="filtroFechaEvento">Filtrar por fecha:</label>
+
         <select id="filtroFechaEvento" class="campo">
           <option value="Todas">Todas las fechas</option>
           <option value="hoy">Hoy</option>
           <option value="semana">Esta semana</option>
           <option value="mes">Este mes</option>
         </select>
+
       </div>
 
       <p id="contadorEventos">Eventos encontrados: 0</p>
       <div id="listaEventos" class="grilla"></div>
 
-      <!-- ===== HU-09: PUBLICAR MI EVENTO ===== -->
+      <!-- HU-09: PUBLICAR MI EVENTO -->
+
       <div class="caja" id="cajaPublicarEvento">
+
         <h3>Publicar mi evento</h3>
+
         <form id="formPublicarEvento">
+
           <label for="eventoTitulo">Título:</label>
-          <input type="text" id="eventoTitulo" class="campo" placeholder="Ej. Noche de Salsa" required>
+          <input type="text" id="eventoTitulo" class="campo"
+            placeholder="Ej. Noche de Salsa" required>
 
           <label for="eventoLocal">Local:</label>
           <select id="eventoLocal" class="campo" required></select>
@@ -203,34 +289,51 @@
           </select>
 
           <label for="eventoPrecio">Cover / precio (Bs):</label>
-          <input type="number" id="eventoPrecio" class="campo" min="0" value="0" required>
+          <input type="number" id="eventoPrecio" class="campo"
+            min="0" value="0" required>
 
           <label for="eventoDescripcion">Descripción:</label>
-          <textarea id="eventoDescripcion" class="campo" placeholder="Cuenta de qué trata tu evento"></textarea>
+          <textarea id="eventoDescripcion" class="campo"
+            placeholder="Cuenta de qué trata tu evento"></textarea>
 
           <label for="eventoFlyer">Flyer o foto del evento (obligatorio):</label>
           <input type="file" id="eventoFlyer" class="campo" accept="image/*">
-          <img id="vistaPreviaFlyer" class="vistaPrevia oculto" alt="Vista previa del flyer" style="max-width:200px; display:none;">
+
+          <img id="vistaPreviaFlyer" class="vistaPrevia oculto"
+            alt="Vista previa del flyer"
+            style="max-width:200px; display:none;">
 
           <p id="eventoError" class="error"></p>
 
-          <button type="submit" id="btnPublicarEvento" class="boton">Publicar evento</button>
+          <button type="submit" id="btnPublicarEvento" class="boton">
+            Publicar evento
+          </button>
+
         </form>
       </div>
+
     </section>
 
-    <!-- ------------------------------------->
     <!-- Seccion Reservas (Brayan Mamani) -->
-    <!-- ------------------------------------->
+
     <section id="seccionReservas" class="seccion oculto">
+
       <h2>Reservar Mesa o Entrada</h2>
 
       <div class="pestanas">
-        <button type="button" id="tabLounge" class="pestana activa" data-tipo="lounge">Lounge / Mesa</button>
-        <button type="button" id="tabEntrada" class="pestana" data-tipo="entrada">Entrada general</button>
+        <button type="button" id="tabLounge"
+          class="pestana activa" data-tipo="lounge">
+          Lounge / Mesa
+        </button>
+
+        <button type="button" id="tabEntrada"
+          class="pestana" data-tipo="entrada">
+          Entrada general
+        </button>
       </div>
 
       <form id="formReservaMesa" class="caja form-reserva">
+
         <h3>Reserva de Lounge / Mesa</h3>
 
         <label for="mesaLocal">Local:</label>
@@ -243,37 +346,45 @@
         <input type="time" id="mesaHora" class="campo" required>
 
         <label for="mesaPersonas">Número de personas:</label>
-        <input type="number" id="mesaPersonas" class="campo" min="2" max="20" required>
+        <input type="number" id="mesaPersonas" class="campo"
+          min="2" max="20" required>
 
         <label for="mesaNombre">Nombre del titular:</label>
         <input type="text" id="mesaNombre" class="campo" required>
 
         <button type="submit" class="boton">Reservar mesa</button>
+
       </form>
 
       <form id="formReservaEntrada" class="caja form-reserva oculto">
+
         <h3>Entrada general</h3>
 
         <label for="entradaEvento">Evento:</label>
         <select id="entradaEvento" class="campo" required></select>
 
         <label for="entradaCantidad">Cantidad de entradas:</label>
-        <input type="number" id="entradaCantidad" class="campo" min="1" max="10" required>
+        <input type="number" id="entradaCantidad" class="campo"
+          min="1" max="10" required>
 
         <label for="entradaNombre">Nombre del titular:</label>
         <input type="text" id="entradaNombre" class="campo" required>
 
         <button type="submit" class="boton">Reservar entrada</button>
+
       </form>
 
       <h3>Mis reservas</h3>
       <div id="listaReservas" class="grilla"></div>
 
-      <!-- ===== HU-03: VALIDACIÓN Y CONSUMO MÍNIMO ===== -->
+      <!-- HU-03: VALIDACIÓN Y CONSUMO MÍNIMO -->
+
       <div class="caja" id="cajaConsumoMinimo">
+
         <h3>Reserva con consumo mínimo</h3>
 
         <form id="formReservaConsumo" class="form-reserva" novalidate>
+
           <label for="consumoNombre">Nombre:</label>
           <input type="text" id="consumoNombre" class="campo" required>
 
@@ -281,9 +392,11 @@
           <input type="email" id="consumoCorreo" class="campo" required>
 
           <label for="consumoPersonas">Personas (2 a 20):</label>
-          <input type="number" id="consumoPersonas" class="campo" min="2" max="20" required>
+          <input type="number" id="consumoPersonas" class="campo"
+            min="2" max="20" required>
 
           <label for="consumoEspacio">Espacio:</label>
+
           <select id="consumoEspacio" class="campo" required>
             <option value="">Selecciona un espacio</option>
             <option value="Lounge" data-minimo="300">Lounge (mín. Bs 300)</option>
@@ -292,42 +405,82 @@
             <option value="Barra" data-minimo="80">Barra (mín. Bs 80)</option>
           </select>
 
-          <p id="consumoTotal" class="consumo-minimo">Consumo mínimo total: Bs 0</p>
+          <p id="consumoTotal" class="consumo-minimo">
+            Consumo mínimo total: Bs 0
+          </p>
+
           <p id="consumoError" class="error oculto"></p>
 
-          <button type="submit" class="boton">Calcular y reservar</button>
+          <button type="submit" class="boton">
+            Calcular y reservar
+          </button>
+
         </form>
       </div>
 
-      <!-- ===== HU-08: PANEL DEL LOCAL ===== -->
+      <!-- HU-08: PANEL DEL LOCAL -->
+
       <div class="caja" id="panelLocal">
+
         <h3>Panel del Local — Verificar código en puerta</h3>
-        <label for="inputCodigoVerificar">Código de reserva (MC-R-XXXX):</label>
-        <input type="text" id="inputCodigoVerificar" class="campo" placeholder="Ej. MC-R-4821" maxlength="9">
-        <button type="button" id="btnVerificarCodigo" class="boton">Verificar código</button>
-        <button type="button" id="btnImprimirLista" class="boton boton-secundario">Imprimir lista</button>
+
+        <label for="inputCodigoVerificar">
+          Código de reserva (MC-R-XXXX):
+        </label>
+
+        <input type="text" id="inputCodigoVerificar" class="campo"
+          placeholder="Ej. MC-R-4821" maxlength="9">
+
+        <button type="button" id="btnVerificarCodigo" class="boton">
+          Verificar código
+        </button>
+
+        <button type="button" id="btnImprimirLista" class="boton boton-secundario">
+          Imprimir lista
+        </button>
+
         <p id="resultadoVerificacion"></p>
+
       </div>
+
     </section>
 
-    <!-- ===== MODAL COMPROBANTE DE RESERVA (HU-06) ===== -->
+    <!-- MODAL COMPROBANTE DE RESERVA (HU-06) -->
+
     <div id="modalComprobante" class="modalFondo" style="display:none;">
+
       <div class="modalCaja">
+
         <h3>Reserva Confirmada</h3>
-        <p id="compCodigo" style="font-size:22px; font-weight:bold;">MC-R-XXXX</p>
+
+        <p id="compCodigo" style="font-size:22px; font-weight:bold;">
+          MC-R-XXXX
+        </p>
+
         <p id="compDetalle"></p>
-        <button type="button" id="btnImprimirCodigo" class="boton">Imprimir comprobante</button>
-        <button type="button" id="btnCerrarComprobante" class="boton">Cerrar</button>
+
+        <button type="button" id="btnImprimirCodigo" class="boton">
+          Imprimir comprobante
+        </button>
+
+        <button type="button" id="btnCerrarComprobante" class="boton">
+          Cerrar
+        </button>
+
       </div>
+
     </div>
 
     <!-- ======================================================= -->
-    <!-- MÓDULO 3: MURO COMUNITARIO (CRISTOPHER TABOADA VIA)     -->
+    <!-- MÓDULO 3: MURO COMUNITARIO (CRISTOPHER TABOADA VIA) -->
     <!-- ======================================================= -->
+
     <section id="seccionMuro" class="seccion oculto">
+
       <h2>Muro de la Comunidad</h2>
 
       <div class="caja">
+
         <h3>Publicar reseña</h3>
 
         <form id="formResena">
@@ -344,11 +497,11 @@
           <label>Calificación:</label>
 
           <div id="estrellasResena">
-            <span data-valor="1">★</span>
-            <span data-valor="2">★</span>
-            <span data-valor="3">★</span>
-            <span data-valor="4">★</span>
-            <span data-valor="5">★</span>
+            <button type="button" class="btnEstrella" data-valor="1" aria-label="1 estrella"></button>
+            <button type="button" class="btnEstrella" data-valor="2" aria-label="2 estrellas"></button>
+            <button type="button" class="btnEstrella" data-valor="3" aria-label="3 estrellas"></button>
+            <button type="button" class="btnEstrella" data-valor="4" aria-label="4 estrellas"></button>
+            <button type="button" class="btnEstrella" data-valor="5" aria-label="5 estrellas"></button>
           </div>
 
           <p id="textoCalificacion">Selecciona una calificación</p>
@@ -358,21 +511,56 @@
           <label for="comentarioResena">Comentario:</label>
           <br>
 
-          <textarea id="comentarioResena"
-            class="campo"
-            rows="5"
-            cols="40"
-            maxlength="300"
-            placeholder="Escribe tu comentario."
-            required></textarea>
+          <textarea id="comentarioResena" class="campo"
+            rows="5" cols="40" minlength="5" maxlength="420"
+            placeholder="Escribe tu comentario." required></textarea>
 
-          <p id="contadorCaracteres">0 / 300 caracteres</p>
+          <p id="contadorCaracteres">0 / 420 caracteres</p>
 
           <br>
 
-          <button type="submit" class="boton">Publicar</button>
+          <!-- Adjuntar fotografía -->
+
+          <label for="fotoResena">
+
+            <svg class="icono" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor"
+              stroke-width="1.8" aria-hidden="true">
+
+              <path d="M3 6h5l2-3h4l2 3h5v15H3z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+
+            </svg>
+
+            Adjuntar fotografía (opcional):
+
+          </label>
+
+          <br>
+
+          <input type="file" id="fotoResena" class="campo" accept="image/*">
+
+          <img id="vistaPreviaFoto" alt="Vista previa de la fotografía">
+
+          <br>
+
+          <button type="submit" id="btnPublicarResena" class="boton">
+            Publicar
+          </button>
 
         </form>
+      </div>
+
+      <!-- Filtrar resenas por local -->
+
+      <div class="caja">
+
+        <label for="filtroMuroLocal">Filtrar por local:</label>
+
+        <select id="filtroMuroLocal" class="campo">
+          <option value="">Todos los locales</option>
+        </select>
+
       </div>
 
       <div id="listaResenas"></div>
@@ -380,28 +568,45 @@
     </section>
 
     <!-- ======================================================= -->
-    <!-- MÓDULO 4: AUTENTICACIÓN Y CUENTA (BRAYAN FLORE)         -->
+    <!-- MÓDULO 4: AUTENTICACIÓN Y CUENTA (BRAYAN FLORE) -->
     <!-- ======================================================= -->
-        <section id="seccionCuenta" class="seccion oculto">
+
+    <section id="seccionCuenta" class="seccion oculto">
+
       <h2>Ingresar</h2>
 
       <div class="caja">
-        <input type="email" id="loginCorreo" class="campo" placeholder="Correo">
-        <input type="password" id="loginClave" class="campo" placeholder="Contraseña">
-        <button id="btnIngresar" class="boton">Ingresar</button>
-      </div>
-    </section>
 
+        <input type="email" id="loginCorreo" class="campo"
+          placeholder="Correo">
+
+        <input type="password" id="loginClave" class="campo"
+          placeholder="Contraseña">
+
+        <button id="btnIngresar" class="boton">Ingresar</button>
+
+      </div>
+
+    </section>
 
   </main>
 
   <div id="modalDetalleLocal" class="modalFondo oculto">
+
     <div class="modalCaja">
+
       <h3 id="detalleNombre"></h3>
       <p id="detalleInfo"></p>
       <p id="detalleOferta"></p>
-      <button type="button" id="btnIrAReservar" class="boton">Reservar en este local</button>
-      <button type="button" id="btnCerrarDetalle" class="boton">Cerrar</button>
+
+      <button type="button" id="btnIrAReservar" class="boton">
+        Reservar en este local
+      </button>
+
+      <button type="button" id="btnCerrarDetalle" class="boton">
+        Cerrar
+      </button>
+
     </div>
   </div>
 
@@ -409,16 +614,12 @@
     Movida Cocha · Proyecto Diseño Web II · HTML, CSS, JavaScript y jQuery
   </footer>
 
-    <script src="script.js"></script>
+  <script src="script.js"></script>
   <script src="hero.js"></script>
   <script src="eventos-reservas.js"></script>
   <script src="muro-movida-cocha.js"></script>
   <script src="parche-busqueda.js"></script>
+
 </body>
 
 </html>
-
-
-
-
-

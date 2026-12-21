@@ -1,4 +1,3 @@
-
 /* =========================================================
    MOVIDA COCHA — ESTILOS BASE SENCILLOS
    Tema oscuro nocturno compartido por todo el equipo
@@ -18,6 +17,7 @@ body {
 }
 
 /* Cabecera y menú */
+
 .cabecera {
   background-color: #121212;
   border-bottom: 1px solid #0277BD;
@@ -67,6 +67,7 @@ body {
 }
 
 /* Contenedor principal */
+
 .contenedor {
   max-width: 1000px;
   margin: 24px auto;
@@ -80,6 +81,7 @@ body {
 }
 
 /* Cajas, tarjetas y grillas */
+
 .caja {
   background-color: #121212;
   border: 1px solid #0277BD;
@@ -115,6 +117,7 @@ body {
 }
 
 /* Formularios y botones */
+
 .campo {
   padding: 9px 10px;
   border-radius: 6px;
@@ -140,6 +143,7 @@ body {
 }
 
 /* Notificación y utilidades */
+
 .mensaje {
   max-width: 1000px;
   margin: 12px auto 0;
@@ -167,13 +171,31 @@ body {
    MURO COMUNITARIO - CRISTOPHER TABOADA VIA
    ========================================================= */
 
-#estrellasResena span {
-  font-size: 30px;
-  color: gray;
-  cursor: pointer;
+/* Iconos SVG compartidos */
+
+.icono {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  flex-shrink: 0;
 }
 
-#estrellasResena .seleccionada {
+.iconoGrande {
+  width: 28px;
+  height: 28px;
+}
+
+/* Estrellas del muro */
+
+.btnEstrella {
+  background: none;
+  border: none;
+  color: #777;
+  cursor: pointer;
+  padding: 2px;
+}
+
+.btnEstrella.estrellaActiva {
   color: #facc15;
 }
 
@@ -184,8 +206,11 @@ body {
 
 #listaResenas .estrellasPublicadas {
   color: #facc15;
-  font-size: 22px;
+  display: inline-flex;
+  gap: 2px;
 }
+
+/* Tarjetas de las resenas */
 
 #listaResenas .tarjeta {
   margin-bottom: 14px;
@@ -194,11 +219,427 @@ body {
 #comentarioResena {
   max-width: 100%;
 }
+
+/* Fotografias del muro comunitario */
+
+#listaResenas .fotoPublicada {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  border-radius: 10px;
+  margin: 10px 0;
+}
+
+/* Vista previa de la fotografia */
+
+#vistaPreviaFoto {
+  display: none;
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  border-radius: 10px;
+  margin: 10px 0;
+}
+
+/* Likes del muro comunitario */
+
+#listaResenas .btnLikeResena {
+  background-color: transparent;
+  color: #E1F5FE;
+  border: 1px solid #0277BD;
+  margin-top: 8px;
+}
+
+#listaResenas .likeActivo {
+  background-color: #00E5FF;
+  color: #050505;
+}
+
+/* Eliminar resenas */
+
+#listaResenas .btnEliminarResena {
+  background-color: #dc2626;
+  color: white;
+  margin-left: 8px;
+}
+
+#listaResenas .btnEliminarResena:hover {
+  background-color: #b91c1c;
+}
+
+/* =========================================================
+   ESTILOS COMPARTIDOS DEL PROYECTO
+   ========================================================= */
+
+/* Botones de filtro */
+
+.chip {
+  background-color: #121212;
+  color: #E1F5FE;
+  border: 1px solid #0277BD;
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  margin: 4px;
+}
+
+.chip.activo {
+  background-color: #00E5FF;
+  color: #050505;
+  border-color: #00E5FF;
+}
+
+/* Botones de peligro */
+
+.btnPeligro {
+  background-color: #b42318;
+  color: white;
+}
+
+.btnPeligro:hover {
+  background-color: #991b1b;
+}
+
+/* Mensajes de error */
+
+.errorTexto {
+  color: #ff6b81;
+  font-size: 13px;
+  margin: 4px 0;
+}
+
+/* Ventanas modales */
+
+.modalFondo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modalFondo.oculto {
+  display: none;
+}
+
+.modalCaja {
+  background-color: #121212;
+  border: 1px solid #0277BD;
+  border-radius: 10px;
+  padding: 20px;
+  width: 90%;
+  max-width: 460px;
+}
+
+/* Logo y campos con iconos */
+
+.logoMarca {
+  width: 34px;
+  height: 34px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.campoConIcono {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #121212;
+  border: 1px solid #0277BD;
+  border-radius: 6px;
+  padding: 0 10px;
+}
+
+.campoConIcono .campo {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+}
+
+.relojHeader {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* =========================================================
+   TARJETAS DEL DIRECTORIO DE LOCALES
+   ========================================================= */
+
+.portadaLocal {
+  position: relative;
+  height: 140px;
+  border-radius: 8px 8px 0 0;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 10px;
+}
+
+.tipoPortada {
+  background: rgba(0, 0, 0, 0.55);
+  color: #F5F5F5;
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 12px;
+}
+
+.ratingPortada {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #facc15;
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 12px;
+}
+
+.monograma {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 54px;
+  font-weight: bold;
+  color: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+}
+
+.tarjetaLocal {
+  padding: 0;
+  overflow: hidden;
+}
+
+.cuerpoLocal {
+  padding: 12px;
+}
+
+.zonaLocal {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #80D8FF;
+  font-size: 13px;
+}
+
+.etiquetasLocal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.etiqueta {
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  background-color: #121212;
+  border: 1px solid #0277BD;
+  color: #E1F5FE;
+}
+
+.pieLocal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.portadaDetalle {
+  height: 120px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  background-size: cover;
+  background-position: center;
+}
+
+/* =========================================================
+   TARJETAS DE EVENTOS
+   ========================================================= */
+
+.tarjetaEvento {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cajaFlyer {
+  position: relative;
+}
+
+.flyerEvento {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.fechaFlyer {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  background-color: #00E5FF;
+  color: #050505;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.cuerpoEvento {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.datoEvento {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: #E1F5FE;
+}
+
+.vistaPrevia {
+  display: block;
+  max-width: 220px;
+  max-height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin: 8px 0;
+}
+
+.vistaPrevia.oculto {
+  display: none;
+}
+
+/* =========================================================
+   DISEÑO RESPONSIVE - MOVIDA COCHA
+   ========================================================= */
+
+/* Tablets */
+
+@media screen and (max-width: 768px) {
+
+  .cabecera {
+    flex-direction: column;
+    justify-content: center;
+    padding: 12px;
+  }
+
+  .menu {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .contenedor {
+    width: 100%;
+    padding: 0 12px;
+    margin: 16px auto;
+  }
+
+  .caja {
+    padding: 12px;
+  }
+
+  .grilla {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  #formResena .campo {
+    max-width: 100%;
+  }
+
+  #listaResenas .fotoPublicada {
+    max-width: 100%;
+  }
+
+}
+
+/* Celulares */
+
+@media screen and (max-width: 480px) {
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .menu {
+    gap: 6px;
+  }
+
+  .btnMenu {
+    padding: 7px 9px;
+    font-size: 13px;
+  }
+
+  .contenedor {
+    padding: 0 10px;
+  }
+
+  .seccion h1,
+  .seccion h2 {
+    font-size: 22px;
+  }
+
+  .caja,
+  .tarjeta {
+    padding: 12px;
+  }
+
+  #formResena .campo,
+  #comentarioResena {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #formResena input[type="file"] {
+    width: 100%;
+    font-size: 12px;
+  }
+
+  #vistaPreviaFoto {
+    max-width: 100%;
+  }
+
+  #listaResenas .fotoPublicada {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #listaResenas .btnLikeResena,
+  #listaResenas .btnEliminarResena {
+    margin: 6px 6px 0 0;
+  }
+
+}
+
 /* =========================================================
    MÓDULO EVENTOS Y RESERVAS — BRAYAN MAMANI
    ========================================================= */
 
-/* --- Chips de género (eventos) --- */
+/* Chips de género */
+
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -206,7 +647,7 @@ body {
   margin: 14px 0;
 }
 
-.chip {
+#seccionEventos .chip {
   background-color: transparent;
   color: #cbd5e1;
   border: 1px solid #352854;
@@ -214,22 +655,23 @@ body {
   border-radius: 999px;
   cursor: pointer;
   font-size: 13px;
-  transition: background-color 0.2s, color 0.2s;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 
-.chip:hover {
+#seccionEventos .chip:hover {
   border-color: #22d3ee;
   color: #22d3ee;
 }
 
-.chip.activo {
+#seccionEventos .chip.activo {
   background-color: #22d3ee;
   border-color: #22d3ee;
   color: #08050f;
   font-weight: bold;
 }
 
-/* --- Filtro por fecha --- */
+/* Filtro por fecha */
+
 .filtro-fecha {
   display: flex;
   align-items: center;
@@ -246,14 +688,16 @@ body {
   margin: 0;
 }
 
-/* --- Contador de eventos --- */
+/* Contador de eventos */
+
 #contadorEventos {
   color: #22d3ee;
   font-size: 14px;
   margin: 8px 0 4px;
 }
 
-/* --- Pestañas (Lounge/Mesa vs Entrada general) --- */
+/* Pestañas de reservas */
+
 .pestanas {
   display: flex;
   gap: 8px;
@@ -268,7 +712,7 @@ body {
   border-radius: 6px;
   cursor: pointer;
   font-size: 14px;
-  transition: background-color 0.2s, color 0.2s;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 
 .pestana:hover {
@@ -276,17 +720,22 @@ body {
   color: #ff2e88;
 }
 
-.pestana.activo {
+.pestana.activa {
   background-color: #ff2e88;
   border-color: #ff2e88;
   color: #ffffff;
   font-weight: bold;
 }
 
-/* --- Formularios de reserva --- */
+/* Formularios de reserva */
+
 .form-reserva {
   display: flex;
   flex-direction: column;
+}
+
+.form-reserva.oculto {
+  display: none;
 }
 
 .form-reserva h3 {
@@ -312,7 +761,8 @@ body {
   align-self: flex-start;
 }
 
-/* --- Consumo mínimo (HU-03) --- */
+/* Consumo mínimo */
+
 .consumo-minimo {
   color: #22d3ee;
   font-weight: bold;
@@ -320,7 +770,8 @@ body {
   margin: 8px 0 12px;
 }
 
-/* --- Mensajes de error inline --- */
+/* Mensajes de error */
+
 .error {
   color: #ff6b6b;
   font-size: 13px;
@@ -328,7 +779,8 @@ body {
   font-weight: bold;
 }
 
-/* --- Lista de reservas --- */
+/* Lista de reservas */
+
 #listaReservas {
   margin-top: 14px;
 }
@@ -344,7 +796,8 @@ body {
   letter-spacing: 1px;
 }
 
-/* --- Texto cuando no hay resultados --- */
+/* Texto cuando no hay resultados */
+
 .vacio {
   color: #94a3b8;
   font-style: italic;
@@ -352,14 +805,17 @@ body {
   font-size: 14px;
 }
 
-/* --- Género en tarjeta de evento --- */
+/* Género del evento */
+
 .genero {
   color: #22d3ee;
   font-size: 13px;
 }
 
-/* --- Ajuste responsive para chips y pestañas --- */
+/* Responsive para eventos y reservas */
+
 @media (max-width: 600px) {
+
   .chips,
   .pestanas,
   .filtro-fecha {
@@ -367,7 +823,7 @@ body {
     align-items: stretch;
   }
 
-  .chip,
+  #seccionEventos .chip,
   .pestana {
     width: 100%;
     text-align: center;
@@ -376,65 +832,13 @@ body {
   .filtro-fecha label {
     margin-bottom: 4px;
   }
-}
-/* ================= BOTONES — BRAYAN MAMANI ================= */
 
-/* Botones de género (chips) */
-.chip {
-  background-color: transparent;
-  color: #cbd5e1;
-  border: 1px solid #352854;
-  padding: 6px 14px;
-  border-radius: 999px;
-  cursor: pointer;
-  font-size: 13px;
-  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 
-.chip:hover {
-  border-color: #22d3ee;
-  color: #22d3ee;
-}
+/* =========================================================
+   MODAL COMPROBANTE — BRAYAN MAMANI
+   ========================================================= */
 
-.chip.activo {
-  background-color: #22d3ee;
-  border-color: #22d3ee;
-  color: #08050f;
-  font-weight: bold;
-}
-
-/* Botones de pestañas (Lounge/Mesa vs Entrada general) */
-.pestana {
-  background-color: transparent;
-  color: #cbd5e1;
-  border: 1px solid #352854;
-  padding: 8px 16px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 14px;
-  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
-}
-
-.pestana:hover {
-  border-color: #ff2e88;
-  color: #ff2e88;
-}
-
-.pestana.activo {
-  background-color: #ff2e88;
-  border-color: #ff2e88;
-  color: #ffffff;
-  font-weight: bold;
-}
-
-/* Ajuste del botón de enviar dentro de los formularios de reserva */
-.form-reserva .boton {
-  margin-top: 10px;
-  align-self: flex-start;
-}
-
-/* ================= FIN BOTONES — BRAYAN MAMANI ================= */
-/* ================= MODAL COMPROBANTE — BRAYAN MAMANI ================= */
 .modal-fondo {
   position: fixed;
   inset: 0;
@@ -504,7 +908,8 @@ body {
   color: #050505;
 }
 
-/* Botón cancelar dentro de la tarjeta */
+/* Botón cancelar */
+
 .btnCancelar {
   margin-top: 8px;
   background: transparent;
@@ -521,104 +926,45 @@ body {
   color: #fff;
 }
 
-/* Al imprimir, ocultar todo menos el comprobante */
-@media print {
-  body * { visibility: hidden; }
-  #modalComprobante, #modalComprobante * { visibility: visible; }
-  #modalComprobante { position: absolute; inset: 0; background: #fff; }
-  .modal-caja { box-shadow: none; border: 1px solid #000; color: #000; background: #fff; }
-  .modal-caja h2, .comprobante-detalle strong { color: #000; }
-  .comprobante-codigo { background: #eee; color: #000; }
-  .modal-botones, .btnCancelar { display: none !important; }
-}
-/* ================= MODAL COMPROBANTE — BRAYAN MAMANI ================= */
-.modal-fondo {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.75);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  padding: 16px;
-}
-
-.modal-caja {
-  background: #121212;
-  border: 1px solid #00E5FF;
-  border-radius: 10px;
-  padding: 24px;
-  max-width: 420px;
-  width: 100%;
-  text-align: center;
-  box-shadow: 0 10px 30px rgba(0, 229, 255, 0.25);
-}
-
-.modal-caja h2 {
-  color: #00E5FF;
-  margin-bottom: 8px;
-  font-size: 20px;
-}
-
-.comprobante-codigo {
-  font-family: monospace;
-  font-size: 28px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  color: #050505;
-  background: #00E5FF;
-  padding: 12px;
-  border-radius: 8px;
-  margin: 14px 0;
-}
-
-.comprobante-detalle {
-  text-align: left;
-  color: #E1F5FE;
-  font-size: 14px;
-  margin: 10px 0 18px;
-  line-height: 1.7;
-}
-
-.comprobante-detalle strong { color: #80D8FF; }
-
-.modal-botones {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-}
-
-.boton-secundario {
-  background: transparent;
-  border: 1px solid #00E5FF;
-  color: #00E5FF;
-}
-.boton-secundario:hover {
-  background: #00E5FF;
-  color: #050505;
-}
-
-.btnCancelar {
-  margin-top: 8px;
-  background: transparent;
-  border: 1px solid #ff6b6b;
-  color: #ff6b6b;
-  padding: 6px 12px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 13px;
-}
-.btnCancelar:hover {
-  background: #ff6b6b;
-  color: #fff;
-}
+/* Impresión del comprobante */
 
 @media print {
-  body * { visibility: hidden; }
-  #modalComprobante, #modalComprobante * { visibility: visible; }
-  #modalComprobante { position: absolute; inset: 0; background: #fff; }
-  .modal-caja { box-shadow: none; border: 1px solid #000; color: #000; background: #fff; }
-  .modal-caja h2, .comprobante-detalle strong { color: #000; }
-  .comprobante-codigo { background: #eee; color: #000; }
-  .modal-botones, .btnCancelar { display: none !important; }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #modalComprobante,
+  #modalComprobante * {
+    visibility: visible;
+  }
+
+  #modalComprobante {
+    position: absolute;
+    inset: 0;
+    background: #fff;
+  }
+
+  .modal-caja {
+    box-shadow: none;
+    border: 1px solid #000;
+    color: #000;
+    background: #fff;
+  }
+
+  .modal-caja h2,
+  .comprobante-detalle strong {
+    color: #000;
+  }
+
+  .comprobante-codigo {
+    background: #eee;
+    color: #000;
+  }
+
+  .modal-botones,
+  .btnCancelar {
+    display: none !important;
+  }
+
 }
