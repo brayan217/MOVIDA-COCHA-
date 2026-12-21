@@ -1,194 +1,333 @@
 // =====================================================================
-// MOVIDA COCHA — MÓDULO EVENTOS Y RESERVAS
-// Responsable: Brayan Mamani (Espacio de Trabajo 3)
-// Depende de: script.js (leerDatos, guardarDatos, mostrarMensaje, CLAVEs)
+// MOVIDA COCHA — EVENTOS Y RESERVAS (Brayan Mamani)
+// HU-03, HU-06, HU-08, HU-10
 // =====================================================================
+$(function () {
 
-$(document).ready(function () {
+  const ESPACIOS = { Lounge: 300, "Mesa VIP": 200, "Mesa normal": 120, Barra: 80 };
+  const DIAS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+  let filtro = { genero: "todos", fecha: "todas" };
 
-  // --- Estado de filtros de eventos ---
-  let generoSeleccionado = "todos";
-  let fechaSeleccionada = "todas";
+  const generoDe = e => e.genero || "Sin género";
+  const titular = () => (leerDatos(CLAVE_SESION, null) || {}).nombre || "Invitado";
 
-  // Devuelve el género del evento o "Sin género" si no tiene
-  function generoDeEvento(evento) {
-    return evento.genero || "Sin género";
+  // HU-06: Código único MC-R-XXXX (verifica que no exista en CLAVE_RESERVAS)
+  function codigo() {
+    const lista = leerDatos(CLAVE_RESERVAS, []);
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789";
+    let c, repetido = true;
+    while (repetido) {
+      c = "MC-R-" + Array.from({ length: 4 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
+      repetido = lista.some(r => r.codigo === c);
+    }
+    return c;
   }
 
-  // Convierte "Viernes 23:00" a una fecha ISO aproximada (YYYY-MM-DD)
-  // Si el evento ya tiene fechaISO, la usa directamente.
-  function fechaISODeEvento(evento) {
-    if (evento.fechaISO) return evento.fechaISO;
+  const fechaISO = e => {
+    if (e.fechaISO) return e.fechaISO;
+    const i = DIAS.indexOf((e.fecha || "").split(" ")[0]);
+    const f = new Date();
+    if (i < 0) return f.toISOString().slice(0, 10);
+    f.setDate(f.getDate() + (i - f.getDay() + 7) % 7);
+    return f.toISOString().slice(0, 10);
+  };
 
-    let dias = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
-    let partes = (evento.fecha || "").split(" ");
-    let indice = dias.indexOf(partes[0]);
-    let hoy = new Date();
-    if (indice === -1) return hoy.toISOString().slice(0, 10);
-
-    let diferencia = (indice - hoy.getDay() + 7) % 7;
-    let fecha = new Date(hoy);
-    fecha.setDate(hoy.getDate() + diferencia);
-    return fecha.toISOString().slice(0, 10);
+  // HU-06: Guardado persistente en CLAVE_RESERVAS
+  function guardarReserva(r) {
+    const lista = leerDatos(CLAVE_RESERVAS, []);
+    r.id = Date.now();
+    r.codigo = codigo();
+    r.usuario = titular();
+    r.estado = "Pendiente";
+    r.fechaRegistro = new Date().toLocaleString();
+    lista.push(r);
+    guardarDatos(CLAVE_RESERVAS, lista);
+    return r;
   }
 
-  // Aplica filtros de género y fecha sobre mc_eventos
-  function eventosFiltrados() {
-    let eventos = leerDatos(CLAVE_EVENTOS, []);
-    let hoyISO = new Date().toISOString().slice(0, 10);
+  // --- Validación simple ---
+  function validar(datos) {
+    const reglas = {
+      nombre:   v => /^[A-Za-zÁÉÍÓÚáéíóúÑñÜü\s]{3,}$/.test((v || "").trim()) || "Nombre inválido.",
+      correo:   v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((v || "").trim()) || "Correo inválido.",
+      personas: v => (+v >= 2 && +v <= 20) || "Personas: 2 a 20.",
+      req:      v => Boolean(v && String(v).trim()) || "Completa todos los campos."
+    };
+    for (const k in datos) { const r = reglas[k](datos[k]); if (r !== true) return r; }
+    return true;
+  }
 
-    return eventos.filter(function (evento) {
-      if (generoSeleccionado !== "todos" && generoDeEvento(evento) !== generoSeleccionado) {
-        return false;
-      }
-
-      if (fechaSeleccionada !== "todas") {
-        let fechaEvento = new Date(fechaISODeEvento(evento));
-        let diferenciaDias = Math.floor((fechaEvento - new Date(hoyISO)) / (1000 * 60 * 60 * 24));
-
-        if (fechaSeleccionada === "hoy" && diferenciaDias !== 0) return false;
-        if (fechaSeleccionada === "semana" && (diferenciaDias < 0 || diferenciaDias > 7)) return false;
-        if (fechaSeleccionada === "mes" && (diferenciaDias < 0 || diferenciaDias > 30)) return false;
-      }
-      return true;
+  // --- Eventos ---
+  function mostrarEventos() {
+    const hoy = new Date().toISOString().slice(0, 10);
+    const evs = leerDatos(CLAVE_EVENTOS, []).filter(e => {
+      if (filtro.genero !== "todos" && generoDe(e) !== filtro.genero) return false;
+      const d = Math.floor((new Date(fechaISO(e)) - new Date(hoy)) / 864e5);
+      return filtro.fecha === "todas" ||
+        (filtro.fecha === "hoy" && d === 0) ||
+        (filtro.fecha === "semana" && d >= 0 && d <= 7) ||
+        (filtro.fecha === "mes" && d >= 0 && d <= 30);
     });
+    $("#listaEventos").html(evs.length ? evs.map(e => `
+      <div class="tarjeta"><h3>${e.titulo}</h3><p>Local: ${e.local}</p>
+      <p>${e.fecha} · Bs ${e.precio}</p><p class="genero">Género: ${generoDe(e)}</p></div>`
+    ).join("") : '<p class="vacio">No hay eventos con esos filtros.</p>');
+    $("#contadorEventos").text("Eventos encontrados: " + evs.length);
   }
 
-  // Dibuja los eventos filtrados en #listaEventos
-  function mostrarEventosBase() {
-    let eventos = eventosFiltrados();
-    $("#listaEventos").empty();
-
-    if (eventos.length === 0) {
-      $("#listaEventos").append('<p class="vacio">No hay eventos con esos filtros.</p>');
-    } else {
-      for (let i = 0; i < eventos.length; i++) {
-        let evento = eventos[i];
-        let tarjeta = `
-          <div class="tarjeta">
-            <h3>${evento.titulo}</h3>
-            <p>Local: ${evento.local}</p>
-            <p>${evento.fecha} · Bs ${evento.precio}</p>
-            <p class="genero">Género: ${generoDeEvento(evento)}</p>
-          </div>
-        `;
-        $("#listaEventos").append(tarjeta);
-      }
-    }
-
-    $("#contadorEventos").text("Eventos encontrados: " + eventos.length);
+  // --- Selects y reservas ---
+  function llenarSelects() {
+    const opt = a => '<option value="">Selecciona</option>' + a.map(x => `<option>${x}</option>`).join("");
+    $("#mesaLocal").html(opt(leerDatos(CLAVE_LOCALES, []).map(l => l.nombre)));
+    $("#entradaEvento").html(opt(leerDatos(CLAVE_EVENTOS, []).map(e => e.titulo)));
   }
 
-  // Chips de género
-  $("#chipsGenero").on("click", ".chip", function () {
-    generoSeleccionado = $(this).data("genero");
-    $("#chipsGenero .chip").removeClass("activo");
-    $(this).addClass("activo");
-    mostrarEventosBase();
-  });
-
-  // Filtro de fecha
-  $("#filtroFechaEvento").on("change", function () {
-    fechaSeleccionada = $(this).val();
-    mostrarEventosBase();
-  });
-
-  mostrarEventosBase();
-
-
-  // ------------------- RESERVAS (HU-03) -------------------
-
-  // Llena los selects de locales y eventos
-  function llenarSelectsReserva() {
-    let locales = leerDatos(CLAVE_LOCALES, []);
-    $("#mesaLocal").empty().append('<option value="">Selecciona un local</option>');
-    for (let i = 0; i < locales.length; i++) {
-      $("#mesaLocal").append(`<option value="${locales[i].nombre}">${locales[i].nombre}</option>`);
-    }
-
-    let eventos = leerDatos(CLAVE_EVENTOS, []);
-    $("#entradaEvento").empty().append('<option value="">Selecciona un evento</option>');
-    for (let i = 0; i < eventos.length; i++) {
-      $("#entradaEvento").append(`<option value="${eventos[i].titulo}">${eventos[i].titulo}</option>`);
-    }
-  }
-
-  // Genera un código único tipo MC-R-XXXX
-  function generarCodigoReserva() {
-    let caracteres = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789";
-    let codigo = "MC-R-";
-    for (let i = 0; i < 4; i++) {
-      codigo += caracteres.charAt(Math.floor(Math.random() * caracteres.length));
-    }
-    return codigo;
-  }
-
-  // Devuelve el nombre del usuario logueado o "Invitado"
-  function nombreTitularSesion() {
-    let sesion = leerDatos(CLAVE_SESION, null);
-    return sesion !== null ? sesion.nombre : "Invitado";
-  }
-
-  // Guarda una reserva nueva en mc_reservas
-  function guardarReserva(reserva) {
-    let reservas = leerDatos(CLAVE_RESERVAS, []);
-    reserva.id = reservas.length + 1;
-    reserva.codigo = generarCodigoReserva();
-    reserva.usuario = nombreTitularSesion();
-    reservas.push(reserva);
-    guardarDatos(CLAVE_RESERVAS, reservas);
-    return reserva;
-  }
-
-  // Dibuja las reservas en #listaReservas
   function mostrarReservas() {
-    let reservas = leerDatos(CLAVE_RESERVAS, []);
-    $("#listaReservas").empty();
+    const rs = leerDatos(CLAVE_RESERVAS, []);
+    $("#listaReservas").html(rs.length ? rs.map(r => {
+      const det = r.tipo === "lounge"
+        ? `Local: ${r.local} · ${r.fecha} ${r.hora} · ${r.personas} personas`
+        : r.tipo === "consumo-minimo"
+          ? `Espacio: ${r.espacio} · ${r.personas} personas · Consumo mín. total Bs ${r.consumoMinimoTotal}`
+          : `Evento: ${r.evento} · ${r.cantidad} entradas`;
+      return `<div class="tarjeta reserva">
+        <h3>${r.codigo}</h3>
+        <p>${det}</p>
+        <p>Titular: ${r.titular}</p>
+        <p>Usuario: ${r.usuario}</p>
+        <p>Estado: ${r.estado || "Pendiente"}</p>
+        ${r.fechaRegistro ? `<p>Registrada: ${r.fechaRegistro}</p>` : ""}
+        <button class="btnCancelar" data-id="${r.id}">Cancelar reserva</button>
+      </div>`;
+    }).join("") : '<p class="vacio">Aún no tienes reservas.</p>');
+  }
 
-    if (reservas.length === 0) {
-      $("#listaReservas").append('<p class="vacio">Aún no tienes reservas.</p>');
+  // --- HU-06: Modal comprobante ---
+  function mostrarComprobante(reserva) {
+    $("#comprobanteCodigo").text(reserva.codigo);
+
+    let detalle = `<p><strong>Tipo:</strong> ${
+      reserva.tipo === "lounge" ? "Lounge / Mesa"
+      : reserva.tipo === "consumo-minimo" ? "Consumo mínimo"
+      : "Entrada general"
+    }</p>`;
+
+    if (reserva.tipo === "lounge") {
+      detalle += `<p><strong>Local:</strong> ${reserva.local}</p>
+                  <p><strong>Fecha:</strong> ${reserva.fecha} ${reserva.hora}</p>
+                  <p><strong>Personas:</strong> ${reserva.personas}</p>`;
+    } else if (reserva.tipo === "entrada") {
+      detalle += `<p><strong>Evento:</strong> ${reserva.evento}</p>
+                  <p><strong>Cantidad:</strong> ${reserva.cantidad}</p>`;
+    } else {
+      detalle += `<p><strong>Espacio:</strong> ${reserva.espacio}</p>
+                  <p><strong>Personas:</strong> ${reserva.personas}</p>
+                  <p><strong>Consumo mínimo:</strong> Bs ${reserva.consumoMinimoTotal}</p>`;
+    }
+
+    detalle += `<p><strong>Titular:</strong> ${reserva.titular}</p>
+                <p><strong>Usuario:</strong> ${reserva.usuario}</p>
+                <p><strong>Estado:</strong> ${reserva.estado || "Pendiente"}</p>`;
+
+    $("#comprobanteDetalle").html(detalle);
+    $("#modalComprobante").fadeIn(200);
+  }
+
+  // --- Consumo mínimo ---
+  function calcularConsumo() {
+    const min = ESPACIOS[$("#consumoEspacio").val()] || 0;
+    const per = parseInt($("#consumoPersonas").val(), 10) || 0;
+    $("#consumoTotal").text("Consumo mínimo total: Bs " + min * per);
+    return { min, per };
+  }
+
+  // ================= HU-08: PANEL DEL LOCAL =================
+
+  function buscarReservaPorCodigo(codigoTexto) {
+    const codigoBuscado = (codigoTexto || "").trim().toUpperCase();
+    const reservas = leerDatos(CLAVE_RESERVAS, []);
+    return {
+      reservas,
+      reserva: reservas.find(r => (r.codigo || "").toUpperCase() === codigoBuscado)
+    };
+  }
+
+  function cambiarEstadoReserva(id, nuevoEstado) {
+    let reservas = leerDatos(CLAVE_RESERVAS, []);
+    reservas = reservas.map(r => r.id === id ? Object.assign({}, r, { estado: nuevoEstado }) : r);
+    guardarDatos(CLAVE_RESERVAS, reservas);
+  }
+
+  function mostrarResultadoVerificacion() {
+    const texto = $("#codigoVerificar").val();
+    const { reserva } = buscarReservaPorCodigo(texto);
+
+    if (!reserva) {
+      $("#resultadoVerificacion").html(
+        '<p class="error">Código no encontrado en la base de reservas.</p>'
+      );
       return;
     }
 
-    for (let i = 0; i < reservas.length; i++) {
-      let r = reservas[i];
-      let detalle = r.tipo === "lounge"
-        ? `Local: ${r.local} · ${r.fecha} ${r.hora} · ${r.personas} personas`
-        : `Evento: ${r.evento} · ${r.cantidad} entradas`;
+    const estado = reserva.estado || "Pendiente";
+    const detalle = `
+      <p><strong>Código:</strong> ${reserva.codigo}</p>
+      <p><strong>Tipo:</strong> ${reserva.tipo === "lounge" ? "Lounge / Mesa" : reserva.tipo === "consumo-minimo" ? "Consumo mínimo" : "Entrada general"}</p>
+      <p><strong>Titular:</strong> ${reserva.titular}</p>
+      <p><strong>Usuario:</strong> ${reserva.usuario}</p>
+      <p><strong>Estado:</strong> ${estado}</p>
+    `;
 
-      let tarjeta = `
+    if (estado === "Verificada") {
+      $("#resultadoVerificacion").html(`
         <div class="tarjeta reserva">
-          <h3>${r.codigo}</h3>
-          <p>Tipo: ${r.tipo === "lounge" ? "Lounge / Mesa" : "Entrada general"}</p>
-          <p>${detalle}</p>
-          <p>Titular: ${r.titular}</p>
-          <p>Usuario: ${r.usuario}</p>
+          <h3>${reserva.codigo}</h3>
+          ${detalle}
+          <p class="error">Esta reserva ya fue verificada en puerta.</p>
         </div>
-      `;
-      $("#listaReservas").append(tarjeta);
+      `);
+      return;
     }
+
+    if (estado === "Cancelada") {
+      $("#resultadoVerificacion").html(`
+        <div class="tarjeta reserva">
+          <h3>${reserva.codigo}</h3>
+          ${detalle}
+          <p class="error">Esta reserva fue cancelada.</p>
+        </div>
+      `);
+      return;
+    }
+
+    $("#resultadoVerificacion").html(`
+      <div class="tarjeta reserva">
+        <h3>${reserva.codigo}</h3>
+        ${detalle}
+        <button type="button" class="boton btnVerificarReserva" data-id="${reserva.id}">Marcar como Verificada</button>
+        <button type="button" class="boton boton-secundario btnCancelarReservaPanel" data-id="${reserva.id}">Cancelar reserva</button>
+      </div>
+    `);
   }
 
-  // Pestañas Lounge/Mesa vs Entrada general
-  $(".pestana").on("click", function () {
-    let tipo = $(this).data("tipo");
-    $(".pestana").removeClass("activo");
-    $(this).addClass("activo");
+  // ================= EVENTOS UI, MODAL Y DELEGACIÓN =================
+  $(document)
+    .on("click", ".chip", function () {
+      filtro.genero = $(this).data("genero");
+      $(".chip").removeClass("activo"); $(this).addClass("activo");
+      mostrarEventos();
+    })
+    .on("change", "#filtroFechaEvento", function () {
+      filtro.fecha = $(this).val(); mostrarEventos();
+    })
+    .on("click", ".pestana", function () {
+      const t = $(this).data("tipo");
+      $(".pestana").removeClass("activo"); $(this).addClass("activo");
+      $("#formReservaMesa").toggleClass("oculto", t !== "lounge");
+      $("#formReservaEntrada").toggleClass("oculto", t !== "entrada");
+    })
+    .on("change input", "#consumoEspacio, #consumoPersonas", calcularConsumo)
+    .on("input change", "#formReservaConsumo input, #formReservaConsumo select",
+      () => $("#consumoError").addClass("oculto").text(""))
 
-    if (tipo === "lounge") {
-      $("#formReservaMesa").removeClass("oculto");
-      $("#formReservaEntrada").addClass("oculto");
-    } else {
-      $("#formReservaMesa").addClass("oculto");
-      $("#formReservaEntrada").removeClass("oculto");
-    }
-  });
+    // --- HU-06: Modal comprobante ---
+    .on("click", "#btnCerrarComprobante", function () {
+      $("#modalComprobante").fadeOut(150);
+    })
+    .on("click", "#btnImprimirComprobante", function () {
+      window.print();
+    })
+    .on("click", "#modalComprobante", function (e) {
+      if (e.target === this) $(this).fadeOut(150);
+    })
 
-  // Envío formulario Lounge/Mesa
+    // --- HU-06: Cancelar reserva (delegación) ---
+    .on("click", ".btnCancelar", function () {
+      const id = $(this).data("id");
+      let reservas = leerDatos(CLAVE_RESERVAS, []);
+      reservas = reservas.filter(r => r.id !== id);
+      guardarDatos(CLAVE_RESERVAS, reservas);
+      mostrarMensaje("Reserva cancelada");
+      mostrarReservas();
+    })
+
+    // --- HU-08: Panel del Local ---
+    .on("click", "#btnVerificarCodigo", function () {
+      mostrarResultadoVerificacion();
+    })
+    .on("keypress", "#codigoVerificar", function (e) {
+      if (e.which === 13) {
+        e.preventDefault();
+        mostrarResultadoVerificacion();
+      }
+    })
+    .on("click", ".btnVerificarReserva", function () {
+      const id = $(this).data("id");
+      cambiarEstadoReserva(id, "Verificada");
+      mostrarMensaje("Reserva marcada como Verificada");
+      mostrarResultadoVerificacion();
+      mostrarReservas();
+    })
+    .on("click", ".btnCancelarReservaPanel", function () {
+      const id = $(this).data("id");
+      cambiarEstadoReserva(id, "Cancelada");
+      mostrarMensaje("Reserva cancelada");
+      mostrarResultadoVerificacion();
+      mostrarReservas();
+    })
+    .on("click", "#btnImprimirLista", function () {
+      const reservas = leerDatos(CLAVE_RESERVAS, []);
+      const filas = reservas.map(r => `
+        <tr>
+          <td>${r.codigo}</td>
+          <td>${r.tipo === "lounge" ? "Lounge / Mesa" : r.tipo === "consumo-minimo" ? "Consumo mínimo" : "Entrada general"}</td>
+          <td>${r.titular}</td>
+          <td>${r.usuario || "Invitado"}</td>
+          <td>${r.estado || "Pendiente"}</td>
+        </tr>
+      `).join("");
+
+      const ventana = window.open("", "_blank");
+      ventana.document.write(`
+        <html>
+          <head>
+            <title>Lista de Reservas — Movida Cocha</title>
+            <style>
+              body { font-family: Arial, sans-serif; padding: 20px; }
+              h1 { font-size: 18px; }
+              table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+              th, td { border: 1px solid #333; padding: 6px 8px; font-size: 13px; text-align: left; }
+              th { background: #eee; }
+            </style>
+          </head>
+          <body>
+            <h1>Movida Cocha — Lista de Reservas</h1>
+            <p>Generada el ${new Date().toLocaleString()}</p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Tipo</th>
+                  <th>Titular</th>
+                  <th>Usuario</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filas || '<tr><td colspan="5">No hay reservas registradas.</td></tr>'}
+              </tbody>
+            </table>
+          </body>
+        </html>
+      `);
+      ventana.document.close();
+      ventana.print();
+    });
+
+  // --- Submit Lounge / Mesa ---
   $("#formReservaMesa").on("submit", function (e) {
     e.preventDefault();
-
-    let reserva = {
+    const r = {
       tipo: "lounge",
       local: $("#mesaLocal").val(),
       fecha: $("#mesaFecha").val(),
@@ -196,136 +335,64 @@ $(document).ready(function () {
       personas: $("#mesaPersonas").val(),
       titular: $("#mesaNombre").val()
     };
-
-    if (!reserva.local || !reserva.fecha || !reserva.hora || !reserva.personas || !reserva.titular) {
-      mostrarMensaje("Completa todos los campos");
-      return;
-    }
-
-    let guardada = guardarReserva(reserva);
+    const ok = validar({ req: r.local && r.fecha && r.hora && r.titular, personas: r.personas });
+    if (ok !== true) return mostrarMensaje(ok);
+    const guardada = guardarReserva(r);
     mostrarMensaje("Reserva creada: " + guardada.codigo);
+    mostrarComprobante(guardada);
     this.reset();
     mostrarReservas();
   });
 
-  // Envío formulario Entrada general
+  // --- Submit Entrada general ---
   $("#formReservaEntrada").on("submit", function (e) {
     e.preventDefault();
-
-    let reserva = {
+    const r = {
       tipo: "entrada",
       evento: $("#entradaEvento").val(),
       cantidad: $("#entradaCantidad").val(),
       titular: $("#entradaNombre").val()
     };
-
-    if (!reserva.evento || !reserva.cantidad || !reserva.titular) {
-      mostrarMensaje("Completa todos los campos");
-      return;
-    }
-
-    let guardada = guardarReserva(reserva);
+    const ok = validar({ req: r.evento && r.cantidad && r.titular });
+    if (ok !== true) return mostrarMensaje(ok);
+    const guardada = guardarReserva(r);
     mostrarMensaje("Reserva creada: " + guardada.codigo);
+    mostrarComprobante(guardada);
     this.reset();
     mostrarReservas();
   });
 
-  llenarSelectsReserva();
-  mostrarReservas();
-
-    // ================= HU-03: VALIDACIÓN Y CONSUMO MÍNIMO =================
-
-  function nombreValido(nombre) {
-    return /^[A-Za-zÁÉÍÓÚáéíóúÑñÜü\s]{3,}$/.test((nombre || "").trim());
-  }
-
-  function correoValido(correo) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((correo || "").trim());
-  }
-
-  function personasValidas(personas) {
-    let n = parseInt(personas, 10);
-    return !isNaN(n) && n >= 2 && n <= 20;
-  }
-
-  function minimoDeEspacio(espacio) {
-    let opcion = $("#consumoEspacio option[value='" + espacio + "']");
-    let minimo = opcion.data("minimo");
-    return minimo ? parseInt(minimo, 10) : 0;
-  }
-
-  function mostrarErrorConsumo(texto) {
-    if (texto) {
-      $("#consumoError").text(texto).removeClass("oculto");
-    } else {
-      $("#consumoError").text("").addClass("oculto");
-    }
-  }
-
-  // Calcula consumo mínimo total = mínimo del espacio × personas
-  function calcularConsumoTotal() {
-    let espacio  = $("#consumoEspacio").val();
-    let personas = parseInt($("#consumoPersonas").val(), 10) || 0;
-    let minimo   = minimoDeEspacio(espacio);
-    return minimo * personas;
-  }
-
-  // Actualiza el texto cada vez que cambia espacio o personas
-  $("#consumoEspacio, #consumoPersonas").on("change input", function () {
-    let total = calcularConsumoTotal();
-    $("#consumoTotal").text("Consumo mínimo total: Bs " + total);
-  });
-
-  // Limpia error al corregir
-  $("#formReservaConsumo").on("input change", "input, select", function () {
-    mostrarErrorConsumo("");
-  });
-
-  // Envío del formulario HU-03
+  // --- Submit HU-03 (consumo mínimo) ---
   $("#formReservaConsumo").on("submit", function (e) {
     e.preventDefault();
-    mostrarErrorConsumo("");
+    $("#consumoError").addClass("oculto").text("");
 
-    let nombre   = $("#consumoNombre").val();
-    let correo   = $("#consumoCorreo").val();
-    let personas = $("#consumoPersonas").val();
-    let espacio  = $("#consumoEspacio").val();
+    const nombre = $("#consumoNombre").val(), correo = $("#consumoCorreo").val();
+    const personas = $("#consumoPersonas").val(), espacio = $("#consumoEspacio").val();
+    const ok = validar({ nombre, correo, personas, req: espacio });
+    if (ok !== true) return $("#consumoError").text(ok).removeClass("oculto");
 
-    if (!nombreValido(nombre)) {
-      mostrarErrorConsumo("Ingresa un nombre válido (mínimo 3 letras, solo letras y espacios).");
-      return;
-    }
-    if (!correoValido(correo)) {
-      mostrarErrorConsumo("Ingresa un correo válido (ejemplo: nombre@correo.com).");
-      return;
-    }
-    if (!personasValidas(personas)) {
-      mostrarErrorConsumo("El número de personas debe estar entre 2 y 20.");
-      return;
-    }
-    if (!espacio) {
-      mostrarErrorConsumo("Selecciona un espacio.");
-      return;
-    }
-
-    let minimo = minimoDeEspacio(espacio);
-    let total  = minimo * parseInt(personas, 10);
-
-    let reserva = {
+    const { min, per } = calcularConsumo();
+    const r = {
       tipo: "consumo-minimo",
       titular: nombre.trim(),
       correo: correo.trim(),
-      personas: parseInt(personas, 10),
+      personas: per,
       espacio: espacio,
-      consumoMinimoUnitario: minimo,
-      consumoMinimoTotal: total
+      consumoMinimoUnitario: min,
+      consumoMinimoTotal: min * per
     };
-
-    let guardada = guardarReserva(reserva);
-    mostrarMensaje("Reserva " + guardada.codigo + " · Consumo mín. total Bs " + total);
+    const guardada = guardarReserva(r);
+    mostrarMensaje("Reserva " + guardada.codigo + " · Consumo mín. Bs " + r.consumoMinimoTotal);
+    mostrarComprobante(guardada);
     this.reset();
-    $("#consumoTotal").text("Consumo mínimo total: Bs 0");
+    calcularConsumo();
     mostrarReservas();
   });
+
+  // --- Inicio ---
+  llenarSelects();
+  mostrarEventos();
+  mostrarReservas();
 
 });

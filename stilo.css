@@ -194,3 +194,431 @@ body {
 #comentarioResena {
   max-width: 100%;
 }
+/* =========================================================
+   MÓDULO EVENTOS Y RESERVAS — BRAYAN MAMANI
+   ========================================================= */
+
+/* --- Chips de género (eventos) --- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.chip {
+  background-color: transparent;
+  color: #cbd5e1;
+  border: 1px solid #352854;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.chip:hover {
+  border-color: #22d3ee;
+  color: #22d3ee;
+}
+
+.chip.activo {
+  background-color: #22d3ee;
+  border-color: #22d3ee;
+  color: #08050f;
+  font-weight: bold;
+}
+
+/* --- Filtro por fecha --- */
+.filtro-fecha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.filtro-fecha label {
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.filtro-fecha .campo {
+  margin: 0;
+}
+
+/* --- Contador de eventos --- */
+#contadorEventos {
+  color: #22d3ee;
+  font-size: 14px;
+  margin: 8px 0 4px;
+}
+
+/* --- Pestañas (Lounge/Mesa vs Entrada general) --- */
+.pestanas {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.pestana {
+  background-color: transparent;
+  color: #cbd5e1;
+  border: 1px solid #352854;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.pestana:hover {
+  border-color: #ff2e88;
+  color: #ff2e88;
+}
+
+.pestana.activo {
+  background-color: #ff2e88;
+  border-color: #ff2e88;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+/* --- Formularios de reserva --- */
+.form-reserva {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-reserva h3 {
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.form-reserva label {
+  display: block;
+  margin-top: 8px;
+  margin-bottom: 4px;
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+.form-reserva .campo {
+  width: 100%;
+  margin: 0 0 8px 0;
+}
+
+.form-reserva .boton {
+  margin-top: 10px;
+  align-self: flex-start;
+}
+
+/* --- Consumo mínimo (HU-03) --- */
+.consumo-minimo {
+  color: #22d3ee;
+  font-weight: bold;
+  font-size: 15px;
+  margin: 8px 0 12px;
+}
+
+/* --- Mensajes de error inline --- */
+.error {
+  color: #ff6b6b;
+  font-size: 13px;
+  margin: 6px 0 10px;
+  font-weight: bold;
+}
+
+/* --- Lista de reservas --- */
+#listaReservas {
+  margin-top: 14px;
+}
+
+.tarjeta.reserva {
+  border-left-color: #22d3ee;
+}
+
+.tarjeta.reserva h3 {
+  color: #22d3ee;
+  font-family: monospace;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+/* --- Texto cuando no hay resultados --- */
+.vacio {
+  color: #94a3b8;
+  font-style: italic;
+  padding: 12px 0;
+  font-size: 14px;
+}
+
+/* --- Género en tarjeta de evento --- */
+.genero {
+  color: #22d3ee;
+  font-size: 13px;
+}
+
+/* --- Ajuste responsive para chips y pestañas --- */
+@media (max-width: 600px) {
+  .chips,
+  .pestanas,
+  .filtro-fecha {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .chip,
+  .pestana {
+    width: 100%;
+    text-align: center;
+  }
+
+  .filtro-fecha label {
+    margin-bottom: 4px;
+  }
+}
+/* ================= BOTONES — BRAYAN MAMANI ================= */
+
+/* Botones de género (chips) */
+.chip {
+  background-color: transparent;
+  color: #cbd5e1;
+  border: 1px solid #352854;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.chip:hover {
+  border-color: #22d3ee;
+  color: #22d3ee;
+}
+
+.chip.activo {
+  background-color: #22d3ee;
+  border-color: #22d3ee;
+  color: #08050f;
+  font-weight: bold;
+}
+
+/* Botones de pestañas (Lounge/Mesa vs Entrada general) */
+.pestana {
+  background-color: transparent;
+  color: #cbd5e1;
+  border: 1px solid #352854;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.pestana:hover {
+  border-color: #ff2e88;
+  color: #ff2e88;
+}
+
+.pestana.activo {
+  background-color: #ff2e88;
+  border-color: #ff2e88;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+/* Ajuste del botón de enviar dentro de los formularios de reserva */
+.form-reserva .boton {
+  margin-top: 10px;
+  align-self: flex-start;
+}
+
+/* ================= FIN BOTONES — BRAYAN MAMANI ================= */
+/* ================= MODAL COMPROBANTE — BRAYAN MAMANI ================= */
+.modal-fondo {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+}
+
+.modal-caja {
+  background: #121212;
+  border: 1px solid #00E5FF;
+  border-radius: 10px;
+  padding: 24px;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 229, 255, 0.25);
+}
+
+.modal-caja h2 {
+  color: #00E5FF;
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+
+.comprobante-codigo {
+  font-family: monospace;
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: #050505;
+  background: #00E5FF;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 14px 0;
+}
+
+.comprobante-detalle {
+  text-align: left;
+  color: #E1F5FE;
+  font-size: 14px;
+  margin: 10px 0 18px;
+  line-height: 1.7;
+}
+
+.comprobante-detalle strong {
+  color: #80D8FF;
+}
+
+.modal-botones {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.boton-secundario {
+  background: transparent;
+  border: 1px solid #00E5FF;
+  color: #00E5FF;
+}
+
+.boton-secundario:hover {
+  background: #00E5FF;
+  color: #050505;
+}
+
+/* Botón cancelar dentro de la tarjeta */
+.btnCancelar {
+  margin-top: 8px;
+  background: transparent;
+  border: 1px solid #ff6b6b;
+  color: #ff6b6b;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.btnCancelar:hover {
+  background: #ff6b6b;
+  color: #fff;
+}
+
+/* Al imprimir, ocultar todo menos el comprobante */
+@media print {
+  body * { visibility: hidden; }
+  #modalComprobante, #modalComprobante * { visibility: visible; }
+  #modalComprobante { position: absolute; inset: 0; background: #fff; }
+  .modal-caja { box-shadow: none; border: 1px solid #000; color: #000; background: #fff; }
+  .modal-caja h2, .comprobante-detalle strong { color: #000; }
+  .comprobante-codigo { background: #eee; color: #000; }
+  .modal-botones, .btnCancelar { display: none !important; }
+}
+/* ================= MODAL COMPROBANTE — BRAYAN MAMANI ================= */
+.modal-fondo {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+}
+
+.modal-caja {
+  background: #121212;
+  border: 1px solid #00E5FF;
+  border-radius: 10px;
+  padding: 24px;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 229, 255, 0.25);
+}
+
+.modal-caja h2 {
+  color: #00E5FF;
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+
+.comprobante-codigo {
+  font-family: monospace;
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: #050505;
+  background: #00E5FF;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 14px 0;
+}
+
+.comprobante-detalle {
+  text-align: left;
+  color: #E1F5FE;
+  font-size: 14px;
+  margin: 10px 0 18px;
+  line-height: 1.7;
+}
+
+.comprobante-detalle strong { color: #80D8FF; }
+
+.modal-botones {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.boton-secundario {
+  background: transparent;
+  border: 1px solid #00E5FF;
+  color: #00E5FF;
+}
+.boton-secundario:hover {
+  background: #00E5FF;
+  color: #050505;
+}
+
+.btnCancelar {
+  margin-top: 8px;
+  background: transparent;
+  border: 1px solid #ff6b6b;
+  color: #ff6b6b;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.btnCancelar:hover {
+  background: #ff6b6b;
+  color: #fff;
+}
+
+@media print {
+  body * { visibility: hidden; }
+  #modalComprobante, #modalComprobante * { visibility: visible; }
+  #modalComprobante { position: absolute; inset: 0; background: #fff; }
+  .modal-caja { box-shadow: none; border: 1px solid #000; color: #000; background: #fff; }
+  .modal-caja h2, .comprobante-detalle strong { color: #000; }
+  .comprobante-codigo { background: #eee; color: #000; }
+  .modal-botones, .btnCancelar { display: none !important; }
+}

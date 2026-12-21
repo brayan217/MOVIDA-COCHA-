@@ -151,12 +151,6 @@
     <!-- ======================================================= -->
     <!-- MÓDULO 2: EVENTOS Y RESERVAS (BRAYAN MAMANI)            -->
     <!-- ======================================================= -->
-
-
-         <!-- ------------------------------------->
-         <!-- Seccion Eventos -->
-         <!-- ------------------------------------->
-
 <section id="seccionEventos" class="seccion oculto">
       <h2>Agenda de Eventos</h2>
 
@@ -230,11 +224,11 @@
       <h3>Mis reservas</h3>
       <div id="listaReservas" class="grilla"></div>
 
-      <!-- ===== HU-03: VALIDACIÓN Y CONSUMO MÍNIMO (BRAYAN MAMANI) ===== -->
+      <!-- ===== HU-03: VALIDACIÓN Y CONSUMO MÍNIMO ===== -->
       <div class="caja" id="cajaConsumoMinimo">
-        <h3>Reserva con consumo mínimo (HU-03)</h3>
+        <h3>Reserva con consumo mínimo</h3>
 
-        <form id="formReservaConsumo" novalidate>
+        <form id="formReservaConsumo" class="form-reserva" novalidate>
           <label for="consumoNombre">Nombre:</label>
           <input type="text" id="consumoNombre" class="campo" required>
 
@@ -259,7 +253,35 @@
           <button type="submit" class="boton">Calcular y reservar</button>
         </form>
       </div>
+
+      <!-- ===== HU-08: PANEL DEL LOCAL (VERIFICADOR DE CÓDIGOS) ===== -->
+      <div class="caja" id="panelLocal">
+        <h3>Panel del Local — Verificador de códigos</h3>
+
+        <label for="codigoVerificar">Código de reserva (MC-R-XXXX):</label>
+        <input type="text" id="codigoVerificar" class="campo" placeholder="Ej: MC-R-A1B2" maxlength="9">
+
+        <button type="button" id="btnVerificarCodigo" class="boton">Verificar código</button>
+        <button type="button" id="btnImprimirLista" class="boton boton-secundario">Imprimir lista</button>
+
+        <div id="resultadoVerificacion" style="margin-top:12px;"></div>
+      </div>
     </section>
+
+    <!-- ===== MODAL COMPROBANTE DE RESERVA (HU-06) ===== -->
+    <div id="modalComprobante" class="modal-fondo" style="display:none;">
+      <div class="modal-caja">
+        <h2>¡Reserva confirmada!</h2>
+        <p>Presenta este código en el local:</p>
+        <div id="comprobanteCodigo" class="comprobante-codigo">MC-R-XXXX</div>
+        <div id="comprobanteDetalle" class="comprobante-detalle"></div>
+        <div class="modal-botones">
+          <button id="btnImprimirComprobante" class="boton">Imprimir</button>
+          <button id="btnCerrarComprobante" class="boton boton-secundario">Cerrar</button>
+        </div>
+      </div>
+    </div>
+
     <!-- ======================================================= -->
     <!-- MÓDULO 3: MURO COMUNITARIO (CRISTOPHER TABOADA VIA)     -->
     <!-- ======================================================= -->
@@ -354,3 +376,8 @@
 </body>
 
 </html>
+
+
+
+
+
