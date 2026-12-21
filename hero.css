@@ -1,0 +1,426 @@
+/* =========================================================
+   HERO DE INICIO (rediseño)
+   Todo está limitado a #seccionInicio y .hero para no
+   afectar las clases base del equipo.
+   ========================================================= */
+
+#seccionInicio {
+  padding: 0;
+}
+
+#seccionInicio .hero {
+  font-family: Inter, Arial, sans-serif;
+  color: #f8fafc;
+  padding: 8px 0 4px;
+}
+
+#seccionInicio .hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 28px;
+  align-items: center;
+}
+
+#seccionInicio .hero-copy {
+  text-align: left;
+}
+
+/* Badge en vivo */
+#seccionInicio .badge-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(0, 212, 255, 0.08);
+  border: 1px solid rgba(0, 212, 255, 0.28);
+  color: #c8f4ff;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+#seccionInicio .live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00d4ff;
+  box-shadow: 0 0 0 4px rgba(0, 212, 255, 0.18);
+  display: inline-block;
+  flex: none;
+}
+
+/* Título */
+#seccionInicio .hero h1 {
+  font-family: Sora, Inter, Arial, sans-serif;
+  font-size: clamp(30px, 4.2vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  color: #f8fafc;
+  margin: 16px 0 12px;
+}
+
+#seccionInicio .hero .text-grad {
+  background: linear-gradient(90deg, #00d4ff 0%, #7dd3fc 50%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+#seccionInicio .hero-sub {
+  color: #94a3b8;
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 48ch;
+  margin-bottom: 18px;
+}
+
+#seccionInicio .hero-sub strong {
+  color: #e2e8f0;
+}
+
+/* Barra de búsqueda */
+#seccionInicio .searchbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 16px;
+  background: #0d1219;
+  border: 1px solid #1e293b;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+#seccionInicio .searchbar-field {
+  flex: 1 1 160px;
+  min-width: 140px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+}
+
+#seccionInicio .searchbar-field input,
+#seccionInicio .searchbar select {
+  font-family: Inter, Arial, sans-serif;
+  font-size: 13.5px;
+  color: #f8fafc;
+  background: #141c26;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  padding: 10px 12px;
+  outline: none;
+  width: 100%;
+}
+
+#seccionInicio .searchbar-field input {
+  background: transparent;
+  border-color: transparent;
+  padding-left: 4px;
+}
+
+#seccionInicio .searchbar-field input:focus,
+#seccionInicio .searchbar select:focus {
+  border-color: #00d4ff;
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.15);
+}
+
+#seccionInicio .searchbar select {
+  width: auto;
+  flex: 0 1 auto;
+  cursor: pointer;
+}
+
+#seccionInicio .searchbar-field input::placeholder {
+  color: #64748b;
+}
+
+#seccionInicio .hero-btn {
+  font-family: Inter, Arial, sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #05070a;
+  background: #00d4ff;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 20px;
+  cursor: pointer;
+  flex: none;
+  transition: background-color 0.2s, transform 0.15s;
+}
+
+#seccionInicio .hero-btn:hover {
+  background: #67e8f9;
+  transform: translateY(-1px);
+}
+
+/* Etiquetas rápidas */
+#seccionInicio .quick-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  color: #64748b;
+  font-size: 12.5px;
+}
+
+#seccionInicio .hero-tag {
+  font-family: Inter, Arial, sans-serif;
+  font-size: 12.5px;
+  color: #cbd5e1;
+  background: #141c26;
+  border: 1px solid #1e293b;
+  border-radius: 999px;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+#seccionInicio .hero-tag:hover {
+  border-color: #00d4ff;
+  color: #f8fafc;
+}
+
+/* Estadísticas */
+#seccionInicio .hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 20px;
+}
+
+#seccionInicio .hero-stats div {
+  display: flex;
+  flex-direction: column;
+}
+
+#seccionInicio .hero-stats strong {
+  font-family: Sora, Inter, Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+#seccionInicio .hero-stats span {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* Tarjeta destacada (flyer) */
+#seccionInicio .hero-art {
+  position: relative;
+  padding: 10px 0 18px;
+}
+
+#seccionInicio .art-main {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-height: 520px;
+  width: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #0d1219;
+  border: 1px solid #1e293b;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+}
+
+#seccionInicio .art-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+#seccionInicio .art-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(5, 7, 10, 0.55) 0%, rgba(5, 7, 10, 0) 30%, rgba(5, 7, 10, 0) 48%, rgba(5, 7, 10, 0.92) 100%);
+  pointer-events: none;
+}
+
+#seccionInicio .art-top {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+#seccionInicio .art-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(5, 7, 10, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+}
+
+#seccionInicio .art-chip--live .live-dot {
+  width: 7px;
+  height: 7px;
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.22);
+}
+
+#seccionInicio .art-bottom {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
+}
+
+#seccionInicio .art-kicker {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #67e8f9;
+  margin-bottom: 4px;
+}
+
+#seccionInicio .art-bottom h3 {
+  font-family: Sora, Inter, Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 4px;
+}
+
+#seccionInicio .art-meta {
+  font-size: 12.5px;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+/* Tarjetas flotantes */
+#seccionInicio .art-float {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(13, 18, 25, 0.92);
+  border: 1px solid #1e293b;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+}
+
+#seccionInicio .art-float strong {
+  display: block;
+  font-size: 12.5px;
+  color: #f8fafc;
+  line-height: 1.3;
+}
+
+#seccionInicio .art-float span {
+  font-size: 11.5px;
+  color: #94a3b8;
+}
+
+#seccionInicio .art-float--1 {
+  left: -6px;
+  top: 28%;
+}
+
+#seccionInicio .art-float--2 {
+  right: -6px;
+  bottom: 12%;
+}
+
+#seccionInicio .mini-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #00d4ff, #7c3aed);
+  color: #05070a;
+  font-weight: 800;
+  font-size: 12px;
+  flex: none;
+}
+
+#seccionInicio .art-float--1 .mini-avatar {
+  color: #05070a;
+}
+
+#seccionInicio .badge-50 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 10px;
+  background: rgba(0, 212, 255, 0.14);
+  border: 1px solid rgba(0, 212, 255, 0.35);
+  color: #67e8f9;
+  font-size: 11px;
+  font-weight: 700;
+  flex: none;
+}
+
+/* Responsive */
+@media (max-width: 820px) {
+  #seccionInicio .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  #seccionInicio .hero-copy {
+    text-align: left;
+  }
+
+  #seccionInicio .hero-art {
+    max-width: 420px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  #seccionInicio .art-main {
+    max-height: 460px;
+  }
+
+  #seccionInicio .art-float--1 {
+    left: 6px;
+  }
+
+  #seccionInicio .art-float--2 {
+    right: 6px;
+  }
+}
+
+@media (max-width: 520px) {
+  #seccionInicio .searchbar select {
+    flex: 1 1 120px;
+  }
+
+  #seccionInicio .hero-btn {
+    flex: 1 1 100%;
+  }
+
+  #seccionInicio .art-float {
+    padding: 8px 10px;
+  }
+
+  #seccionInicio .art-float strong {
+    font-size: 11.5px;
+  }
+
+}
