@@ -198,13 +198,12 @@
           <br>
 
           <label>Calificación:</label>
-
           <div id="estrellasResena">
-            <span data-valor="1">★</span>
-            <span data-valor="2">★</span>
-            <span data-valor="3">★</span>
-            <span data-valor="4">★</span>
-            <span data-valor="5">★</span>
+            <button type="button" class="btnEstrella" data-valor="1" aria-label="1 estrella"></button>
+            <button type="button" class="btnEstrella" data-valor="2" aria-label="2 estrellas"></button>
+            <button type="button" class="btnEstrella" data-valor="3" aria-label="3 estrellas"></button>
+            <button type="button" class="btnEstrella" data-valor="4" aria-label="4 estrellas"></button>
+            <button type="button" class="btnEstrella" data-valor="5" aria-label="5 estrellas"></button>
           </div>
           <p id="textoCalificacion">Selecciona una calificación</p>
 
@@ -218,7 +217,15 @@
 
           <br>
           <!-- Adjuntar fotografía -->
-          <label for="fotoResena">Adjuntar fotografía (opcional):</label>
+          <label for="fotoResena">
+            <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              aria-hidden="true">
+              <path d="M3 6h5l2-3h4l2 3h5v15H3z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+            Adjuntar fotografía (opcional):
+          </label>
+
           <br>
 
           <input type="file" id="fotoResena" class="campo" accept="image/*">
@@ -230,10 +237,9 @@
           <button type="submit" id="btnPublicarResena" class="boton">
             Publicar
           </button>
-
         </form>
       </div>
-      
+
       <!-- Filtrar resenas por local -->
       <div class="caja">
         <label for="filtroMuroLocal">Filtrar por local:</label>

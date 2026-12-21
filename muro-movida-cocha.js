@@ -1,6 +1,40 @@
 // Muro comunitario - Cristopher Taboada Via
 
 $(document).ready(function () {
+  // Icono SVG de estrella
+  const ICONO_ESTRELLA = `
+  <svg class="icono" viewBox="0 0 20 20"
+    fill="currentColor" aria-hidden="true">
+    <path d="M10 1.6l2.47 5.26 5.78.72-4.26 3.97 1.13 5.72L10 14.5l-5.12 2.77 1.13-5.72L1.75 7.58l5.78-.72L10 1.6z"></path>
+  </svg>
+`;
+  // Icono de corazon
+  const ICONO_CORAZON = `
+  <svg class="icono" viewBox="0 0 24 24"
+    fill="none" stroke="currentColor"
+    stroke-width="1.8" aria-hidden="true">
+    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l8.9 8.5 8.8-8.5a5.5 5.5 0 0 0 0-7.8z"></path>
+  </svg>
+`;
+
+  // Icono de papelera
+  const ICONO_PAPELERA = `
+  <svg class="icono" viewBox="0 0 24 24"
+    fill="none" stroke="currentColor"
+    stroke-width="1.8" aria-hidden="true">
+    <path d="M3 6h18M5 6l1 15h12l1-15M9 6V3h6v3M10 10v7M14 10v7"></path>
+  </svg>
+`;
+
+  // Icono de ubicacion
+  const ICONO_UBICACION = `
+  <svg class="icono" viewBox="0 0 24 24"
+    fill="none" stroke="currentColor"
+    stroke-width="1.8" aria-hidden="true">
+    <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"></path>
+    <circle cx="12" cy="10" r="3"></circle>
+  </svg>
+`;
 
   // Cargar los locales
   let locales = leerDatos(CLAVE_LOCALES, []);
@@ -21,21 +55,23 @@ $(document).ready(function () {
     let cantidad = $(this).val().length;
     $("#contadorCaracteres").text(cantidad + " / 420 caracteres");
   });
-
   // Seleccionar calificacion
   let calificacion = 0;
 
-  $("#estrellasResena span").on("click", function () {
+  $("#estrellasResena .btnEstrella").html(ICONO_ESTRELLA);
+  $("#estrellasResena svg").addClass("iconoGrande");
+  $("#estrellasResena .btnEstrella").on("click", function () {
 
     calificacion = Number($(this).data("valor"));
 
-    $("#estrellasResena span").removeClass("seleccionada");
+    $("#estrellasResena .btnEstrella").removeClass("estrellaActiva");
 
     for (let i = 0; i < calificacion; i++) {
-      $("#estrellasResena span").eq(i).addClass("seleccionada");
+      $("#estrellasResena .btnEstrella").eq(i).addClass("estrellaActiva");
     }
 
     $("#textoCalificacion").text(calificacion + " de 5 estrellas");
+
   });
 
   // Fotografia seleccionada
@@ -163,7 +199,11 @@ $(document).ready(function () {
       let tarjeta = $("<div>").addClass("tarjeta");
 
       tarjeta.append($("<h3>").text(resena.nombre));
-      tarjeta.append($("<p>").text(resena.local));
+      tarjeta.append(
+        $("<p>")
+          .append(ICONO_UBICACION)
+          .append($("<span>").text(" " + resena.local))
+      );
 
       // Mostrar estrellas
       if (resena.calificacion) {
@@ -171,11 +211,11 @@ $(document).ready(function () {
         let estrellas = "";
 
         for (let j = 0; j < resena.calificacion; j++) {
-          estrellas += "★";
+          estrellas += ICONO_ESTRELLA;
         }
 
         tarjeta.append(
-          $("<p>").text(estrellas).addClass("estrellasPublicadas")
+          $("<p>").html(estrellas).addClass("estrellasPublicadas")
         );
       }
 
@@ -198,7 +238,8 @@ $(document).ready(function () {
         .attr("type", "button")
         .addClass("boton btnLikeResena")
         .data("id", resena.id)
-        .text("♥ Me gusta (" + (resena.likes || 0) + ")");
+        .append(ICONO_CORAZON)
+        .append($("<span>").text(" Me gusta (" + (resena.likes || 0) + ")"));
 
       botonLike.toggleClass("likeActivo", resena.meGusta === true);
 
@@ -211,8 +252,8 @@ $(document).ready(function () {
           .attr("type", "button")
           .addClass("boton btnEliminarResena")
           .data("id", resena.id)
-          .text("Eliminar");
-
+          .append(ICONO_PAPELERA)
+          .append(" Eliminar");
         tarjeta.append(botonEliminar);
       }
 
@@ -221,11 +262,11 @@ $(document).ready(function () {
   }
 
   mostrarResenas();
-  
+
   // Actualizar muro al entrar a la seccion
-$(".btnMenu[data-seccion='seccionMuro']").on("click", function () {
-  mostrarResenas();
-});
+  $(".btnMenu[data-seccion='seccionMuro']").on("click", function () {
+    mostrarResenas();
+  });
 
   // Cambiar filtro de resenas
   $("#filtroMuroLocal").on("change", function () {
@@ -260,40 +301,40 @@ $(".btnMenu[data-seccion='seccionMuro']").on("click", function () {
   });
 
   // Eliminar resena
-$("#listaResenas").on("click", ".btnEliminarResena", function () {
+  $("#listaResenas").on("click", ".btnEliminarResena", function () {
 
-  let id = $(this).data("id");
-  let tarjeta = $(this).closest(".tarjeta");
-  let sesion = leerDatos(CLAVE_SESION, null);
-  let resenas = leerDatos(CLAVE_RESENAS, []);
+    let id = $(this).data("id");
+    let tarjeta = $(this).closest(".tarjeta");
+    let sesion = leerDatos(CLAVE_SESION, null);
+    let resenas = leerDatos(CLAVE_RESENAS, []);
 
-  for (let i = 0; i < resenas.length; i++) {
+    for (let i = 0; i < resenas.length; i++) {
 
-    if (resenas[i].id === id) {
+      if (resenas[i].id === id) {
 
-      // Verificar que la resena pertenezca al usuario
-      if (!sesion || !sesion.correo || resenas[i].correo !== sesion.correo) {
-        mostrarMensaje("No puedes eliminar esta reseña");
-        return;
+        // Verificar que la resena pertenezca al usuario
+        if (!sesion || !sesion.correo || resenas[i].correo !== sesion.correo) {
+          mostrarMensaje("No puedes eliminar esta reseña");
+          return;
+        }
+
+        if (confirm("¿Deseas eliminar esta reseña?")) {
+
+          resenas.splice(i, 1);
+          guardarDatos(CLAVE_RESENAS, resenas);
+
+          tarjeta.slideUp(300, function () {
+            mostrarResenas();
+          });
+
+          mostrarMensaje("Reseña eliminada correctamente");
+        }
+
+        break;
       }
-
-      if (confirm("¿Deseas eliminar esta reseña?")) {
-
-        resenas.splice(i, 1);
-        guardarDatos(CLAVE_RESENAS, resenas);
-
-        tarjeta.slideUp(300, function () {
-          mostrarResenas();
-        });
-
-        mostrarMensaje("Reseña eliminada correctamente");
-      }
-
-      break;
     }
-  }
 
-});
+  });
 
   // Publicar resena
   $("#formResena").on("submit", function (e) {
@@ -361,7 +402,7 @@ $("#listaResenas").on("click", ".btnEliminarResena", function () {
     fotoActualBase64 = null;
 
     $("#vistaPreviaFoto").hide().removeAttr("src");
-    $("#estrellasResena span").removeClass("seleccionada");
+    $("#estrellasResena .btnEstrella").removeClass("estrellaActiva");
     $("#textoCalificacion").text("Selecciona una calificación");
 
     mostrarMensaje("Reseña publicada correctamente");

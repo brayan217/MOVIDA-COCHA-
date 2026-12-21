@@ -167,13 +167,31 @@ body {
    MURO COMUNITARIO - CRISTOPHER TABOADA VIA
    ========================================================= */
 
-#estrellasResena span {
-  font-size: 30px;
-  color: gray;
-  cursor: pointer;
+/* Iconos SVG compartidos */
+
+.icono {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  flex-shrink: 0;
 }
 
-#estrellasResena .seleccionada {
+.iconoGrande {
+  width: 28px;
+  height: 28px;
+}
+
+/* Estrellas del muro */
+
+.btnEstrella {
+  background: none;
+  border: none;
+  color: #777;
+  cursor: pointer;
+  padding: 2px;
+}
+
+.btnEstrella.estrellaActiva {
   color: #facc15;
 }
 
@@ -184,8 +202,11 @@ body {
 
 #listaResenas .estrellasPublicadas {
   color: #facc15;
-  font-size: 22px;
+  display: inline-flex;
+  gap: 2px;
 }
+
+/* Tarjetas de las resenas */
 
 #listaResenas .tarjeta {
   margin-bottom: 14px;
@@ -196,6 +217,7 @@ body {
 }
 
 /* Fotografias del muro comunitario */
+
 #listaResenas .fotoPublicada {
   display: block;
   width: 100%;
@@ -204,7 +226,9 @@ body {
   border-radius: 10px;
   margin: 10px 0;
 }
+
 /* Vista previa de la fotografia */
+
 #vistaPreviaFoto {
   display: none;
   width: 100%;
@@ -238,4 +262,363 @@ body {
 
 #listaResenas .btnEliminarResena:hover {
   background-color: #b91c1c;
+}
+
+/* =========================================================
+   ESTILOS COMPARTIDOS DEL PROYECTO
+   ========================================================= */
+
+/* Botones de filtro */
+
+.chip {
+  background-color: #121212;
+  color: #E1F5FE;
+  border: 1px solid #0277BD;
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  margin: 4px;
+}
+
+.chip.activo {
+  background-color: #00E5FF;
+  color: #050505;
+  border-color: #00E5FF;
+}
+
+/* Botones de peligro */
+
+.btnPeligro {
+  background-color: #b42318;
+  color: white;
+}
+
+.btnPeligro:hover {
+  background-color: #991b1b;
+}
+
+/* Mensajes de error */
+
+.errorTexto {
+  color: #ff6b81;
+  font-size: 13px;
+  margin: 4px 0;
+}
+
+/* Ventanas modales */
+
+.modalFondo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modalFondo.oculto {
+  display: none;
+}
+
+.modalCaja {
+  background-color: #121212;
+  border: 1px solid #0277BD;
+  border-radius: 10px;
+  padding: 20px;
+  width: 90%;
+  max-width: 460px;
+}
+/* Logo y campos con iconos */
+
+.logoMarca {
+  width: 34px;
+  height: 34px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.campoConIcono {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #121212;
+  border: 1px solid #0277BD;
+  border-radius: 6px;
+  padding: 0 10px;
+}
+
+.campoConIcono .campo {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+}
+
+.relojHeader {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Tarjetas del directorio de locales */
+
+.portadaLocal {
+  position: relative;
+  height: 140px;
+  border-radius: 8px 8px 0 0;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 10px;
+}
+
+.tipoPortada {
+  background: rgba(0, 0, 0, 0.55);
+  color: #F5F5F5;
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 12px;
+}
+
+.ratingPortada {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #facc15;
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 12px;
+}
+
+.monograma {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 54px;
+  font-weight: bold;
+  color: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+}
+
+.tarjetaLocal {
+  padding: 0;
+  overflow: hidden;
+}
+
+.cuerpoLocal {
+  padding: 12px;
+}
+
+.zonaLocal {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #80D8FF;
+  font-size: 13px;
+}
+
+.etiquetasLocal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.etiqueta {
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  background-color: #121212;
+  border: 1px solid #0277BD;
+  color: #E1F5FE;
+}
+
+.pieLocal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.portadaDetalle {
+  height: 120px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Tarjetas de eventos */
+
+.tarjetaEvento {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cajaFlyer {
+  position: relative;
+}
+
+.flyerEvento {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.fechaFlyer {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  background-color: #00E5FF;
+  color: #050505;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.cuerpoEvento {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.datoEvento {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: #E1F5FE;
+}
+
+.vistaPrevia {
+  display: block;
+  max-width: 220px;
+  max-height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin: 8px 0;
+}
+
+.vistaPrevia.oculto {
+  display: none;
+}
+
+/* =========================================================
+   DISEÑO RESPONSIVE - MOVIDA COCHA
+   ========================================================= */
+
+/* Tablets */
+@media screen and (max-width: 768px) {
+
+  .cabecera {
+    flex-direction: column;
+    justify-content: center;
+    padding: 12px;
+  }
+
+  .menu {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .contenedor {
+    width: 100%;
+    padding: 0 12px;
+    margin: 16px auto;
+  }
+
+  .caja {
+    padding: 12px;
+  }
+
+  .grilla {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  #formResena .campo {
+    max-width: 100%;
+  }
+
+  #listaResenas .fotoPublicada {
+    max-width: 100%;
+  }
+
+}
+
+/* Celulares */
+@media screen and (max-width: 480px) {
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .menu {
+    gap: 6px;
+  }
+
+  .btnMenu {
+    padding: 7px 9px;
+    font-size: 13px;
+  }
+
+  .contenedor {
+    padding: 0 10px;
+  }
+
+  .seccion h1,
+  .seccion h2 {
+    font-size: 22px;
+  }
+
+  .caja,
+  .tarjeta {
+    padding: 12px;
+  }
+
+  #formResena .campo,
+  #comentarioResena {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #formResena input[type="file"] {
+    width: 100%;
+    font-size: 12px;
+  }
+
+  #vistaPreviaFoto {
+    max-width: 100%;
+  }
+
+  #listaResenas .fotoPublicada {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #listaResenas .btnLikeResena,
+  #listaResenas .btnEliminarResena {
+    margin: 6px 6px 0 0;
+  }
+
 }
