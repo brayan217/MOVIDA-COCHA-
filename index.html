@@ -152,22 +152,22 @@
     <!-- ======================================================= -->
     <!-- MÓDULO 2: EVENTOS Y RESERVAS (BRAYAN MAMANI)            -->
     <!-- ======================================================= -->
-<section id="seccionEventos" class="seccion oculto">
+    <section id="seccionEventos" class="seccion oculto">
       <h2>Agenda de Eventos</h2>
 
       <div id="chipsGenero" class="chips">
-        <button class="chip activo" data-genero="todos">Todos</button>
-        <button class="chip" data-genero="Tech House">Tech House</button>
-        <button class="chip" data-genero="Rock">Rock</button>
-        <button class="chip" data-genero="Reggaetón">Reggaetón</button>
-        <button class="chip" data-genero="Cumbia">Cumbia</button>
-        <button class="chip" data-genero="Electrónica">Electrónica</button>
+        <button type="button" class="chip chipGenero activo" data-genero="Todos">Todos</button>
+        <button type="button" class="chip chipGenero" data-genero="Tech House">Tech House</button>
+        <button type="button" class="chip chipGenero" data-genero="Electrónica">Electrónica</button>
+        <button type="button" class="chip chipGenero" data-genero="Rock">Rock</button>
+        <button type="button" class="chip chipGenero" data-genero="Reggaetón">Reggaetón</button>
+        <button type="button" class="chip chipGenero" data-genero="Cumbia">Cumbia</button>
       </div>
 
       <div class="filtro-fecha">
         <label for="filtroFechaEvento">Filtrar por fecha:</label>
         <select id="filtroFechaEvento" class="campo">
-          <option value="todas">Todas las fechas</option>
+          <option value="Todas">Todas las fechas</option>
           <option value="hoy">Hoy</option>
           <option value="semana">Esta semana</option>
           <option value="mes">Este mes</option>
@@ -176,14 +176,58 @@
 
       <p id="contadorEventos">Eventos encontrados: 0</p>
       <div id="listaEventos" class="grilla"></div>
+
+      <!-- ===== HU-09: PUBLICAR MI EVENTO ===== -->
+      <div class="caja" id="cajaPublicarEvento">
+        <h3>Publicar mi evento</h3>
+        <form id="formPublicarEvento">
+          <label for="eventoTitulo">Título:</label>
+          <input type="text" id="eventoTitulo" class="campo" placeholder="Ej. Noche de Salsa" required>
+
+          <label for="eventoLocal">Local:</label>
+          <select id="eventoLocal" class="campo" required></select>
+
+          <label for="eventoFecha">Fecha:</label>
+          <input type="date" id="eventoFecha" class="campo" required>
+
+          <label for="eventoHora">Hora:</label>
+          <input type="time" id="eventoHora" class="campo" required>
+
+          <label for="eventoGenero">Género:</label>
+          <select id="eventoGenero" class="campo">
+            <option value="Tech House">Tech House</option>
+            <option value="Rock">Rock</option>
+            <option value="Reggaetón">Reggaetón</option>
+            <option value="Cumbia">Cumbia</option>
+            <option value="Electrónica">Electrónica</option>
+          </select>
+
+          <label for="eventoPrecio">Cover / precio (Bs):</label>
+          <input type="number" id="eventoPrecio" class="campo" min="0" value="0" required>
+
+          <label for="eventoDescripcion">Descripción:</label>
+          <textarea id="eventoDescripcion" class="campo" placeholder="Cuenta de qué trata tu evento"></textarea>
+
+          <label for="eventoFlyer">Flyer o foto del evento (obligatorio):</label>
+          <input type="file" id="eventoFlyer" class="campo" accept="image/*">
+          <img id="vistaPreviaFlyer" class="vistaPrevia oculto" alt="Vista previa del flyer" style="max-width:200px; display:none;">
+
+          <p id="eventoError" class="error"></p>
+
+          <button type="submit" id="btnPublicarEvento" class="boton">Publicar evento</button>
+        </form>
+      </div>
     </section>
 
+    <!-- ------------------------------------->
+    <!-- Seccion Reservas (Brayan Mamani) -->
+    <!-- ------------------------------------->
     <section id="seccionReservas" class="seccion oculto">
       <h2>Reservar Mesa o Entrada</h2>
 
       <div class="pestanas">
-        <button class="pestana activa" data-tipo="lounge">Lounge / Mesa</button>
-        <button class="pestana" data-tipo="entrada">Entrada general</button>
+        <button type="button" id="tabLounge" class="pestana activa" data-tipo="lounge">Lounge / Mesa</button>
+        <button type="button" id="tabEntrada" class="pestana" data-tipo="entrada">Entrada general</button>
       </div>
 
       <form id="formReservaMesa" class="caja form-reserva">
@@ -255,31 +299,25 @@
         </form>
       </div>
 
-      <!-- ===== HU-08: PANEL DEL LOCAL (VERIFICADOR DE CÓDIGOS) ===== -->
+      <!-- ===== HU-08: PANEL DEL LOCAL ===== -->
       <div class="caja" id="panelLocal">
-        <h3>Panel del Local — Verificador de códigos</h3>
-
-        <label for="codigoVerificar">Código de reserva (MC-R-XXXX):</label>
-        <input type="text" id="codigoVerificar" class="campo" placeholder="Ej: MC-R-A1B2" maxlength="9">
-
+        <h3>Panel del Local — Verificar código en puerta</h3>
+        <label for="inputCodigoVerificar">Código de reserva (MC-R-XXXX):</label>
+        <input type="text" id="inputCodigoVerificar" class="campo" placeholder="Ej. MC-R-4821" maxlength="9">
         <button type="button" id="btnVerificarCodigo" class="boton">Verificar código</button>
         <button type="button" id="btnImprimirLista" class="boton boton-secundario">Imprimir lista</button>
-
-        <div id="resultadoVerificacion" style="margin-top:12px;"></div>
+        <p id="resultadoVerificacion"></p>
       </div>
     </section>
 
     <!-- ===== MODAL COMPROBANTE DE RESERVA (HU-06) ===== -->
-    <div id="modalComprobante" class="modal-fondo" style="display:none;">
-      <div class="modal-caja">
-        <h2>¡Reserva confirmada!</h2>
-        <p>Presenta este código en el local:</p>
-        <div id="comprobanteCodigo" class="comprobante-codigo">MC-R-XXXX</div>
-        <div id="comprobanteDetalle" class="comprobante-detalle"></div>
-        <div class="modal-botones">
-          <button id="btnImprimirComprobante" class="boton">Imprimir</button>
-          <button id="btnCerrarComprobante" class="boton boton-secundario">Cerrar</button>
-        </div>
+    <div id="modalComprobante" class="modalFondo" style="display:none;">
+      <div class="modalCaja">
+        <h3>Reserva Confirmada</h3>
+        <p id="compCodigo" style="font-size:22px; font-weight:bold;">MC-R-XXXX</p>
+        <p id="compDetalle"></p>
+        <button type="button" id="btnImprimirCodigo" class="boton">Imprimir comprobante</button>
+        <button type="button" id="btnCerrarComprobante" class="boton">Cerrar</button>
       </div>
     </div>
 
