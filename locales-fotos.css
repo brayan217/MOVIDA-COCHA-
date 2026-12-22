@@ -1,0 +1,79 @@
+/* =========================================================
+   FOTOS DE LOCALES (archivo nuevo)
+   Foto arriba en las tarjetas y detalle centrado con foto.
+   ========================================================= */
+
+/* Mantener el mismo tamaño de tarjeta al filtrar (con auto-fill no se estiran) */
+#listaLocales {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+/* Tarjeta con foto: solo se ve la mitad de arriba de la imagen */
+.tarjeta.local.conFoto {
+  padding: 0;
+  overflow: hidden;
+}
+
+.tarjeta.local.conFoto .fotoLocal {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background-color: #050505;
+}
+
+.tarjeta.local.conFoto .fotoLocal img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.tarjeta.local.conFoto h3 {
+  padding: 12px 14px 0;
+  margin: 0 0 6px;
+}
+
+.tarjeta.local.conFoto p {
+  padding: 0 14px;
+}
+
+.tarjeta.local.conFoto .btnVerDetalle {
+  margin: 8px 14px 14px;
+}
+
+/* Ventana de detalle del local centrada en la pantalla */
+#modalDetalleLocal .modalCaja {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 420px;
+  max-height: 90vh;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+/* Foto completa dentro del detalle */
+#detalleFotoLocal {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 38vh;
+  margin: 0 auto 10px;
+  border-radius: 8px;
+}
+
+#modalDetalleLocal .modalCaja h3 {
+  color: #F5F5F5;
+  margin-bottom: 8px;
+}
+
+#modalDetalleLocal .modalCaja p {
+  color: #E1F5FE;
+  font-size: 14px;
+  margin: 4px 0;
+}
+
+#modalDetalleLocal .modalCaja .boton {
+  margin: 10px 6px 0 0;
+}
