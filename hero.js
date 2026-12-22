@@ -103,4 +103,30 @@ $(document).ready(function () {
     buscarDesdeHero();
   });
 
+  // Tarjetas de tipos de locales (sección debajo del hero)
+  $(".type-card").on("click", function () {
+    let tipo = $(this).data("tipo") || "Todos";
+    let chip = $(".chipTipo[data-tipo='" + tipo + "']");
+    if (chip.length > 0) {
+      chip.trigger("click");
+    } else {
+      $(".chipTipo[data-tipo='Todos']").trigger("click");
+    }
+
+    $(".seccion").hide();
+    $("#seccionLocales").fadeIn(200);
+    $(".btnMenu").removeClass("activo");
+    $("button[data-seccion='seccionLocales']").addClass("activo");
+  });
+
+  // Navegación de enlaces internos del inicio (ej. "Ver toda la agenda")
+  $("[data-ir-seccion]").on("click", function (e) {
+    e.preventDefault();
+    let idSeccion = $(this).data("ir-seccion");
+    $(".seccion").hide();
+    $("#" + idSeccion).fadeIn(200);
+    $(".btnMenu").removeClass("activo");
+    $("button[data-seccion='" + idSeccion + "']").addClass("activo");
+  });
+
 });

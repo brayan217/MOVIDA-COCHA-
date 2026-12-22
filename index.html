@@ -23,7 +23,10 @@
   <!-- CABECERA Y MENÚ PRINCIPAL -->
   <!-- ========================================================= -->
   <header class="cabecera">
-    <div class="logo">movida<span>cocha</span></div>
+    <div class="logo">
+      <img src="icomovida.png" alt="Movida Cocha" class="logo-icono">
+      movida<span>cocha</span>
+    </div>
 
     <nav class="menu">
       <button class="btnMenu activo" data-seccion="seccionInicio">Inicio</button>
@@ -178,6 +181,115 @@
         </div>
       </div>
 
+      <!-- Nueva sección de tipos de locales (debajo del hero) -->
+      <section class="section--tight">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Explorá</span>
+              <h2>¿Qué noche tenés en mente?</h2>
+            </div>
+          </div>
+          <div class="types-grid">
+            <button type="button" class="type-card" data-tipo="Discoteca" style="--accent:rgba(0,176,255,.35);--accent-solid:#80D8FF">
+              <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle><circle cx="12" cy="12" r=".9" fill="currentColor"></circle></svg></span>
+              <div><strong>Discotecas</strong><span>3 locales</span></div>
+            </button>
+            <button type="button" class="type-card" data-tipo="Pub" style="--accent:rgba(0,176,255,.32);--accent-solid:#00B0FF">
+              <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 4h12l-1.1 14.6a2 2 0 0 1-2 1.9H9.1a2 2 0 0 1-2-1.9L6 4z"></path><path d="M7.3 9.5h9.4"></path></svg></span>
+              <div><strong>Pubs</strong><span>3 locales</span></div>
+            </button>
+            <button type="button" class="type-card" data-tipo="Bar" style="--accent:rgba(0,229,255,.32);--accent-solid:#00E5FF">
+              <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4h16l-8 9z"></path><path d="M12 13v6M8 21h8"></path></svg></span>
+              <div><strong>Bares</strong><span>4 locales</span></div>
+            </button>
+            <button type="button" class="type-card" data-tipo="Karaoke" style="--accent:rgba(2,119,189,.35);--accent-solid:#80D8FF">
+              <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"></path></svg></span>
+              <div><strong>Karaokes</strong><span>2 locales</span></div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección de agenda / próximos eventos -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Agenda</span>
+              <h2>Esta semana en la movida</h2>
+              <p class="section-sub">Lo que se viene en los locales aliados. Reservá tu espacio y pagá el cover en la puerta.</p>
+            </div>
+            <a class="link-more" href="#" data-ir-seccion="seccionEventos">
+              Ver toda la agenda
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+          </div>
+          <div class="events-grid">
+            <a class="event-card" href="#" data-ir-seccion="seccionEventos">
+              <div class="event-date"><b>22</b><span>dic</span></div>
+              <div class="event-info">
+                <span class="event-venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Altura Rooftop · Centro</span>
+                <span class="event-title">Sunset Session · Altura</span>
+                <div class="event-meta">
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>18:30</span>
+                  <span>Electrónica</span>
+                </div>
+              </div>
+              <div class="event-side">
+                <span class="badge-soft badge-soft--hot">Últimas 22</span>
+                <span class="event-price">Bs 100</span>
+              </div>
+            </a>
+            <a class="event-card" href="#" data-ir-seccion="seccionEventos">
+              <div class="event-date"><b>22</b><span>dic</span></div>
+              <div class="event-info">
+                <span class="event-venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>La Cueva del Lobo · Queru Queru</span>
+                <span class="event-title">Noche de Pool &amp; Rock</span>
+                <div class="event-meta">
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>21:00</span>
+                  <span>Rock</span>
+                </div>
+              </div>
+              <div class="event-side">
+                <span class="badge-soft">Disponible</span>
+                <span class="event-price">Bs 25</span>
+              </div>
+            </a>
+            <a class="event-card" href="#" data-ir-seccion="seccionEventos">
+              <div class="event-date"><b>23</b><span>dic</span></div>
+              <div class="event-info">
+                <span class="event-venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Bar Clandestino · Cala Cala</span>
+                <span class="event-title">Vinilos &amp; Cócteles</span>
+                <div class="event-meta">
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>19:00</span>
+                  <span>Jazz</span>
+                </div>
+              </div>
+              <div class="event-side">
+                <span class="badge-soft badge-soft--hot">Últimas 8</span>
+                <span class="event-price">Bs 40</span>
+              </div>
+            </a>
+            <a class="event-card" href="#" data-ir-seccion="seccionEventos">
+              <div class="event-date"><b>23</b><span>dic</span></div>
+              <div class="event-info">
+                <span class="event-venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Pachamama Sessions · Muyurina</span>
+                <span class="event-title">Indie Sessions #24</span>
+                <div class="event-meta">
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>20:00</span>
+                  <span>Indie</span>
+                </div>
+              </div>
+              <div class="event-side">
+                <span class="badge-soft">Disponible</span>
+                <span class="event-price">Bs 50</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
     </section>
 
     <section id="seccionLocales" class="seccion oculto">
@@ -228,8 +340,8 @@
     <!-- MÓDULO 2: EVENTOS Y RESERVAS (BRAYAN MAMANI) -->
     <!-- ======================================================= -->
 
+    <!-- SECCIÓN EVENTOS -->
     <section id="seccionEventos" class="seccion oculto">
-
       <h2>Agenda de Eventos</h2>
 
       <div id="chipsGenero" class="chips">
@@ -242,32 +354,24 @@
       </div>
 
       <div class="filtro-fecha">
-
         <label for="filtroFechaEvento">Filtrar por fecha:</label>
-
         <select id="filtroFechaEvento" class="campo">
           <option value="Todas">Todas las fechas</option>
           <option value="hoy">Hoy</option>
           <option value="semana">Esta semana</option>
           <option value="mes">Este mes</option>
         </select>
-
       </div>
 
       <p id="contadorEventos">Eventos encontrados: 0</p>
       <div id="listaEventos" class="grilla"></div>
 
       <!-- HU-09: PUBLICAR MI EVENTO -->
-
       <div class="caja" id="cajaPublicarEvento">
-
         <h3>Publicar mi evento</h3>
-
         <form id="formPublicarEvento">
-
           <label for="eventoTitulo">Título:</label>
-          <input type="text" id="eventoTitulo" class="campo"
-            placeholder="Ej. Noche de Salsa" required>
+          <input type="text" id="eventoTitulo" class="campo" placeholder="Ej. Noche de Salsa" required>
 
           <label for="eventoLocal">Local:</label>
           <select id="eventoLocal" class="campo" required></select>
@@ -288,188 +392,192 @@
           </select>
 
           <label for="eventoPrecio">Cover / precio (Bs):</label>
-          <input type="number" id="eventoPrecio" class="campo"
-            min="0" value="0" required>
+          <input type="number" id="eventoPrecio" class="campo" min="0" value="0" required>
 
           <label for="eventoDescripcion">Descripción:</label>
-          <textarea id="eventoDescripcion" class="campo"
-            placeholder="Cuenta de qué trata tu evento"></textarea>
+          <textarea id="eventoDescripcion" class="campo" placeholder="Cuenta de qué trata tu evento"></textarea>
 
           <label for="eventoFlyer">Flyer o foto del evento (obligatorio):</label>
           <input type="file" id="eventoFlyer" class="campo" accept="image/*">
-
-          <img id="vistaPreviaFlyer" class="vistaPrevia oculto"
-            alt="Vista previa del flyer"
-            style="max-width:200px; display:none;">
+          <img id="vistaPreviaFlyer" class="vistaPrevia oculto" alt="Vista previa del flyer" style="max-width:200px; display:none;">
 
           <p id="eventoError" class="error"></p>
 
-          <button type="submit" id="btnPublicarEvento" class="boton">
-            Publicar evento
-          </button>
-
+          <button type="submit" id="btnPublicarEvento" class="boton">Publicar evento</button>
         </form>
       </div>
-
     </section>
 
-    <!-- Seccion Reservas (Brayan Mamani) -->
-
+    <!-- SECCIÓN RESERVAS -->
     <section id="seccionReservas" class="seccion oculto">
 
       <h2>Reservar Mesa o Entrada</h2>
 
       <div class="pestanas">
-        <button type="button" id="tabLounge"
-          class="pestana activa" data-tipo="lounge">
-          Lounge / Mesa
-        </button>
-
-        <button type="button" id="tabEntrada"
-          class="pestana" data-tipo="entrada">
-          Entrada general
-        </button>
+        <button type="button" id="tabLounge" class="pestana activa" data-tipo="lounge">Lounge / Mesa</button>
+        <button type="button" id="tabEntrada" class="pestana" data-tipo="entrada">Entrada general</button>
       </div>
 
+      <!-- TARJETA: LOUNGE / MESA -->
       <form id="formReservaMesa" class="caja form-reserva">
+        <div style="background:linear-gradient(120deg,#140f24,#0f1b2e); border:1px solid #2d224a; border-radius:12px; padding:20px; margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h3 style="margin:0;">Reserva de Lounge / Mesa</h3>
+            <span style="background:#0f2e36; color:#22d3ee; font-size:12px; padding:3px 10px; border-radius:12px;">Código inmediato</span>
+          </div>
+          <p style="color:#94a3b8; font-size:13px; margin:6px 0 14px;">
+            Elegí local, fecha y hora. El local verifica tu código en la puerta y el consumo se paga ahí.
+          </p>
 
-        <h3>Reserva de Lounge / Mesa</h3>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px;">
+            <div>
+              <label for="mesaLocal">Local:</label>
+              <select id="mesaLocal" class="campo" required style="width:100%;"></select>
+            </div>
+            <div>
+              <label for="mesaFecha">Fecha:</label>
+              <input type="date" id="mesaFecha" class="campo" required style="width:100%;">
+            </div>
+            <div>
+              <label for="mesaHora">Hora:</label>
+              <input type="time" id="mesaHora" class="campo" required style="width:100%;">
+            </div>
+            <div>
+              <label for="mesaPersonas">Número de personas:</label>
+              <input type="number" id="mesaPersonas" class="campo" min="2" max="20" required style="width:100%;">
+            </div>
+            <div style="grid-column:1 / -1;">
+              <label for="mesaNombre">Nombre del titular:</label>
+              <input type="text" id="mesaNombre" class="campo" required style="width:100%;">
+            </div>
+          </div>
 
-        <label for="mesaLocal">Local:</label>
-        <select id="mesaLocal" class="campo" required></select>
-
-        <label for="mesaFecha">Fecha:</label>
-        <input type="date" id="mesaFecha" class="campo" required>
-
-        <label for="mesaHora">Hora:</label>
-        <input type="time" id="mesaHora" class="campo" required>
-
-        <label for="mesaPersonas">Número de personas:</label>
-        <input type="number" id="mesaPersonas" class="campo"
-          min="2" max="20" required>
-
-        <label for="mesaNombre">Nombre del titular:</label>
-        <input type="text" id="mesaNombre" class="campo" required>
-
-        <button type="submit" class="boton">Reservar mesa</button>
-
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:14px;">
+            <p style="margin:0; font-size:13px; color:#cbd5e1;">Al confirmar se genera tu código <strong>MC-R-XXXX</strong>.</p>
+            <button type="submit" class="boton">Reservar mesa</button>
+          </div>
+        </div>
       </form>
 
+      <!-- TARJETA: ENTRADA GENERAL -->
       <form id="formReservaEntrada" class="caja form-reserva oculto">
+        <div style="background:linear-gradient(120deg,#140f24,#0f1b2e); border:1px solid #2d224a; border-radius:12px; padding:20px; margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h3 style="margin:0;">Entrada general</h3>
+            <span style="background:#0f2e36; color:#22d3ee; font-size:12px; padding:3px 10px; border-radius:12px;">Cover en puerta</span>
+          </div>
+          <p style="color:#94a3b8; font-size:13px; margin:6px 0 14px;">
+            Elegí el evento y la cantidad de entradas. El cover se paga en la puerta del local.
+          </p>
 
-        <h3>Entrada general</h3>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px;">
+            <div style="grid-column:1 / -1;">
+              <label for="entradaEvento">Evento:</label>
+              <select id="entradaEvento" class="campo" required style="width:100%;"></select>
+            </div>
+            <div>
+              <label for="entradaCantidad">Cantidad de entradas:</label>
+              <input type="number" id="entradaCantidad" class="campo" min="1" max="10" required style="width:100%;">
+            </div>
+            <div>
+              <label for="entradaNombre">Nombre del titular:</label>
+              <input type="text" id="entradaNombre" class="campo" required style="width:100%;">
+            </div>
+          </div>
 
-        <label for="entradaEvento">Evento:</label>
-        <select id="entradaEvento" class="campo" required></select>
-
-        <label for="entradaCantidad">Cantidad de entradas:</label>
-        <input type="number" id="entradaCantidad" class="campo"
-          min="1" max="10" required>
-
-        <label for="entradaNombre">Nombre del titular:</label>
-        <input type="text" id="entradaNombre" class="campo" required>
-
-        <button type="submit" class="boton">Reservar entrada</button>
-
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:14px;">
+            <p style="margin:0; font-size:13px; color:#cbd5e1;">Se genera tu código <strong>MC-R-XXXX</strong> al confirmar.</p>
+            <button type="submit" class="boton">Reservar entrada</button>
+          </div>
+        </div>
       </form>
 
       <h3>Mis reservas</h3>
       <div id="listaReservas" class="grilla"></div>
 
-      <!-- HU-03: VALIDACIÓN Y CONSUMO MÍNIMO -->
-
+      <!-- TARJETA: HU-03 RESERVA CON CONSUMO MÍNIMO -->
       <div class="caja" id="cajaConsumoMinimo">
-
-        <h3>Reserva con consumo mínimo</h3>
-
         <form id="formReservaConsumo" class="form-reserva" novalidate>
+          <div style="background:linear-gradient(120deg,#140f24,#0f1b2e); border:1px solid #2d224a; border-radius:12px; padding:20px; margin-bottom:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <h3 style="margin:0;">Reserva con consumo mínimo</h3>
+              <span style="background:#0f2e36; color:#22d3ee; font-size:12px; padding:3px 10px; border-radius:12px;">HU-03</span>
+            </div>
+            <p style="color:#94a3b8; font-size:13px; margin:6px 0 14px;">
+              Valida tus datos y calcula el consumo mínimo según el espacio elegido.
+            </p>
 
-          <label for="consumoNombre">Nombre:</label>
-          <input type="text" id="consumoNombre" class="campo" required>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px;">
+              <div>
+                <label for="consumoNombre">Nombre:</label>
+                <input type="text" id="consumoNombre" class="campo" required style="width:100%;">
+              </div>
+              <div>
+                <label for="consumoCorreo">Correo:</label>
+                <input type="email" id="consumoCorreo" class="campo" required style="width:100%;">
+              </div>
+              <div>
+                <label for="consumoPersonas">Personas (2 a 20):</label>
+                <input type="number" id="consumoPersonas" class="campo" min="2" max="20" required style="width:100%;">
+              </div>
+              <div>
+                <label for="consumoEspacio">Espacio:</label>
+                <select id="consumoEspacio" class="campo" required style="width:100%;">
+                  <option value="">Selecciona un espacio</option>
+                  <option value="Lounge" data-minimo="300">Lounge (mín. Bs 300)</option>
+                  <option value="Mesa VIP" data-minimo="200">Mesa VIP (mín. Bs 200)</option>
+                  <option value="Mesa normal" data-minimo="120">Mesa normal (mín. Bs 120)</option>
+                  <option value="Barra" data-minimo="80">Barra (mín. Bs 80)</option>
+                </select>
+              </div>
+            </div>
 
-          <label for="consumoCorreo">Correo:</label>
-          <input type="email" id="consumoCorreo" class="campo" required>
+            <p id="consumoTotal" class="consumo-minimo" style="margin-top:12px;">Consumo mínimo total: Bs 0</p>
+            <p id="consumoError" class="error oculto"></p>
 
-          <label for="consumoPersonas">Personas (2 a 20):</label>
-          <input type="number" id="consumoPersonas" class="campo"
-            min="2" max="20" required>
-
-          <label for="consumoEspacio">Espacio:</label>
-
-          <select id="consumoEspacio" class="campo" required>
-            <option value="">Selecciona un espacio</option>
-            <option value="Lounge" data-minimo="300">Lounge (mín. Bs 300)</option>
-            <option value="Mesa VIP" data-minimo="200">Mesa VIP (mín. Bs 200)</option>
-            <option value="Mesa normal" data-minimo="120">Mesa normal (mín. Bs 120)</option>
-            <option value="Barra" data-minimo="80">Barra (mín. Bs 80)</option>
-          </select>
-
-          <p id="consumoTotal" class="consumo-minimo">
-            Consumo mínimo total: Bs 0
-          </p>
-
-          <p id="consumoError" class="error oculto"></p>
-
-          <button type="submit" class="boton">
-            Calcular y reservar
-          </button>
-
+            <div style="display:flex; justify-content:flex-end; margin-top:10px;">
+              <button type="submit" class="boton">Calcular y reservar</button>
+            </div>
+          </div>
         </form>
       </div>
 
-      <!-- HU-08: PANEL DEL LOCAL -->
-
+      <!-- TARJETA: HU-08 PANEL DEL LOCAL -->
       <div class="caja" id="panelLocal">
+        <div style="background:linear-gradient(120deg,#140f24,#0f1b2e); border:1px solid #2d224a; border-radius:12px; padding:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h3 style="margin:0;">Panel del Local — Verificar código en puerta</h3>
+            <span style="background:#0f2e36; color:#22d3ee; font-size:12px; padding:3px 10px; border-radius:12px;">HU-08</span>
+          </div>
+          <p style="color:#94a3b8; font-size:13px; margin:6px 0 14px;">
+            Ingresa el código <strong>MC-R-XXXX</strong> para marcarlo como Verificada o consultar la lista imprimible.
+          </p>
 
-        <h3>Panel del Local — Verificar código en puerta</h3>
+          <div style="display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px;">
+            <div style="flex:1; min-width:220px;">
+              <label for="inputCodigoVerificar">Código de reserva (MC-R-XXXX):</label>
+              <input type="text" id="inputCodigoVerificar" class="campo" placeholder="Ej. MC-R-4821" maxlength="9" style="width:100%;">
+            </div>
+            <button type="button" id="btnVerificarCodigo" class="boton">Verificar código</button>
+            <button type="button" id="btnImprimirLista" class="boton boton-secundario">Imprimir lista</button>
+          </div>
 
-        <label for="inputCodigoVerificar">
-          Código de reserva (MC-R-XXXX):
-        </label>
-
-        <input type="text" id="inputCodigoVerificar" class="campo"
-          placeholder="Ej. MC-R-4821" maxlength="9">
-
-        <button type="button" id="btnVerificarCodigo" class="boton">
-          Verificar código
-        </button>
-
-        <button type="button" id="btnImprimirLista" class="boton boton-secundario">
-          Imprimir lista
-        </button>
-
-        <p id="resultadoVerificacion"></p>
-
+          <p id="resultadoVerificacion" style="margin-top:12px;"></p>
+        </div>
       </div>
 
     </section>
 
     <!-- MODAL COMPROBANTE DE RESERVA (HU-06) -->
-
     <div id="modalComprobante" class="modalFondo" style="display:none;">
-
       <div class="modalCaja">
-
         <h3>Reserva Confirmada</h3>
-
-        <p id="compCodigo" style="font-size:22px; font-weight:bold;">
-          MC-R-XXXX
-        </p>
-
+        <p id="compCodigo" style="font-size:22px; font-weight:bold;">MC-R-XXXX</p>
         <p id="compDetalle"></p>
-
-        <button type="button" id="btnImprimirCodigo" class="boton">
-          Imprimir comprobante
-        </button>
-
-        <button type="button" id="btnCerrarComprobante" class="boton">
-          Cerrar
-        </button>
-
+        <button type="button" id="btnImprimirCodigo" class="boton">Imprimir comprobante</button>
+        <button type="button" id="btnCerrarComprobante" class="boton">Cerrar</button>
       </div>
-
     </div>
-
     <!-- ======================================================= -->
     <!-- MÓDULO 3: MURO COMUNITARIO (CRISTOPHER TABOADA VIA) -->
     <!-- ======================================================= -->
@@ -755,9 +863,120 @@
     </div>
   </div>
 
-  <footer class="pie">
-    Movida Cocha · Proyecto Diseño Web II · HTML, CSS, JavaScript y jQuery
-  </footer>
+  
+<!-- ==================================================
+     FOOTER - CRISTOPHER TABOADA VIA
+     ================================================== -->
+
+<footer class="site-footer">
+    <div class="footer-grid">
+        <!-- Marca y redes sociales -->
+        <div class="footer-brand">
+            <a class="footer-logo" href="#seccionInicio"
+               onclick="$('.btnMenu[data-seccion=seccionInicio]').click(); return false;">
+                <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+                    <path d="M24.5 6.5a13.5 13.5 0 1 0 0 27 11.2 11.2 0 0 1 0-27z"
+                          fill="#00E5FF"></path>
+                    <circle cx="29" cy="11.5" r="2.3" fill="#F5F5F5"></circle>
+                </svg>
+                <span>movida<strong>cocha</strong></span>
+            </a>
+            <p>
+                La plataforma que reúne la noche de Cochabamba:
+                locales, eventos y reservas con código al correo.
+                Sin pagos online: el consumo se paga en el local.
+            </p>
+            <div class="footer-socials">
+                <!-- Instagram -->
+                <a href="#" onclick="return false;" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.7">
+
+                        <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <circle cx="17.2" cy="6.8" r="1"
+                                fill="currentColor" stroke="none"></circle>
+                    </svg>
+                </a>
+
+                <!-- TikTok -->
+                <a href="#" onclick="return false;" aria-label="TikTok">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+
+                        <path d="M15.5 3h2.3c.2 1.9 1.3 3.3 3.2 3.6v2.4c-1.2.1-2.4-.2-3.4-.8v6.3a5.7 5.7 0 1 1-5.7-5.7c.3 0 .5 0 .8.1v2.5a3.2 3.2 0 1 0 2.3 3V3z"></path>
+
+                    </svg>
+                </a>
+
+                <!-- WhatsApp -->
+                <a href="#" onclick="return false;" aria-label="WhatsApp">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.7">
+
+                        <path d="M21 11.6a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.5-4.7A8.5 8.5 0 1 1 21 11.6z"></path>
+
+                        <path d="M9 8.8c.3 0 .6.2.7.6l.6 1.4c.1.3 0 .6-.3.8l-.5.4c.6 1.1 1.4 1.9 2.5 2.4l.4-.6c.2-.2.5-.3.8-.2l1.4.6c.4.2.6.5.5.9-.2 1-.9 1.6-1.9 1.6-2.9 0-5.7-2.8-5.7-5.6 0-1 .6-1.8 1.5-2.3z"
+                              fill="currentColor" stroke="none"></path>
+
+                    </svg>
+                </a>
+
+            </div>
+        </div>
+        <!-- Explora -->
+        <div class="footer-col">
+            <h4>Explora</h4>
+            <a href="#seccionLocales"
+               onclick="$('.btnMenu[data-seccion=seccionLocales]').click(); return false;">
+                Locales
+            </a>
+            <a href="#seccionEventos"
+               onclick="$('.btnMenu[data-seccion=seccionEventos]').click(); return false;">
+                Eventos
+            </a>
+            <a href="#seccionMuro"
+               onclick="$('.btnMenu[data-seccion=seccionMuro]').click(); return false;">
+                Muro de la comunidad
+            </a>
+            <a href="#seccionReservas"
+               onclick="$('.btnMenu[data-seccion=seccionReservas]').click(); return false;">
+                Reservas y códigos
+            </a>
+        </div>
+        <!-- Para locales -->
+        <div class="footer-col">
+            <h4>Para locales</h4>
+
+            <a href="#" onclick="return false;">
+                Publica tu local
+            </a>
+            <a href="#seccionReservas"
+               onclick="$('.btnMenu[data-seccion=seccionReservas]').click(); return false;">
+                Panel del local
+            </a>
+            <a href="#" onclick="return false;">
+                Solicitar una demo
+            </a>
+        </div>
+        <!-- Contacto -->
+        <div class="footer-col">
+            <h4>Contacto</h4>
+            <p>hola@movidacocha.bo</p>
+            <p>Cochabamba, Bolivia</p>
+            <p class="footer-note">
+                Maqueta de demostración. Locales, eventos,
+                reservas y personas son ficticios; los correos
+                son simulados y el pago se realiza en el local.
+            </p>
+        </div>
+    </div>
+    <!-- Parte inferior -->
+    <div class="footer-bottom">
+        <span>© 2026 Movida Cocha</span>
+        <span>Demo navegable · HTML, CSS y JavaScript</span>
+    </div>
+</footer>
+
 
   <script src="script.js"></script>
   <script src="cuenta.js"></script>
