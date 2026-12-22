@@ -14,7 +14,7 @@ const CLAVE_RESERVAS = "mc_reservas";
 const CLAVE_RESENAS  = "mc_resenas";
 
 // ---------------------------------------------------------------------
-// 2. FUNCIONES PARA GUARDAR Y LEER EN LOCALSTORAGE
+// 2. FUNCIONES SIMPLES PARA GUARDAR Y LEER EN LOCALSTORAGE
 // ---------------------------------------------------------------------
 function guardarDatos(clave, datos) {
   let textoJson = JSON.stringify(datos);
@@ -201,11 +201,13 @@ $(document).ready(function () {
 
     for (let i = 0; i < locales.length; i++) {
       let local = locales[i];
+      let estado = estaAbiertoAhora(local.abre, local.cierra) ? "Abierto ahora" : "Cerrado";
       let tarjeta = `
         <div class="tarjeta local">
           <h3>${local.nombre}</h3>
           <p>${local.tipo} · Zona: ${local.zona}</p>
-          <p>Cover: Bs ${local.cover}</p>
+          <p>Cover: Bs ${local.cover} - ${estado}</p>
+          <button type="button" class="boton btnVerDetalle" data-id="${local.id}">Ver local</button>
         </div>
       `;
       $("#listaLocales").append(tarjeta);
@@ -218,6 +220,8 @@ $(document).ready(function () {
   // Función para filtrar locales mientras se escribe
   function filtrarLocales() {
     let textoBuscado = $("#buscarLocal").val().trim().toLowerCase();
+    let zona = $("#filtroZona").val();
+    let orden = $("#filtroOrden").val();
     let locales = leerDatos(CLAVE_LOCALES, []);
     let resultado = [];
     for (let i = 0; i < locales.length; i++) {
@@ -226,10 +230,19 @@ $(document).ready(function () {
       if (tipoSeleccionado !== "Todos" && local.tipo !== tipoSeleccionado) {
         continue;
       }
-      let nombre = (local.nombre + " " + local.tipo + " " + local.zona).toLowerCase();
-      if (nombre.indexOf(textoBuscado) !== -1) {
-        resultado.push(local);
+      // Filtrar por zona
+      if (zona !== "Todas" && local.zona !== zona) {
+        continue;
       }
+      resultado.push(local);
+    }
+    // Ordenar resultados
+    if (orden === "menorCover") {
+      resultado.sort((a, b) => a.cover - b.cover);
+    } else if (orden === "mayorCover") {
+      resultado.sort((a, b) => b.cover - a.cover);
+    } else if (orden === "rating") {
+      resultado.sort((a, b) => b.rating - a.rating);
     }
     dibujarLocales(resultado);
   }
@@ -279,6 +292,9 @@ $(document).ready(function () {
     filtrarLocales();
   });
 
+  // Conectar selectores de filtro y orden
+  $("#filtroZona, #filtroOrden").on("change", filtrarLocales);
+
   // ===================================================================
   // ESPACIO DE TRABAJO 3: BRAYAN MAMANI (Eventos y Reservas con Código)
   // ===================================================================
@@ -289,5 +305,66 @@ $(document).ready(function () {
   // ESPACIO DE TRABAJO 4: CRISTOPHER TABOADA VIA (Muro y Fotos Base64)
   // ===================================================================
   // Aquí se agregan las funciones de publicar reseña, estrellas, likes y leerImagenBase64();
+
+  // ===================================================================
+  // HU-05: Reloj en vivo y ficha de detalle de local
+  // ===================================================================
+
+  // Función para actualizar el reloj cada 30 segundos
+  function actualizarReloj() {
+    let ahora = new Date();
+    let horas = ahora.getHours();
+    let minutos = ahora.getMinutes();
+    // Formatear con dos dígitos
+    if (horas < 10) horas = "0" + horas;
+    if (minutos < 10) minutos = "0" + minutos;
+    $("#relojHeader").text(horas + ":" + minutos);
+  }
+
+  // Mostrar hora al iniciar
+  actualizarReloj();
+  // Actualizar cada 30 segundos
+  setInterval(actualizarReloj, 30000);
+
+  // Delegación de eventos para abrir el modal de detalle de local
+  $("#listaLocales").on("click", ".btnVerDetalle", function () {
+    let idLocal = $(this).data("id");
+    // Buscar el local por id
+    let locales = leerDatos(CLAVE_LOCALES, []);
+    let localEncontrado = null;
+    for (let i = 0; i < locales.length; i++) {
+      if (locales[i].id == idLocal) {
+        localEncontrado = locales[i];
+        break;
+      }
+    }
+    if (localEncontrado) {
+      // Llenar el modal con la información del local
+      $("#detalleNombre").text(localEncontrado.nombre);
+      $("#detalleInfo").text("Tipo: " + localEncontrado.tipo + " · Zona: " + localEncontrado.zona);
+      $("#detalleOferta").text("Oferta: " + localEncontrado.oferta);
+      // Guardar el nombre en el botón de reservar
+      $("#btnIrAReservar").data("local", localEncontrado.nombre);
+      // Abrir el modal
+      $("#modalDetalleLocal").fadeIn(200);
+    }
+  });
+
+  // Al hacer clic en Cerrar detalle
+  $("#btnCerrarDetalle").on("click", function () {
+    $("#modalDetalleLocal").fadeOut(200);
+  });
+
+  // Al hacer clic en Ir a reservar
+  $("#btnIrAReservar").on("click", function () {
+    let nombreLocal = $(this).data("local");
+    // Cerrar el modal
+    $("#modalDetalleLocal").fadeOut(200);
+    // Cambiar a la sección de reservas (preparar Brayan Mamani)
+    $(".seccion").hide();
+    $("#seccionReservas").fadeIn(200);
+    $(".btnMenu").removeClass("activo");
+    $("button[data-seccion='seccionReservas']").addClass("activo");
+  });
 
 });
