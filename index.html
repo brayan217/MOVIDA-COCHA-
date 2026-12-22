@@ -23,7 +23,10 @@
   <!-- CABECERA Y MENÚ PRINCIPAL -->
   <!-- ========================================================= -->
   <header class="cabecera">
-    <div class="logo">movida<span>cocha</span></div>
+    <div class="logo">
+      <img src="icomovida.png" alt="Movida Cocha" class="logo-icono">
+      movida<span>cocha</span>
+    </div>
 
     <nav class="menu">
       <button class="btnMenu activo" data-seccion="seccionInicio">Inicio</button>
@@ -177,6 +180,115 @@
           </div>
         </div>
       </div>
+
+      <!-- Nueva sección de tipos de locales (debajo del hero) -->
+      <section class="section--tight">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Explorá</span>
+              <h2>¿Qué noche tenés en mente?</h2>
+            </div>
+          </div>
+          <div class="types-grid">
+            <button type="button" class="type-card" data-tipo="Discoteca" style="--accent:rgba(0,176,255,.35);--accent-solid:#80D8FF">
+              <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle><circle cx="12" cy="12" r=".9" fill="currentColor"></circle></svg></span>
+              <div><strong>Discotecas</strong><span>3 locales</span></div>
+            </button>
+            <button type="button" class="type-card" data-tipo="Pub" style="--accent:rgba(0,176,255,.32);--accent-solid:#00B0FF">
+              <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 4h12l-1.1 14.6a2 2 0 0 1-2 1.9H9.1a2 2 0 0 1-2-1.9L6 4z"></path><path d="M7.3 9.5h9.4"></path></svg></span>
+              <div><strong>Pubs</strong><span>3 locales</span></div>
+            </button>
+            <button type="button" class="type-card" data-tipo="Bar" style="--accent:rgba(0,229,255,.32);--accent-solid:#00E5FF">
+              <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4h16l-8 9z"></path><path d="M12 13v6M8 21h8"></path></svg></span>
+              <div><strong>Bares</strong><span>4 locales</span></div>
+            </button>
+            <button type="button" class="type-card" data-tipo="Karaoke" style="--accent:rgba(2,119,189,.35);--accent-solid:#80D8FF">
+              <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"></path></svg></span>
+              <div><strong>Karaokes</strong><span>2 locales</span></div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección de agenda / próximos eventos -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Agenda</span>
+              <h2>Esta semana en la movida</h2>
+              <p class="section-sub">Lo que se viene en los locales aliados. Reservá tu espacio y pagá el cover en la puerta.</p>
+            </div>
+            <a class="link-more" href="#" data-ir-seccion="seccionEventos">
+              Ver toda la agenda
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+          </div>
+          <div class="events-grid">
+            <a class="event-card" href="#" data-ir-seccion="seccionEventos">
+              <div class="event-date"><b>22</b><span>dic</span></div>
+              <div class="event-info">
+                <span class="event-venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Altura Rooftop · Centro</span>
+                <span class="event-title">Sunset Session · Altura</span>
+                <div class="event-meta">
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>18:30</span>
+                  <span>Electrónica</span>
+                </div>
+              </div>
+              <div class="event-side">
+                <span class="badge-soft badge-soft--hot">Últimas 22</span>
+                <span class="event-price">Bs 100</span>
+              </div>
+            </a>
+            <a class="event-card" href="#" data-ir-seccion="seccionEventos">
+              <div class="event-date"><b>22</b><span>dic</span></div>
+              <div class="event-info">
+                <span class="event-venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>La Cueva del Lobo · Queru Queru</span>
+                <span class="event-title">Noche de Pool &amp; Rock</span>
+                <div class="event-meta">
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>21:00</span>
+                  <span>Rock</span>
+                </div>
+              </div>
+              <div class="event-side">
+                <span class="badge-soft">Disponible</span>
+                <span class="event-price">Bs 25</span>
+              </div>
+            </a>
+            <a class="event-card" href="#" data-ir-seccion="seccionEventos">
+              <div class="event-date"><b>23</b><span>dic</span></div>
+              <div class="event-info">
+                <span class="event-venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Bar Clandestino · Cala Cala</span>
+                <span class="event-title">Vinilos &amp; Cócteles</span>
+                <div class="event-meta">
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>19:00</span>
+                  <span>Jazz</span>
+                </div>
+              </div>
+              <div class="event-side">
+                <span class="badge-soft badge-soft--hot">Últimas 8</span>
+                <span class="event-price">Bs 40</span>
+              </div>
+            </a>
+            <a class="event-card" href="#" data-ir-seccion="seccionEventos">
+              <div class="event-date"><b>23</b><span>dic</span></div>
+              <div class="event-info">
+                <span class="event-venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Pachamama Sessions · Muyurina</span>
+                <span class="event-title">Indie Sessions #24</span>
+                <div class="event-meta">
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>20:00</span>
+                  <span>Indie</span>
+                </div>
+              </div>
+              <div class="event-side">
+                <span class="badge-soft">Disponible</span>
+                <span class="event-price">Bs 50</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
 
     </section>
 

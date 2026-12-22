@@ -30,9 +30,18 @@ body {
 }
 
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-size: 22px;
   font-weight: bold;
   color: #F5F5F5;
+}
+
+.logo img {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
 }
 
 .logo span {
