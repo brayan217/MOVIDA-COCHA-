@@ -17,6 +17,13 @@ $(document).ready(function () {
 
   // Poner la foto arriba de cada tarjeta de local
   function ponerFotosEnTarjetas() {
+    // Buscar la foto guardada de cada local (foto subida por el dueño)
+    let locales = leerDatos(CLAVE_LOCALES, []);
+    let porNombre = {};
+    for (let i = 0; i < locales.length; i++) {
+      porNombre[locales[i].nombre] = locales[i];
+    }
+
     $("#listaLocales .tarjeta.local").each(function () {
       let tarjeta = $(this);
 
@@ -24,7 +31,8 @@ $(document).ready(function () {
       if (tarjeta.find(".fotoLocal").length > 0) return;
 
       let nombre = tarjeta.find("h3").first().text().trim();
-      let ruta = fotosLocales[nombre];
+      let local = porNombre[nombre];
+      let ruta = (local && local.foto) ? local.foto : fotosLocales[nombre];
       if (!ruta) return;
 
       tarjeta.addClass("conFoto");
@@ -72,7 +80,7 @@ $(document).ready(function () {
       );
     }
 
-    let ruta = fotosLocales[local.nombre] || "";
+    let ruta = local.foto || fotosLocales[local.nombre] || "";
     $("#detalleFotoLocal")
       .attr("src", ruta)
       .attr("alt", local.nombre)

@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="stilo.css">
   <link rel="stylesheet" href="hero.css">
   <link rel="stylesheet" href="locales-fotos.css">
+  <link rel="stylesheet" href="locales-dueno.css">
 
   <!-- Fuentes del rediseño -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -406,6 +407,65 @@
 
           <button type="submit" id="btnPublicarEvento" class="boton">Publicar evento</button>
         </form>
+      </div>
+
+      <!-- CREAR MI LOCAL (solo dueños) -->
+      <div class="caja oculto" id="cajaCrearLocal">
+        <h3 id="tituloFormLocal">Crear mi local</h3>
+
+        <form id="formLocal">
+          <input type="hidden" id="localEditandoId" value="">
+
+          <label for="localNombre">Nombre del local:</label>
+          <input type="text" id="localNombre" class="campo" placeholder="Ej. Mi Discoteca" required>
+
+          <label for="localTipo">Tipo:</label>
+          <select id="localTipo" class="campo" required>
+            <option value="Discoteca">Discoteca</option>
+            <option value="Pub">Pub</option>
+            <option value="Bar">Bar</option>
+            <option value="Karaoke">Karaoke</option>
+          </select>
+
+          <label for="localZona">Zona:</label>
+          <select id="localZona" class="campo" required>
+            <option value="Centro">Centro</option>
+            <option value="Cala Cala">Cala Cala</option>
+            <option value="Recoleta">Recoleta</option>
+            <option value="Zona Norte">Zona Norte</option>
+            <option value="Queru Queru">Queru Queru</option>
+          </select>
+
+          <label for="localDireccion">Dirección:</label>
+          <input type="text" id="localDireccion" class="campo" placeholder="Ej. Av. Principal #123" required>
+
+          <label for="localCover">Cover (Bs):</label>
+          <input type="number" id="localCover" class="campo" min="0" value="0" required>
+
+          <label for="localRating">Calificación (0 a 5):</label>
+          <input type="number" id="localRating" class="campo" min="0" max="5" step="0.1" value="4.5" required>
+
+          <label for="localAbre">Abre (hora 0 a 23):</label>
+          <input type="number" id="localAbre" class="campo" min="0" max="23" value="20" required>
+
+          <label for="localCierra">Cierra (hora 0 a 23):</label>
+          <input type="number" id="localCierra" class="campo" min="0" max="23" value="4" required>
+
+          <label for="localOferta">Oferta:</label>
+          <input type="text" id="localOferta" class="campo" placeholder="Ej. 2x1 hasta la 01:00">
+
+          <label for="localFoto">Imagen del local (opcional):</label>
+          <input type="file" id="localFoto" class="campo" accept="image/*">
+          <img id="vistaPreviaLocal" class="vistaPrevia oculto" alt="Vista previa del local" style="max-width:200px; display:none;">
+
+          <p id="localError" class="error"></p>
+
+          <button type="submit" id="btnGuardarLocal" class="boton">Crear local</button>
+          <button type="button" id="btnCancelarEdicionLocal" class="boton oculto">Cancelar edición</button>
+        </form>
+
+        <h4>Mis locales</h4>
+        <div id="misLocales"></div>
       </div>
     </section>
 
@@ -989,6 +1049,7 @@
   <script src="locales-fotos.js"></script>
   <script src="usuario-dueno.js"></script>
   <script src="eventos-fotos.js"></script>
+  <script src="locales-dueno.js"></script>
   <script src="inicio-eventos.js"></script>
 
 </body>

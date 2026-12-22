@@ -1,0 +1,24 @@
+/* =========================================================
+   CREAR MI LOCAL - DUEÑOS (archivo nuevo)
+   Mismo aspecto que "Publicar mi evento": etiquetas y campos en línea.
+   ========================================================= */
+
+#cajaCrearLocal h4 {
+  margin: 18px 0 6px;
+  color: #F5F5F5;
+}
+
+#misLocales {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+#misLocales .tarjeta .boton {
+  margin: 6px 6px 0 0;
+}
+
+#btnCancelarEdicionLocal {
+  margin-left: 8px;
+}
