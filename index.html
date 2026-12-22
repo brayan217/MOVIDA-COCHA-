@@ -16,7 +16,7 @@
   <!-- ========================================================= -->
   <!-- CABECERA Y MENÚ PRINCIPAL (COMPARTIDO POR TODO EL EQUIPO) -->
   <!-- ========================================================= -->
-  <header class="cabecera">
+    <header class="cabecera">
     <div class="logo">movida<span>cocha</span></div>
 
     <nav class="menu">
@@ -30,6 +30,7 @@
 
     <div id="infoUsuarioHeader" class="usuarioHeader">Invitado</div>
   </header>
+
 
   <!-- NOTIFICACIÓN GLOBAL (TOAST) -->
   <div id="mensajeFlotante" class="mensaje oculto"></div>
@@ -239,24 +240,43 @@
     <!-- ======================================================= -->
     <!-- MÓDULO 4: AUTENTICACIÓN Y CUENTA (BRAYAN FLORE)         -->
     <!-- ======================================================= -->
- <section id="seccionCuenta" class="seccion oculto">
+     <section id="seccionCuenta" class="seccion oculto">
       <h2>Ingresar / Mi Cuenta</h2>
 
-      <!-- Se muestra cuando NO hay sesión (Iteración 1) -->
+      <!-- Iniciar sesión -->
       <div id="cajaLogin" class="caja">
+        <h3>Iniciar sesión</h3>
         <input type="email" id="loginCorreo" class="campo" placeholder="Correo">
         <input type="password" id="loginClave" class="campo" placeholder="Contraseña">
-        <button id="btnIngresar" class="boton">Ingresar</button>
+        <button type="button" id="btnIngresar" class="boton">Ingresar</button>
       </div>
 
-      <!-- Se muestra cuando SÍ hay sesión (Iteración 2 - Día 3) -->
+      <!-- Crear cuenta -->
+      <div id="cajaRegistrar" class="caja">
+        <h3>Crear cuenta</h3>
+        <input type="text" id="regNombre" class="campo" placeholder="Nombre completo">
+        <input type="email" id="regCorreo" class="campo" placeholder="Correo">
+        <input type="password" id="regClave" class="campo" placeholder="Contraseña (mín. 6)">
+        <button type="button" id="btnRegistrar" class="boton">Crear cuenta</button>
+      </div>
+
+      <!-- Perfil cuando SÍ hay sesión -->
       <div id="cajaPerfil" class="caja oculto">
         <h3>Mi Cuenta</h3>
         <p><strong>Nombre:</strong> <span id="perfilNombre"></span></p>
         <p><strong>Correo:</strong> <span id="perfilCorreo"></span></p>
         <p><strong>Membresía:</strong> 10% de descuento en covers y mesas</p>
+
+        <hr>
+        <h4>Mis reservas</h4>
+        <div id="historialReservas"></div>
+
+        <hr>
+        <h4>Mis reseñas publicadas</h4>
+        <div id="historialResenas"></div>
       </div>
     </section>
+
 
 
   </main>

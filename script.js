@@ -102,35 +102,58 @@ $(document).ready(function () {
     $("#" + idSeccion).fadeIn(200);
   });
 
-  // Mostrar el usuario activo en la cabecera (si existe sesión guardada)
-  function actualizarCabeceraUsuario() {
-    let sesion = leerDatos(CLAVE_SESION, null);
-    if (sesion !== null) {
-      $("#infoUsuarioHeader").text("Hola, " + sesion.nombre);
-    } else {
-      $("#infoUsuarioHeader").text("Invitado");
-    }
-  }
-  actualizarCabeceraUsuario();
+ 
 
   // ===================================================================
   // ESPACIO DE TRABAJO 1: BRAYAN FLORE (Autenticación y Cuenta)
   // ===================================================================
   // Aquí se agregan las funciones de registro, login y perfil usando CLAVE_USUARIOS y CLAVE_SESION.
 
-    actualizarCabeceraUsuario = function () {
+    function actualizarCabeceraUsuario() {
     let sesion = leerDatos(CLAVE_SESION, null);
     if (sesion !== null) {
       $("#infoUsuarioHeader").html("Hola, " + sesion.nombre + " <button id='btnCerrarSesion' class='boton'>Cerrar sesión</button>");
     } else {
       $("#infoUsuarioHeader").text("Invitado");
     }
-  };
+  }
   actualizarCabeceraUsuario();
 
+  function registrarUsuario() {
+    let nombre = $("#regNombre").val().trim();
+    let correo = $("#regCorreo").val().trim().toLowerCase();
+    let clave = $("#regClave").val().trim();
+
+    if (nombre === "" || correo === "" || clave === "") {
+      mostrarMensaje("Completa todos los campos");
+      return;
+    }
+
+    if (clave.length < 6) {
+      mostrarMensaje("La contraseña debe tener mínimo 6 caracteres");
+      return;
+    }
+
+    let usuarios = leerDatos(CLAVE_USUARIOS, []);
+    for (let i = 0; i < usuarios.length; i++) {
+      if (usuarios[i].correo === correo) {
+        mostrarMensaje("Ese correo ya está registrado");
+        return;
+      }
+    }
+
+    usuarios.push({ nombre: nombre, correo: correo, clave: clave });
+    guardarDatos(CLAVE_USUARIOS, usuarios);
+
+    $("#regNombre").val("");
+    $("#regCorreo").val("");
+    $("#regClave").val("");
+    mostrarMensaje("Cuenta creada. Ahora puedes ingresar");
+  }
+
   function ingresarUsuario() {
-    let correo = $("#loginCorreo").val();
-    let clave = $("#loginClave").val();
+    let correo = $("#loginCorreo").val().trim().toLowerCase();
+    let clave = $("#loginClave").val().trim();
     let usuarios = leerDatos(CLAVE_USUARIOS, []);
 
     for (let i = 0; i < usuarios.length; i++) {
@@ -147,6 +170,7 @@ $(document).ready(function () {
     mostrarMensaje("Correo o contraseña incorrectos");
   }
 
+  $("#btnRegistrar").on("click", registrarUsuario);
   $("#btnIngresar").on("click", ingresarUsuario);
 
   $(document).on("click", "#btnCerrarSesion", function () {
@@ -258,23 +282,7 @@ $(document).ready(function () {
   // ===================================================================
   // ESPACIO DE TRABAJO 3: BRAYAN MAMANI (Eventos y Reservas con Código)
   // ===================================================================
-  function mostrarEventosBase() {
-    let eventos = leerDatos(CLAVE_EVENTOS, []);
-    $("#listaEventos").empty();
-
-    for (let i = 0; i < eventos.length; i++) {
-      let evento = eventos[i];
-      let tarjeta = `
-        <div class="tarjeta">
-          <h3>${evento.titulo}</h3>
-          <p>Local: ${evento.local}</p>
-          <p>${evento.fecha} · Bs ${evento.precio}</p>
-        </div>
-      `;
-      $("#listaEventos").append(tarjeta);
-    }
-  }
-  mostrarEventosBase();
+  
 
 
   // ===================================================================
