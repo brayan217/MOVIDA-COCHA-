@@ -228,8 +228,8 @@
     <!-- MÓDULO 2: EVENTOS Y RESERVAS (BRAYAN MAMANI) -->
     <!-- ======================================================= -->
 
+    <!-- SECCIÓN EVENTOS -->
     <section id="seccionEventos" class="seccion oculto">
-
       <h2>Agenda de Eventos</h2>
 
       <div id="chipsGenero" class="chips">
@@ -242,32 +242,24 @@
       </div>
 
       <div class="filtro-fecha">
-
         <label for="filtroFechaEvento">Filtrar por fecha:</label>
-
         <select id="filtroFechaEvento" class="campo">
           <option value="Todas">Todas las fechas</option>
           <option value="hoy">Hoy</option>
           <option value="semana">Esta semana</option>
           <option value="mes">Este mes</option>
         </select>
-
       </div>
 
       <p id="contadorEventos">Eventos encontrados: 0</p>
       <div id="listaEventos" class="grilla"></div>
 
       <!-- HU-09: PUBLICAR MI EVENTO -->
-
       <div class="caja" id="cajaPublicarEvento">
-
         <h3>Publicar mi evento</h3>
-
         <form id="formPublicarEvento">
-
           <label for="eventoTitulo">Título:</label>
-          <input type="text" id="eventoTitulo" class="campo"
-            placeholder="Ej. Noche de Salsa" required>
+          <input type="text" id="eventoTitulo" class="campo" placeholder="Ej. Noche de Salsa" required>
 
           <label for="eventoLocal">Local:</label>
           <select id="eventoLocal" class="campo" required></select>
@@ -288,188 +280,192 @@
           </select>
 
           <label for="eventoPrecio">Cover / precio (Bs):</label>
-          <input type="number" id="eventoPrecio" class="campo"
-            min="0" value="0" required>
+          <input type="number" id="eventoPrecio" class="campo" min="0" value="0" required>
 
           <label for="eventoDescripcion">Descripción:</label>
-          <textarea id="eventoDescripcion" class="campo"
-            placeholder="Cuenta de qué trata tu evento"></textarea>
+          <textarea id="eventoDescripcion" class="campo" placeholder="Cuenta de qué trata tu evento"></textarea>
 
           <label for="eventoFlyer">Flyer o foto del evento (obligatorio):</label>
           <input type="file" id="eventoFlyer" class="campo" accept="image/*">
-
-          <img id="vistaPreviaFlyer" class="vistaPrevia oculto"
-            alt="Vista previa del flyer"
-            style="max-width:200px; display:none;">
+          <img id="vistaPreviaFlyer" class="vistaPrevia oculto" alt="Vista previa del flyer" style="max-width:200px; display:none;">
 
           <p id="eventoError" class="error"></p>
 
-          <button type="submit" id="btnPublicarEvento" class="boton">
-            Publicar evento
-          </button>
-
+          <button type="submit" id="btnPublicarEvento" class="boton">Publicar evento</button>
         </form>
       </div>
-
     </section>
 
-    <!-- Seccion Reservas (Brayan Mamani) -->
-
+    <!-- SECCIÓN RESERVAS -->
     <section id="seccionReservas" class="seccion oculto">
 
       <h2>Reservar Mesa o Entrada</h2>
 
       <div class="pestanas">
-        <button type="button" id="tabLounge"
-          class="pestana activa" data-tipo="lounge">
-          Lounge / Mesa
-        </button>
-
-        <button type="button" id="tabEntrada"
-          class="pestana" data-tipo="entrada">
-          Entrada general
-        </button>
+        <button type="button" id="tabLounge" class="pestana activa" data-tipo="lounge">Lounge / Mesa</button>
+        <button type="button" id="tabEntrada" class="pestana" data-tipo="entrada">Entrada general</button>
       </div>
 
+      <!-- TARJETA: LOUNGE / MESA -->
       <form id="formReservaMesa" class="caja form-reserva">
+        <div style="background:linear-gradient(120deg,#140f24,#0f1b2e); border:1px solid #2d224a; border-radius:12px; padding:20px; margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h3 style="margin:0;">Reserva de Lounge / Mesa</h3>
+            <span style="background:#0f2e36; color:#22d3ee; font-size:12px; padding:3px 10px; border-radius:12px;">Código inmediato</span>
+          </div>
+          <p style="color:#94a3b8; font-size:13px; margin:6px 0 14px;">
+            Elegí local, fecha y hora. El local verifica tu código en la puerta y el consumo se paga ahí.
+          </p>
 
-        <h3>Reserva de Lounge / Mesa</h3>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px;">
+            <div>
+              <label for="mesaLocal">Local:</label>
+              <select id="mesaLocal" class="campo" required style="width:100%;"></select>
+            </div>
+            <div>
+              <label for="mesaFecha">Fecha:</label>
+              <input type="date" id="mesaFecha" class="campo" required style="width:100%;">
+            </div>
+            <div>
+              <label for="mesaHora">Hora:</label>
+              <input type="time" id="mesaHora" class="campo" required style="width:100%;">
+            </div>
+            <div>
+              <label for="mesaPersonas">Número de personas:</label>
+              <input type="number" id="mesaPersonas" class="campo" min="2" max="20" required style="width:100%;">
+            </div>
+            <div style="grid-column:1 / -1;">
+              <label for="mesaNombre">Nombre del titular:</label>
+              <input type="text" id="mesaNombre" class="campo" required style="width:100%;">
+            </div>
+          </div>
 
-        <label for="mesaLocal">Local:</label>
-        <select id="mesaLocal" class="campo" required></select>
-
-        <label for="mesaFecha">Fecha:</label>
-        <input type="date" id="mesaFecha" class="campo" required>
-
-        <label for="mesaHora">Hora:</label>
-        <input type="time" id="mesaHora" class="campo" required>
-
-        <label for="mesaPersonas">Número de personas:</label>
-        <input type="number" id="mesaPersonas" class="campo"
-          min="2" max="20" required>
-
-        <label for="mesaNombre">Nombre del titular:</label>
-        <input type="text" id="mesaNombre" class="campo" required>
-
-        <button type="submit" class="boton">Reservar mesa</button>
-
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:14px;">
+            <p style="margin:0; font-size:13px; color:#cbd5e1;">Al confirmar se genera tu código <strong>MC-R-XXXX</strong>.</p>
+            <button type="submit" class="boton">Reservar mesa</button>
+          </div>
+        </div>
       </form>
 
+      <!-- TARJETA: ENTRADA GENERAL -->
       <form id="formReservaEntrada" class="caja form-reserva oculto">
+        <div style="background:linear-gradient(120deg,#140f24,#0f1b2e); border:1px solid #2d224a; border-radius:12px; padding:20px; margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h3 style="margin:0;">Entrada general</h3>
+            <span style="background:#0f2e36; color:#22d3ee; font-size:12px; padding:3px 10px; border-radius:12px;">Cover en puerta</span>
+          </div>
+          <p style="color:#94a3b8; font-size:13px; margin:6px 0 14px;">
+            Elegí el evento y la cantidad de entradas. El cover se paga en la puerta del local.
+          </p>
 
-        <h3>Entrada general</h3>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px;">
+            <div style="grid-column:1 / -1;">
+              <label for="entradaEvento">Evento:</label>
+              <select id="entradaEvento" class="campo" required style="width:100%;"></select>
+            </div>
+            <div>
+              <label for="entradaCantidad">Cantidad de entradas:</label>
+              <input type="number" id="entradaCantidad" class="campo" min="1" max="10" required style="width:100%;">
+            </div>
+            <div>
+              <label for="entradaNombre">Nombre del titular:</label>
+              <input type="text" id="entradaNombre" class="campo" required style="width:100%;">
+            </div>
+          </div>
 
-        <label for="entradaEvento">Evento:</label>
-        <select id="entradaEvento" class="campo" required></select>
-
-        <label for="entradaCantidad">Cantidad de entradas:</label>
-        <input type="number" id="entradaCantidad" class="campo"
-          min="1" max="10" required>
-
-        <label for="entradaNombre">Nombre del titular:</label>
-        <input type="text" id="entradaNombre" class="campo" required>
-
-        <button type="submit" class="boton">Reservar entrada</button>
-
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:14px;">
+            <p style="margin:0; font-size:13px; color:#cbd5e1;">Se genera tu código <strong>MC-R-XXXX</strong> al confirmar.</p>
+            <button type="submit" class="boton">Reservar entrada</button>
+          </div>
+        </div>
       </form>
 
       <h3>Mis reservas</h3>
       <div id="listaReservas" class="grilla"></div>
 
-      <!-- HU-03: VALIDACIÓN Y CONSUMO MÍNIMO -->
-
+      <!-- TARJETA: HU-03 RESERVA CON CONSUMO MÍNIMO -->
       <div class="caja" id="cajaConsumoMinimo">
-
-        <h3>Reserva con consumo mínimo</h3>
-
         <form id="formReservaConsumo" class="form-reserva" novalidate>
+          <div style="background:linear-gradient(120deg,#140f24,#0f1b2e); border:1px solid #2d224a; border-radius:12px; padding:20px; margin-bottom:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <h3 style="margin:0;">Reserva con consumo mínimo</h3>
+              <span style="background:#0f2e36; color:#22d3ee; font-size:12px; padding:3px 10px; border-radius:12px;">HU-03</span>
+            </div>
+            <p style="color:#94a3b8; font-size:13px; margin:6px 0 14px;">
+              Valida tus datos y calcula el consumo mínimo según el espacio elegido.
+            </p>
 
-          <label for="consumoNombre">Nombre:</label>
-          <input type="text" id="consumoNombre" class="campo" required>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px;">
+              <div>
+                <label for="consumoNombre">Nombre:</label>
+                <input type="text" id="consumoNombre" class="campo" required style="width:100%;">
+              </div>
+              <div>
+                <label for="consumoCorreo">Correo:</label>
+                <input type="email" id="consumoCorreo" class="campo" required style="width:100%;">
+              </div>
+              <div>
+                <label for="consumoPersonas">Personas (2 a 20):</label>
+                <input type="number" id="consumoPersonas" class="campo" min="2" max="20" required style="width:100%;">
+              </div>
+              <div>
+                <label for="consumoEspacio">Espacio:</label>
+                <select id="consumoEspacio" class="campo" required style="width:100%;">
+                  <option value="">Selecciona un espacio</option>
+                  <option value="Lounge" data-minimo="300">Lounge (mín. Bs 300)</option>
+                  <option value="Mesa VIP" data-minimo="200">Mesa VIP (mín. Bs 200)</option>
+                  <option value="Mesa normal" data-minimo="120">Mesa normal (mín. Bs 120)</option>
+                  <option value="Barra" data-minimo="80">Barra (mín. Bs 80)</option>
+                </select>
+              </div>
+            </div>
 
-          <label for="consumoCorreo">Correo:</label>
-          <input type="email" id="consumoCorreo" class="campo" required>
+            <p id="consumoTotal" class="consumo-minimo" style="margin-top:12px;">Consumo mínimo total: Bs 0</p>
+            <p id="consumoError" class="error oculto"></p>
 
-          <label for="consumoPersonas">Personas (2 a 20):</label>
-          <input type="number" id="consumoPersonas" class="campo"
-            min="2" max="20" required>
-
-          <label for="consumoEspacio">Espacio:</label>
-
-          <select id="consumoEspacio" class="campo" required>
-            <option value="">Selecciona un espacio</option>
-            <option value="Lounge" data-minimo="300">Lounge (mín. Bs 300)</option>
-            <option value="Mesa VIP" data-minimo="200">Mesa VIP (mín. Bs 200)</option>
-            <option value="Mesa normal" data-minimo="120">Mesa normal (mín. Bs 120)</option>
-            <option value="Barra" data-minimo="80">Barra (mín. Bs 80)</option>
-          </select>
-
-          <p id="consumoTotal" class="consumo-minimo">
-            Consumo mínimo total: Bs 0
-          </p>
-
-          <p id="consumoError" class="error oculto"></p>
-
-          <button type="submit" class="boton">
-            Calcular y reservar
-          </button>
-
+            <div style="display:flex; justify-content:flex-end; margin-top:10px;">
+              <button type="submit" class="boton">Calcular y reservar</button>
+            </div>
+          </div>
         </form>
       </div>
 
-      <!-- HU-08: PANEL DEL LOCAL -->
-
+      <!-- TARJETA: HU-08 PANEL DEL LOCAL -->
       <div class="caja" id="panelLocal">
+        <div style="background:linear-gradient(120deg,#140f24,#0f1b2e); border:1px solid #2d224a; border-radius:12px; padding:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h3 style="margin:0;">Panel del Local — Verificar código en puerta</h3>
+            <span style="background:#0f2e36; color:#22d3ee; font-size:12px; padding:3px 10px; border-radius:12px;">HU-08</span>
+          </div>
+          <p style="color:#94a3b8; font-size:13px; margin:6px 0 14px;">
+            Ingresa el código <strong>MC-R-XXXX</strong> para marcarlo como Verificada o consultar la lista imprimible.
+          </p>
 
-        <h3>Panel del Local — Verificar código en puerta</h3>
+          <div style="display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px;">
+            <div style="flex:1; min-width:220px;">
+              <label for="inputCodigoVerificar">Código de reserva (MC-R-XXXX):</label>
+              <input type="text" id="inputCodigoVerificar" class="campo" placeholder="Ej. MC-R-4821" maxlength="9" style="width:100%;">
+            </div>
+            <button type="button" id="btnVerificarCodigo" class="boton">Verificar código</button>
+            <button type="button" id="btnImprimirLista" class="boton boton-secundario">Imprimir lista</button>
+          </div>
 
-        <label for="inputCodigoVerificar">
-          Código de reserva (MC-R-XXXX):
-        </label>
-
-        <input type="text" id="inputCodigoVerificar" class="campo"
-          placeholder="Ej. MC-R-4821" maxlength="9">
-
-        <button type="button" id="btnVerificarCodigo" class="boton">
-          Verificar código
-        </button>
-
-        <button type="button" id="btnImprimirLista" class="boton boton-secundario">
-          Imprimir lista
-        </button>
-
-        <p id="resultadoVerificacion"></p>
-
+          <p id="resultadoVerificacion" style="margin-top:12px;"></p>
+        </div>
       </div>
 
     </section>
 
     <!-- MODAL COMPROBANTE DE RESERVA (HU-06) -->
-
     <div id="modalComprobante" class="modalFondo" style="display:none;">
-
       <div class="modalCaja">
-
         <h3>Reserva Confirmada</h3>
-
-        <p id="compCodigo" style="font-size:22px; font-weight:bold;">
-          MC-R-XXXX
-        </p>
-
+        <p id="compCodigo" style="font-size:22px; font-weight:bold;">MC-R-XXXX</p>
         <p id="compDetalle"></p>
-
-        <button type="button" id="btnImprimirCodigo" class="boton">
-          Imprimir comprobante
-        </button>
-
-        <button type="button" id="btnCerrarComprobante" class="boton">
-          Cerrar
-        </button>
-
+        <button type="button" id="btnImprimirCodigo" class="boton">Imprimir comprobante</button>
+        <button type="button" id="btnCerrarComprobante" class="boton">Cerrar</button>
       </div>
-
     </div>
-
     <!-- ======================================================= -->
     <!-- MÓDULO 3: MURO COMUNITARIO (CRISTOPHER TABOADA VIA) -->
     <!-- ======================================================= -->
