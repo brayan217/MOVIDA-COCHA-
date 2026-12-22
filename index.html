@@ -674,36 +674,160 @@
 
     </section>
 
-    <!-- ======================================================= -->
+          <!-- ======================================================= -->
     <!-- MÓDULO 4: AUTENTICACIÓN Y CUENTA (BRAYAN FLORE) -->
     <!-- ======================================================= -->
 
     <section id="seccionCuenta" class="seccion oculto">
-      <h2>Ingresar / Mi Cuenta</h2>
 
-      <!-- Iniciar sesión -->
-      <div id="cajaLogin" class="caja">
-        <h3>Iniciar sesión</h3>
-        <input type="email" id="loginCorreo" class="campo" placeholder="Correo">
-        <input type="password" id="loginClave" class="campo" placeholder="Contraseña">
-        <button type="button" id="btnIngresar" class="boton">Ingresar</button>
-      </div>
+      <!-- TARJETA DE ACCESO (Iniciar sesión / Crear cuenta / Código de dueño) -->
+      <div id="tarjetaAcceso" class="tarjetaLogin">
+        <div class="cabeceraLogin">
+          <h2 class="tituloLogin">Movida Cocha</h2>
+          <p class="subtituloLogin">Inicia sesión o crea tu cuenta para reservar y reseñar</p>
+        </div>
 
-      <!-- Crear cuenta -->
-      <div id="cajaRegistrar" class="caja">
-        <h3>Crear cuenta</h3>
-        <input type="text" id="regNombre" class="campo" placeholder="Nombre completo">
-        <input type="email" id="regCorreo" class="campo" placeholder="Correo">
-        <input type="password" id="regClave" class="campo" placeholder="Contraseña (mín. 6)">
-        <button type="button" id="btnRegistrar" class="boton">Crear cuenta</button>
+        <!-- Pestañas -->
+        <div class="tabsLogin">
+          <button type="button" class="tabBtn activo" data-vista="cajaLogin">Iniciar sesión</button>
+          <button type="button" class="tabBtn" data-vista="cajaRegistrar">Crear cuenta</button>
+        </div>
+
+        <!-- 1. Iniciar sesión -->
+        <div id="cajaLogin" class="vistaLogin">
+          <div class="grupoCampo">
+            <label for="loginCorreo">Correo</label>
+            <div class="campoConIcono">
+              <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="m3 7 9 6 9-6"></path>
+              </svg>
+              <input type="email" id="loginCorreo" class="campo" placeholder="tu@correo.com">
+            </div>
+          </div>
+
+          <div class="grupoCampo">
+            <label for="loginClave">Contraseña</label>
+            <div class="campoConIcono">
+              <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+              </svg>
+              <input type="password" id="loginClave" class="campo" placeholder="••••••••">
+            </div>
+          </div>
+
+          <button type="button" id="btnIngresar" class="boton botonAncho">Ingresar</button>
+        </div>
+
+        <!-- 2. Crear cuenta (usuario normal) -->
+        <div id="cajaRegistrar" class="vistaLogin oculto">
+          <div class="grupoCampo">
+            <label for="regNombre">Nombre completo</label>
+            <div class="campoConIcono">
+              <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
+              </svg>
+              <input type="text" id="regNombre" class="campo" placeholder="Ej. Brayan Flores">
+            </div>
+          </div>
+
+          <div class="grupoCampo">
+            <label for="regCorreo">Correo</label>
+            <div class="campoConIcono">
+              <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="m3 7 9 6 9-6"></path>
+              </svg>
+              <input type="email" id="regCorreo" class="campo" placeholder="tu@correo.com">
+            </div>
+          </div>
+
+          <div class="grupoCampo">
+            <label for="regClave">Contraseña (mín. 6)</label>
+            <div class="campoConIcono">
+              <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+              </svg>
+              <input type="password" id="regClave" class="campo" placeholder="Mínimo 6 caracteres">
+            </div>
+          </div>
+
+          <button type="button" id="btnRegistrar" class="boton botonAncho">Crear cuenta</button>
+        </div>
+
+        <!-- 3. Registro de dueño con uno de los 5 códigos previos -->
+        <div id="cajaCodigo" class="vistaLogin oculto">
+          <div class="grupoCampo">
+            <label for="codNombre">Nombre del dueño o discoteca</label>
+            <div class="campoConIcono">
+              <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
+              </svg>
+              <input type="text" id="codNombre" class="campo" placeholder="Ej. Sónar Club">
+            </div>
+          </div>
+
+          <div class="grupoCampo">
+            <label for="codCorreo">Correo del local</label>
+            <div class="campoConIcono">
+              <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="m3 7 9 6 9-6"></path>
+              </svg>
+              <input type="email" id="codCorreo" class="campo" placeholder="admin@sonar.bo">
+            </div>
+          </div>
+
+          <div class="grupoCampo">
+            <label for="codClave">Contraseña (mín. 6)</label>
+            <div class="campoConIcono">
+              <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+              </svg>
+              <input type="password" id="codClave" class="campo" placeholder="Mínimo 6 caracteres">
+            </div>
+          </div>
+
+          <div class="grupoCampo">
+            <label for="codAcceso">Código de dueño autorizado</label>
+            <div class="campoConIcono">
+              <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="7.5" cy="15.5" r="4.5"></circle>
+                <path d="m21 2-9.6 9.6"></path>
+                <path d="m15.5 7.5 3 3L22 7l-3-3"></path>
+              </svg>
+              <input type="text" id="codAcceso" class="campo" placeholder="Ej. MC-SONAR-01">
+            </div>
+          </div>
+
+          <p id="codError" class="errorTexto"></p>
+          <button type="button" id="btnRegistrarCodigo" class="boton botonAncho">Registrar como dueño</button>
+        </div>
+
+        <div class="separadorLogin">o si eres dueño de discoteca</div>
+        <button type="button" id="btnModoCodigo" class="botonSecundarioLogin">Ingresar por código</button>
       </div>
 
       <!-- Perfil cuando SÍ hay sesión -->
       <div id="cajaPerfil" class="caja oculto">
-        <h3>Mi Cuenta</h3>
+        <h3>
+          Mi Cuenta
+          <span id="perfilBadgeRol" class="badgeRol"></span>
+        </h3>
         <p><strong>Nombre:</strong> <span id="perfilNombre"></span></p>
         <p><strong>Correo:</strong> <span id="perfilCorreo"></span></p>
         <p><strong>Membresía:</strong> 10% de descuento en covers y mesas</p>
+
+        <!-- Solo visible para dueños registrados con código -->
+        <div id="accionesDueno" class="oculto" style="margin: 14px 0;">
+          <button type="button" id="btnIrPublicarEvento" class="boton">Registrar un evento</button>
+          <button type="button" id="btnIrPanelLocal" class="boton" style="margin-left: 8px;">Verificar códigos</button>
+        </div>
 
         <hr>
         <h4>Mis reservas</h4>
@@ -715,6 +839,8 @@
       </div>
 
     </section>
+
+
 
   </main>
 

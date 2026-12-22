@@ -978,6 +978,192 @@ body {
 
 }
 
+/* =========================================================
+   TARJETA DE LOGIN / MI CUENTA — BRAYAN FLORE
+   ========================================================= */
+
+.tarjetaLogin {
+  max-width: 420px;
+  margin: 28px auto;
+  padding: 28px 24px;
+  background: linear-gradient(180deg, #12161f 0%, #0a0c10 100%);
+  border: 1px solid #0277BD;
+  border-radius: 16px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(0, 229, 255, 0.08);
+}
+
+.cabeceraLogin {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.tarjetaLogin .tituloLogin {
+  margin: 0 0 6px;
+  color: #00E5FF;
+  font-size: 24px;
+}
+
+.subtituloLogin {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.tabsLogin {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  margin-bottom: 20px;
+  background-color: #050505;
+  border: 1px solid #0277BD;
+  border-radius: 10px;
+}
+
+.tabBtn {
+  flex: 1;
+  background: transparent;
+  color: #cbd5e1;
+  border: none;
+  padding: 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.tabBtn:hover {
+  color: #F5F5F5;
+}
+
+.tabBtn.activo {
+  background-color: #00E5FF;
+  color: #050505;
+}
+
+.grupoCampo {
+  margin-bottom: 14px;
+}
+
+.grupoCampo label {
+  display: block;
+  font-size: 13px;
+  color: #E1F5FE;
+  margin-bottom: 6px;
+}
+
+.tarjetaLogin .campoConIcono {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #050505;
+  border: 1px solid #0277BD;
+  border-radius: 8px;
+  padding: 0 12px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.tarjetaLogin .campoConIcono:focus-within {
+  border-color: #00E5FF;
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15);
+}
+
+.tarjetaLogin .campoConIcono .icono {
+  color: #00E5FF;
+}
+
+.tarjetaLogin .campoConIcono .campo {
+  flex: 1;
+  width: 100%;
+  margin: 0;
+  padding: 11px 0;
+  border: none;
+  background: transparent;
+  color: #F5F5F5;
+  outline: none;
+  font-size: 14px;
+}
+
+.tarjetaLogin .botonAncho {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+@media screen and (max-width: 480px) {
+  .tarjetaLogin {
+    margin: 14px auto;
+    padding: 20px 16px;
+  }
+}
+
+.separadorLogin {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 14px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.separadorLogin::before,
+.separadorLogin::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: #1e293b;
+}
+
+.botonSecundarioLogin {
+  width: 100%;
+  padding: 11px;
+  background: transparent;
+  color: #00E5FF;
+  border: 1px solid #00E5FF;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.botonSecundarioLogin:hover {
+  background-color: #00E5FF;
+  color: #050505;
+}
+
+.badgeRol {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.rolUsuario {
+  background-color: #12161f;
+  color: #80D8FF;
+  border: 1px solid #0277BD;
+}
+
+.rolDueno {
+  background-color: #00E5FF;
+  color: #050505;
+}
+
+.avisoInvitado {
+  background-color: #121212;
+  border: 1px dashed #0277BD;
+  border-radius: 8px;
+  padding: 14px;
+  margin: 12px 0;
+  color: #E1F5FE;
+  font-size: 14px;
+}
 
 /* ==================================================
    FOOTER - CRISTOPHER TABOADA VIA
